@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Atlas GPX" xmlns="http://www.topografix.com/GPX/1/1">
+  <rte>
+    <name>Orilla de la Albufera</name>
+    <desc>Recorrido ilustrativo con puntos de ejemplo.</desc>
+      <rtept lat="39.336" lon="-0.322"></rtept>
+      <rtept lat="39.335" lon="-0.324"></rtept>
+      <rtept lat="39.3338" lon="-0.325"></rtept>
+      <rtept lat="39.332" lon="-0.3252"></rtept>
+      <rtept lat="39.3306" lon="-0.326"></rtept>
+      <rtept lat="39.329" lon="-0.327"></rtept>
+      <rtept lat="39.3276" lon="-0.3274"></rtept>
+      <rtept lat="39.3264" lon="-0.329"></rtept>
+      <rtept lat="39.3248" lon="-0.3301"></rtept>
+  </rte>
+</gpx>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Atlas GPX" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Vuelta por la Calderona</name>
+    <desc>Recorrido ilustrativo con puntos de ejemplo.</desc>
+    <trkseg>
+      <trkpt lat="39.692" lon="-0.429"><ele>380</ele><time>2026-06-01T09:00:00Z</time></trkpt>
+      <trkpt lat="39.694" lon="-0.43"><ele>405</ele><time>2026-06-01T09:05:00Z</time></trkpt>
+      <trkpt lat="39.696" lon="-0.434"><ele>450</ele><time>2026-06-01T09:10:00Z</time></trkpt>
+      <trkpt lat="39.698" lon="-0.4345"><ele>480</ele><time>2026-06-01T09:15:00Z</time></trkpt>
+      <trkpt lat="39.7" lon="-0.438"><ele>530</ele><time>2026-06-01T09:20:00Z</time></trkpt>
+      <trkpt lat="39.7015" lon="-0.4355"><ele>578</ele><time>2026-06-01T09:25:00Z</time></trkpt>
+      <trkpt lat="39.703" lon="-0.434"><ele>596</ele><time>2026-06-01T09:30:00Z</time></trkpt>
+      <trkpt lat="39.702" lon="-0.431"><ele>559</ele><time>2026-06-01T09:35:00Z</time></trkpt>
+      <trkpt lat="39.7" lon="-0.429"><ele>510</ele><time>2026-06-01T09:40:00Z</time></trkpt>
+      <trkpt lat="39.699" lon="-0.4275"><ele>495</ele><time>2026-06-01T09:45:00Z</time></trkpt>
+      <trkpt lat="39.696" lon="-0.426"><ele>450</ele><time>2026-06-01T09:50:00Z</time></trkpt>
+      <trkpt lat="39.694" lon="-0.427"><ele>408</ele><time>2026-06-01T09:55:00Z</time></trkpt>
+      <trkpt lat="39.692" lon="-0.429"><ele>380</ele><time>2026-06-01T10:00:00Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

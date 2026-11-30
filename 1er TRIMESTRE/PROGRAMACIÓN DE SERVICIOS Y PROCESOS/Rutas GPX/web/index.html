@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atlas GPX · Analizador de rutas</title>
+  <link rel="stylesheet" href="/atlas.css">
+  <script type="module" src="/atlas.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap mast-inner">
+    <span class="brand"><span class="mark" aria-hidden="true">⌁</span> Atlas GPX</span>
+    <span id="connection" role="status">Conectando…</span>
+  </div></header>
+  <main class="wrap">
+    <header class="intro"><div><h1>Atlas de rutas</h1>
+      <p>Importa tus GPX para explorar el recorrido, la distancia y el desnivel.</p></div>
+      <div class="actions"><button id="examples">Cargar ejemplos</button>
+      <button id="import" class="primary">Importar GPX</button>
+      <input id="files" type="file" accept=".gpx" multiple hidden></div>
+    </header>
+    <form id="auth" hidden><label>Token del servidor <input id="token" type="password"></label>
+      <button>Conectar</button></form>
+    <p id="notice" role="status" hidden></p>
+    <div class="workspace">
+      <section class="library"><div class="section-head"><h2>Mis rutas</h2><span id="total">0</span></div>
+        <div id="routes"></div><button class="folder" id="folder">Importar una carpeta</button>
+        <input id="directory" type="file" webkitdirectory multiple hidden>
+      </section>
+      <section class="detail"><div class="detail-head"><div><p class="eyebrow">Mapa del recorrido</p>
+        <h2 id="route-title">Selecciona una ruta</h2></div>
+        <label class="tiles"><input type="checkbox" id="streets"> Calles (en línea)</label></div>
+        <div id="map"><canvas id="chart" aria-label="Mapa del trazado GPS"></canvas>
+          <div class="compass" aria-label="Norte arriba">N<span>▲</span></div>
+          <div id="map-tools" class="map-tools" hidden>
+            <button id="zoom-in" aria-label="Acercar">+</button><button id="zoom-out" aria-label="Alejar">−</button>
+            <button id="fit" aria-label="Encuadrar recorrido" title="Encuadrar recorrido">⌖</button></div>
+          <div id="empty-map"><strong>Tu recorrido aparecerá aquí</strong>
+            <span>Importa un GPX o carga las rutas de ejemplo.</span></div>
+          <span id="attribution" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
+        </div>
+        <div class="legend"><span><i></i> Inicio</span><span><i></i> Fin</span>
+          <span id="coordinates"></span></div>
+        <dl class="metrics"><div><dt>Distancia</dt><dd id="distance">—</dd></div>
+          <div><dt>Duración</dt><dd id="duration">—</dd></div>
+          <div><dt>Ascenso</dt><dd id="ascent">—</dd></div>
+          <div><dt>Puntos GPS</dt><dd id="points">—</dd></div></dl>
+      </section>
+    </div>
+    <section class="processing"><div class="section-head"><h2>Procesamiento</h2>
+      <span id="queue">Esperando datos</span></div><div id="workers"></div></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Atlas GPX" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Paseo por el Turia</name>
+    <desc>Recorrido ilustrativo con puntos de ejemplo.</desc>
+    <trkseg>
+      <trkpt lat="39.4782" lon="-0.3918"><ele>20</ele><time>2026-06-01T09:00:00Z</time></trkpt>
+      <trkpt lat="39.4786" lon="-0.3902"><ele>19</ele><time>2026-06-01T09:02:00Z</time></trkpt>
+      <trkpt lat="39.4794" lon="-0.3884"><ele>19</ele><time>2026-06-01T09:04:00Z</time></trkpt>
+      <trkpt lat="39.4801" lon="-0.3852"><ele>18</ele><time>2026-06-01T09:06:00Z</time></trkpt>
+      <trkpt lat="39.4804" lon="-0.3828"><ele>19</ele><time>2026-06-01T09:08:00Z</time></trkpt>
+      <trkpt lat="39.4804" lon="-0.3802"><ele>18</ele><time>2026-06-01T09:10:00Z</time></trkpt>
+      <trkpt lat="39.48" lon="-0.3776"><ele>17</ele><time>2026-06-01T09:12:00Z</time></trkpt>
+      <trkpt lat="39.4796" lon="-0.3754"><ele>18</ele><time>2026-06-01T09:14:00Z</time></trkpt>
+      <trkpt lat="39.4787" lon="-0.3736"><ele>17</ele><time>2026-06-01T09:16:00Z</time></trkpt>
+      <trkpt lat="39.4778" lon="-0.3715"><ele>16</ele><time>2026-06-01T09:18:00Z</time></trkpt>
+      <trkpt lat="39.4766" lon="-0.3701"><ele>16</ele><time>2026-06-01T09:20:00Z</time></trkpt>
+      <trkpt lat="39.4753" lon="-0.3685"><ele>15</ele><time>2026-06-01T09:22:00Z</time></trkpt>
+      <trkpt lat="39.474" lon="-0.367"><ele>16</ele><time>2026-06-01T09:24:00Z</time></trkpt>
+      <trkpt lat="39.4725" lon="-0.365"><ele>15</ele><time>2026-06-01T09:26:00Z</time></trkpt>
+      <trkpt lat="39.4715" lon="-0.3638"><ele>15</ele><time>2026-06-01T09:28:00Z</time></trkpt>
+      <trkpt lat="39.4699" lon="-0.3624"><ele>14</ele><time>2026-06-01T09:30:00Z</time></trkpt>
+      <trkpt lat="39.4682" lon="-0.3607"><ele>14</ele><time>2026-06-01T09:32:00Z</time></trkpt>
+      <trkpt lat="39.4665" lon="-0.3595"><ele>13</ele><time>2026-06-01T09:34:00Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

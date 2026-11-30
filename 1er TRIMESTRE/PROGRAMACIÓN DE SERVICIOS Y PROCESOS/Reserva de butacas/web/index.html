@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala 01 · Reserva de butacas</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <strong>SALA 01</strong>
+    <div><span id="conexion" role="status">Conectando…</span>
+      <a href="/" target="_blank" rel="noopener">Abrir otro cliente ↗</a></div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Reserva de butacas</h1>
+      <p>Selecciona un asiento en el plano y confirma tu reserva.</p>
+    </div>
+    <div class="layout">
+      <section class="panel sala" aria-label="Plano de la sala">
+        <div class="pantalla">Pantalla</div>
+        <div id="plano"></div>
+        <div class="leyenda"><span><i></i> Libre</span><span><i></i> Tu reserva</span><span><i></i> Ocupada</span></div>
+      </section>
+      <div class="lateral">
+        <section class="panel resumen">
+          <h2>Tu selección</h2>
+          <div class="boleto"><strong id="butaca">—</strong><span id="disponibilidad">Elige una butaca</span></div>
+          <button id="accion" class="primario" disabled>Reservar butaca</button>
+          <p id="mensaje" role="status"></p>
+        </section>
+        <section class="panel demo">
+          <h2>Prueba simultánea</h2>
+          <p>Pulsa <strong>Competir por B4</strong> en dos ventanas. El servidor esperará a los dos clientes antes de decidir quién consigue la butaca.</p>
+          <button id="competir" disabled>Competir por B4</button>
+          <p id="resultado" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

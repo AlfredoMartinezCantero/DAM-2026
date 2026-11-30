@@ -1,0 +1,45 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font-family: "DM Sans", "Segoe UI", sans-serif; background: #100e11; color: #f7eeea; --mudo: #cabbc1; --borde: #463541; --oro: #ffc98b }
+body { margin: 0 }
+.wrap { width: min(1120px, calc(100% - 40px)); margin: auto }
+.top { background: #1d141c; border-bottom: 1px solid var(--borde) }
+.top-inner, .top-inner div { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px }
+.top strong { letter-spacing: .24em; color: var(--oro) }
+.top a { color: #ffe0bb; font-size: .88rem }
+#conexion { color: var(--mudo); font-size: .88rem }
+.intro { padding: 38px 0 25px }
+h1,h2,p { margin: 0 }
+h1 { font: normal clamp(2.5rem, 6vw, 4.7rem)/1 Georgia, serif; letter-spacing: -.055em }
+h2 { font-size: 1.12rem }
+p { color: var(--mudo); line-height: 1.5 }
+.intro p { margin-top: 12px }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(255px, 30%); gap: 18px; padding-bottom: 30px }
+.panel { background: #201820; border: 1px solid var(--borde); border-radius: 12px }
+.sala { padding: 26px clamp(12px, 4vw, 45px); background: radial-gradient(ellipse at top, #3c212c, #201820 68%) }
+.pantalla { text-transform: uppercase; text-align: center; letter-spacing: .24em; color: #f1ced5; font-size: .74rem; border-top: 3px solid #e29e9f; border-radius: 60% 60% 0 0; padding-top: 13px; margin: 3px auto 28px; width: 82% }
+.fila { display: grid; grid-template-columns: 19px repeat(4, minmax(0, 1fr)) 10px repeat(4, minmax(0, 1fr)); gap: clamp(4px, 1vw, 10px); align-items: center; margin-bottom: 10px }
+.fila span { color: var(--mudo); font-size: .73rem }
+.fila button:nth-of-type(5) { grid-column: 7 }
+button { font: inherit; color: inherit; border: 1px solid #735061; background: #382733; cursor: pointer; border-radius: 7px; padding: 10px 12px; font-weight: 650 }
+button:focus-visible, a:focus-visible { outline: 2px solid #fff3d4; outline-offset: 3px }
+button:disabled { opacity: .58; cursor: default }
+.asiento { min-height: clamp(34px, 5vw, 53px); padding: 3px; border-radius: 8px 8px 4px 4px; font-size: clamp(.67rem, 1.55vw, .9rem); border-bottom-width: 4px }
+.asiento:hover { background: #55384a }
+.asiento.mia { background: #74412d; border-color: #e6a970 }
+.asiento.ocupada { background: #2b242a; color: #bfb0b8; border-color: #54454e }
+.asiento[aria-pressed=true] { outline: 2px solid var(--oro); outline-offset: 2px }
+.leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; font-size: .8rem; color: var(--mudo); margin-top: 23px }
+.leyenda i { display: inline-block; width: 10px; height: 10px; background: #735061; border-radius: 2px; margin-right: 3px }
+.leyenda span:nth-child(2) i { background: #e6a970 }
+.leyenda span:nth-child(3) i { background: #54454e }
+.lateral { display: flex; flex-direction: column; gap: 14px }
+.resumen, .demo { padding: 20px }
+.boleto { display: flex; align-items: center; gap: 12px; padding: 13px 0; color: var(--mudo) }
+.boleto strong { color: var(--oro); font-size: 2rem }
+.lateral button { width: 100% }
+.primario { background: var(--oro); color: #301a13; border-color: var(--oro) }
+.lateral p { font-size: .87rem; margin-top: 9px }
+.lateral p:empty { display: none }
+.demo button { margin-top: 12px }
+#resultado { color: #ffe0bb }
+@media (max-width: 720px) { .layout { grid-template-columns: 1fr } .top-inner div { gap: 10px } .wrap { width: calc(100% - 24px) } .intro { padding-top: 24px } }

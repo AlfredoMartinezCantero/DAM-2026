@@ -1,0 +1,425 @@
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca de código</title>
+    <style>
+      *{
+        box-sizing:border-box;
+      }
+
+      body{
+        margin:20px;
+        font-family:Arial,sans-serif;
+        background:#f0f0f0;
+      }
+
+      main{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(0,1fr));
+        grid-auto-rows:10px;
+        grid-auto-flow:dense;
+        gap:10px;
+      }
+
+      article{
+        border-radius:8px;
+        color:white;
+        min-width:0;
+        align-self:start;
+      }
+
+      .contenido{
+        padding:15px;
+      }
+
+      header{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:10px;
+        margin-bottom:15px;
+      }
+
+      h2{
+        margin:0;
+        font-size:16px;
+      }
+
+      pre{
+        background:rgba(0,0,0,0.2);
+        padding:15px;
+        border-radius:5px;
+        font-family:monospace;
+        font-size:13px;
+        line-height:1.5;
+        margin:0;
+        white-space:pre-wrap;
+        overflow-wrap:anywhere;
+        tab-size:2;
+      }
+
+      code{
+        font:inherit;
+      }
+
+      button{
+        background:rgba(255,255,255,0.15);
+        border:1px solid rgba(255,255,255,0.4);
+        border-radius:4px;
+        padding:6px 12px;
+        color:white;
+        cursor:pointer;
+        transition:background 0.2s;
+      }
+
+      button:hover{
+        background:rgba(255,255,255,0.35);
+      }
+
+      article:nth-child(1){background:#e74c3c;}
+      article:nth-child(2){background:#3498db;}
+      article:nth-child(3){background:#2ecc71;}
+      article:nth-child(4){background:#d4a017;}
+      article:nth-child(5){background:#9b59b6;}
+      article:nth-child(6){background:#e67e22;}
+      article:nth-child(7){background:#1abc9c;}
+    </style>
+  </head>
+  <body>
+    <main>
+
+      <article>
+        <div class="contenido">
+          <header>
+            <h2>HTML - Estructura básica</h2>
+            <button>Copiar</button>
+          </header>
+          <pre><code>&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    Hola mundo
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </article>
+
+      <article>
+        <div class="contenido">
+          <header>
+            <h2>PHP - SQLite</h2>
+            <button>Copiar</button>
+          </header>
+          <pre><code>&lt;?php
+
+$db = new SQLite3("datos.db");
+
+$resultado = $db-&gt;query(
+  "SELECT * FROM clientes"
+);
+
+while($fila = $resultado-&gt;fetchArray(SQLITE3_ASSOC)){
+  echo $fila["nombre"];
+}
+
+$db-&gt;close();
+
+?&gt;</code></pre>
+        </div>
+      </article>
+
+      <article>
+        <div class="contenido">
+          <header>
+            <h2>CSS - Estilos básicos</h2>
+            <button>Copiar</button>
+          </header>
+          <pre><code>body{
+  font-family:Arial;
+  margin:0;
+  background:#eee;
+}
+
+h1{
+  color:steelblue;
+}</code></pre>
+        </div>
+      </article>
+
+      <article>
+        <div class="contenido">
+          <header>
+            <h2>JavaScript - Eventos</h2>
+            <button>Copiar</button>
+          </header>
+          <pre><code>let boton = document.querySelector("button");
+
+boton.onclick = function(){
+  console.log("Pulsado");
+}</code></pre>
+        </div>
+      </article>
+
+      <article>
+        <div class="contenido">
+          <header>
+            <h2>SQL - Consultas</h2>
+            <button>Copiar</button>
+          </header>
+          <pre><code>SELECT * FROM clientes;
+
+INSERT INTO clientes
+(nombre) VALUES ('Ana');
+
+UPDATE clientes
+SET nombre = 'Juan'
+WHERE id = 1;
+
+DELETE FROM clientes
+WHERE id = 1;</code></pre>
+        </div>
+      </article>
+
+      <article>
+        <div class="contenido">
+          <header>
+            <h2>Python - Flask</h2>
+            <button>Copiar</button>
+          </header>
+          <pre><code>from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def inicio():
+    return "Hola mundo"
+
+@app.route("/clientes")
+def clientes():
+    return [
+        {"nombre":"Ana"},
+        {"nombre":"Juan"}
+    ]
+
+if __name__ == "__main__":
+    app.run(
+        host="127.0.0.1",
+        port=5000
+    )</code></pre>
+        </div>
+      </article>
+
+      <article>
+        <div class="contenido">
+          <header>
+            <h2>JavaScript - Fetch JSON</h2>
+            <button>Copiar</button>
+          </header>
+          <pre><code>fetch("clientes.php")
+  .then(respuesta =&gt; respuesta.json())
+  .then(datos =&gt; {
+    datos.forEach(cliente =&gt; {
+      console.log(cliente.nombre);
+    });
+  });</code></pre>
+        </div>
+      </article>
+
+    </main>
+
+    <script>
+
+      // Parámetros de configuración
+
+      const ancho_columna = 120;
+      const alto_fila = 10;
+      const separacion = 10;
+
+      const grid = document.querySelector("main");
+      const bloques = document.querySelectorAll("article");
+
+      // Canvas auxiliar para medir la longitud del texto
+
+      const lienzo = document.createElement("canvas");
+      const contexto = lienzo.getContext("2d");
+
+      function reorganizar(){
+
+        // Calculamos cuántas columnas caben en pantalla
+
+        let ancho_disponible = grid.clientWidth;
+
+        let columnas = Math.max(
+          1,
+          Math.floor(
+            (ancho_disponible + separacion) /
+            (ancho_columna + separacion)
+          )
+        );
+
+        grid.style.gridTemplateColumns =
+          `repeat(${columnas},minmax(0,1fr))`;
+
+        // Calculamos el ancho real de cada columna
+
+        let ancho_real = (
+          ancho_disponible -
+          (columnas - 1) * separacion
+        ) / columnas;
+
+        // Calculamos la anchura de cada bloque
+
+        bloques.forEach(function(bloque){
+
+          let codigo = bloque.querySelector("code");
+          let titulo = bloque.querySelector("h2");
+          let boton = bloque.querySelector("button");
+
+          let estilo = getComputedStyle(codigo);
+
+          contexto.font =
+            estilo.fontSize + " " + estilo.fontFamily;
+
+          let lineas = codigo.textContent.split("\n");
+          let ancho_maximo = 0;
+
+          // Buscamos la línea más larga
+
+          lineas.forEach(function(linea){
+
+            let ancho = contexto.measureText(
+              linea.replace(/\t/g,"  ")
+            ).width;
+
+            ancho_maximo = Math.max(
+              ancho_maximo,
+              ancho
+            );
+
+          });
+
+          // También tenemos en cuenta la cabecera
+
+          let ancho_cabecera =
+            titulo.scrollWidth +
+            boton.offsetWidth + 40;
+
+          let ancho_necesario = Math.max(
+            ancho_maximo + 62,
+            ancho_cabecera
+          );
+
+          // Calculamos el colspan dinámico
+
+          let colspan = Math.ceil(
+            (ancho_necesario + separacion) /
+            (ancho_real + separacion)
+          );
+
+          colspan = Math.max(
+            1,
+            Math.min(columnas,colspan)
+          );
+
+          bloque.style.gridColumn =
+            "span " + colspan;
+
+        });
+
+        // Una vez establecidas las anchuras,
+        // calculamos las alturas reales
+
+        bloques.forEach(function(bloque){
+
+          let contenido = bloque.querySelector(".contenido");
+
+          let altura = contenido.getBoundingClientRect().height;
+
+          // Calculamos el rowspan dinámico
+
+          let rowspan = Math.ceil(
+            (altura + separacion) /
+            (alto_fila + separacion)
+          );
+
+          bloque.style.gridRow =
+            "span " + rowspan;
+
+        });
+
+      }
+
+      // Funcionalidad de copiar código
+
+      document.querySelectorAll("button").forEach(function(boton){
+
+        boton.onclick = async function(){
+
+          let codigo = boton
+            .closest("article")
+            .querySelector("code")
+            .textContent;
+
+          try{
+
+            if(navigator.clipboard && window.isSecureContext){
+
+              await navigator.clipboard.writeText(codigo);
+
+            }else{
+
+              // Alternativa para servidores HTTP locales
+
+              let temporal = document.createElement("textarea");
+
+              temporal.value = codigo;
+              temporal.style.position = "fixed";
+              temporal.style.opacity = "0";
+
+              document.body.appendChild(temporal);
+
+              temporal.select();
+
+              let copiado = document.execCommand("copy");
+
+              temporal.remove();
+
+              if(!copiado){
+                throw new Error("No se pudo copiar");
+              }
+
+            }
+
+            boton.textContent = "¡Copiado!";
+
+          }catch(error){
+
+            boton.textContent = "Error al copiar";
+
+          }
+
+          setTimeout(function(){
+            boton.textContent = "Copiar";
+          },1500);
+
+        };
+
+      });
+
+      // Reorganizamos cuando cambia el tamaño de la ventana
+
+      window.addEventListener("resize",reorganizar);
+      window.addEventListener("load",reorganizar);
+
+      reorganizar();
+
+    </script>
+  </body>
+</html>

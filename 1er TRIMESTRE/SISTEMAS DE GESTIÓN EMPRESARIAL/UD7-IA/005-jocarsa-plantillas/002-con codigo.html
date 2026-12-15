@@ -1,0 +1,197 @@
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <style>
+      body{
+        margin:20px;
+        font-family:Arial,sans-serif;
+        background:#f0f0f0;
+      }
+
+      main{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        grid-auto-rows:220px;
+        gap:10px;
+      }
+
+      article{
+        border-radius:5px;
+        padding:15px;
+        color:white;
+        overflow:auto;
+        min-width:0;
+      }
+
+      h2{
+        margin:0 0 15px 0;
+        font-size:18px;
+      }
+
+      pre{
+        background:rgba(0,0,0,0.2);
+        padding:15px;
+        border-radius:5px;
+        overflow:auto;
+        font-size:13px;
+        line-height:1.5;
+        margin:0;
+      }
+
+      article:nth-child(1){
+        background:#e74c3c;
+        grid-column:span 2;
+      }
+
+      article:nth-child(2){
+        background:#3498db;
+        grid-row:span 2;
+      }
+
+      article:nth-child(3){
+        background:#2ecc71;
+      }
+
+      article:nth-child(4){
+        background:#d4a017;
+      }
+
+      article:nth-child(5){
+        background:#9b59b6;
+      }
+
+      article:nth-child(6){
+        background:#e67e22;
+        grid-row:span 2;
+      }
+
+      article:nth-child(7){
+        background:#1abc9c;
+        grid-column:span 3;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+
+      <article>
+        <h2>HTML - Estructura básica</h2>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    Hola mundo
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </article>
+
+      <article>
+        <h2>PHP - SQLite</h2>
+        <pre><code>&lt;?php
+
+$db = new SQLite3("datos.db");
+
+// Realizamos una consulta
+
+$resultado = $db-&gt;query(
+  "SELECT * FROM clientes"
+);
+
+// Recorremos los resultados
+
+while(
+  $fila = $resultado-&gt;fetchArray(
+    SQLITE3_ASSOC
+  )
+){
+  echo $fila["nombre"];
+}
+
+// Cerramos la conexión
+
+$db-&gt;close();
+
+?&gt;</code></pre>
+      </article>
+
+      <article>
+        <h2>CSS - Estilos básicos</h2>
+        <pre><code>body{
+  font-family:Arial;
+  margin:0;
+  background:#eee;
+}
+
+h1{
+  color:steelblue;
+}</code></pre>
+      </article>
+
+      <article>
+        <h2>JavaScript - Eventos</h2>
+        <pre><code>let boton = document
+  .querySelector("button");
+
+boton.onclick = function(){
+  console.log("Pulsado");
+}</code></pre>
+      </article>
+
+      <article>
+        <h2>SQL - Consultas</h2>
+        <pre><code>SELECT * FROM clientes;
+
+INSERT INTO clientes
+(nombre) VALUES ('Ana');
+
+UPDATE clientes
+SET nombre = 'Juan'
+WHERE id = 1;
+
+DELETE FROM clientes
+WHERE id = 1;</code></pre>
+      </article>
+
+      <article>
+        <h2>Python - Flask</h2>
+        <pre><code>from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def inicio():
+    return "Hola mundo"
+
+@app.route("/clientes")
+def clientes():
+    return [
+        {"nombre":"Ana"},
+        {"nombre":"Juan"}
+    ]
+
+if __name__ == "__main__":
+    app.run(
+        host="127.0.0.1",
+        port=5000
+    )</code></pre>
+      </article>
+
+      <article>
+        <h2>JavaScript - Fetch JSON</h2>
+        <pre><code>fetch("clientes.php")
+  .then(respuesta =&gt; respuesta.json())
+  .then(datos =&gt; {
+    datos.forEach(cliente =&gt; {
+      console.log(cliente.nombre);
+    });
+  });</code></pre>
+      </article>
+
+    </main>
+  </body>
+</html>

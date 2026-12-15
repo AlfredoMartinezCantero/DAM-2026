@@ -1,0 +1,72 @@
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <style>
+      body{
+        margin:20px;
+        font-family:Arial,sans-serif;
+      }
+
+      main{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        grid-template-rows:repeat(3,150px);
+        gap:10px;
+      }
+
+      article{
+        border-radius:5px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:white;
+        font-size:30px;
+      }
+
+      article:nth-child(1){
+        background:#e74c3c;
+        grid-column:span 2;
+      }
+
+      article:nth-child(2){
+        background:#3498db;
+        grid-row:span 2;
+      }
+
+      article:nth-child(3){
+        background:#2ecc71;
+      }
+
+      article:nth-child(4){
+        background:#f1c40f;
+      }
+
+      article:nth-child(5){
+        background:#9b59b6;
+      }
+
+      article:nth-child(6){
+        background:#e67e22;
+        grid-row:span 2;
+      }
+
+      article:nth-child(7){
+        background:#1abc9c;
+        grid-column:span 3;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>1</article>
+      <article>2</article>
+      <article>3</article>
+      <article>4</article>
+      <article>5</article>
+      <article>6</article>
+      <article>7</article>
+    </main>
+  </body>
+</html>

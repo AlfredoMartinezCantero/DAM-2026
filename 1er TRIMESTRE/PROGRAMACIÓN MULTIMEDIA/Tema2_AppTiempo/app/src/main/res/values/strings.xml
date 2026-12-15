@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos por defecto (inglés). La traducción española está en values-es. -->
+<resources>
+    <string name="app_name">Weather</string>
+
+    <!-- Búsqueda y ubicación -->
+    <string name="search_label">City</string>
+    <string name="search_button">Search</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="my_location">My location</string>
+    <string name="query_error_empty">Type the name of a city.</string>
+    <string name="query_error_too_short">The name must have at least %1$d characters.</string>
+    <string name="query_error_too_long">The name can have at most %1$d characters.</string>
+    <string name="query_error_invalid_chars">Use only letters, spaces, dots, apostrophes and hyphens.</string>
+    <string name="query_error_not_found">No city found with that name.</string>
+
+    <!-- Permisos -->
+    <string name="location_rationale_title">Use your location?</string>
+    <string name="location_rationale_text">We only use your approximate location to show the weather where you are. It is not saved precisely or shared with anyone.</string>
+    <string name="continue_label">Continue</string>
+    <string name="not_now">Not now</string>
+    <string name="location_denied_message">Without location you can still search for a city.</string>
+    <string name="location_permanently_denied">Location permission was denied permanently. You can enable it in the app settings.</string>
+    <string name="open_settings">Open app settings</string>
+    <string name="enable_rain_alerts">Turn on rain alerts</string>
+
+    <!-- Unidades -->
+    <string name="unit_celsius">°C</string>
+    <string name="unit_fahrenheit">°F</string>
+    <string name="temperature_degrees">%1$d°</string>
+
+    <!-- Estados -->
+    <string name="loading">Loading forecast…</string>
+    <string name="empty_title">No place selected</string>
+    <string name="empty_text">Search for a city or use your location to see the forecast.</string>
+    <string name="retry">Retry</string>
+    <string name="last_updated">Saved forecast · updated %1$s</string>
+
+    <!-- Errores (paso 3) -->
+    <string name="error_no_connection">No internet connection. Check Wi-Fi or mobile data.</string>
+    <string name="error_timeout">The weather server is taking too long to answer. Try again in a moment.</string>
+    <string name="error_server">The weather server returned an error (%1$d). Try again later.</string>
+    <string name="error_malformed">The server answered with data we could not read.</string>
+    <string name="error_connection">The connection was interrupted or is not secure.</string>
+    <string name="error_location">Could not get your location. Check that location is turned on.</string>
+
+    <!-- Previsión -->
+    <string name="today">Today</string>
+    <string name="rain_probability">☂ %1$d%%</string>
+    <string name="max_min">%1$s / %2$s</string>
+    <string name="pressure">Pressure: %1$.0f hPa</string>
+    <string name="share">Share</string>
+    <string name="see_on_map">See on map</string>
+    <string name="share_chooser_title">Share forecast</string>
+    <string name="share_text">Weather in %1$s: %2$s, %3$s. Tomorrow: %4$s, %5$d%% chance of rain. Data: Open-Meteo.com</string>
+    <string name="no_maps_app">There is no maps app installed.</string>
+    <string name="shake_hint">Shake to refresh</string>
+    <string name="shake_detected">Refreshing…</string>
+    <string name="data_attribution">Data: Open-Meteo.com</string>
+
+    <!-- Condiciones (código WMO) -->
+    <string name="condition_clear">Clear sky</string>
+    <string name="condition_partly_cloudy">Partly cloudy</string>
+    <string name="condition_overcast">Overcast</string>
+    <string name="condition_fog">Fog</string>
+    <string name="condition_drizzle">Drizzle</string>
+    <string name="condition_rain">Rain</string>
+    <string name="condition_snow">Snow</string>
+    <string name="condition_thunderstorm">Thunderstorm</string>
+    <string name="condition_unknown">Unknown</string>
+
+    <!-- Notificación (paso 7) -->
+    <string name="channel_rain_name">Rain alerts</string>
+    <string name="channel_rain_description">Warns you if it is going to rain tomorrow.</string>
+    <string name="rain_notification_title">It will rain tomorrow (%1$d%%)</string>
+    <string name="rain_notification_text">Take your umbrella ☂</string>
+</resources>

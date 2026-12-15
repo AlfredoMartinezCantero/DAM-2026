@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">El tiempo</string>
+
+    <!-- Búsqueda y ubicación -->
+    <string name="search_label">Ciudad</string>
+    <string name="search_button">Buscar</string>
+    <string name="use_my_location">Usar mi ubicación</string>
+    <string name="my_location">Mi ubicación</string>
+    <string name="query_error_empty">Escribe el nombre de una ciudad.</string>
+    <string name="query_error_too_short">El nombre debe tener al menos %1$d caracteres.</string>
+    <string name="query_error_too_long">El nombre puede tener como máximo %1$d caracteres.</string>
+    <string name="query_error_invalid_chars">Usa solo letras, espacios, puntos, apóstrofos y guiones.</string>
+    <string name="query_error_not_found">No se ha encontrado ninguna ciudad con ese nombre.</string>
+
+    <!-- Permisos -->
+    <string name="location_rationale_title">¿Usar tu ubicación?</string>
+    <string name="location_rationale_text">Solo usamos tu ubicación aproximada para mostrarte el tiempo de donde estás. No se guarda con precisión ni se comparte con nadie.</string>
+    <string name="continue_label">Continuar</string>
+    <string name="not_now">Ahora no</string>
+    <string name="location_denied_message">Sin ubicación puedes seguir buscando una ciudad.</string>
+    <string name="location_permanently_denied">Has denegado el permiso de ubicación de forma permanente. Puedes activarlo en los ajustes de la app.</string>
+    <string name="open_settings">Abrir ajustes de la app</string>
+    <string name="enable_rain_alerts">Activar avisos de lluvia</string>
+
+    <!-- Unidades -->
+    <string name="unit_celsius">°C</string>
+    <string name="unit_fahrenheit">°F</string>
+    <string name="temperature_degrees">%1$d°</string>
+
+    <!-- Estados -->
+    <string name="loading">Cargando la previsión…</string>
+    <string name="empty_title">Ningún sitio seleccionado</string>
+    <string name="empty_text">Busca una ciudad o usa tu ubicación para ver la previsión.</string>
+    <string name="retry">Reintentar</string>
+    <string name="last_updated">Previsión guardada · actualizada a las %1$s</string>
+
+    <!-- Errores (paso 3) -->
+    <string name="error_no_connection">No hay conexión a internet. Revisa el wifi o los datos móviles.</string>
+    <string name="error_timeout">El servidor del tiempo tarda demasiado en responder. Inténtalo de nuevo en un momento.</string>
+    <string name="error_server">El servidor del tiempo ha devuelto un error (%1$d). Inténtalo más tarde.</string>
+    <string name="error_malformed">El servidor ha respondido con datos que no se pueden leer.</string>
+    <string name="error_connection">La conexión se ha cortado o no es segura.</string>
+    <string name="error_location">No se ha podido obtener tu ubicación. Comprueba que la ubicación está activada.</string>
+
+    <!-- Previsión -->
+    <string name="today">Hoy</string>
+    <string name="rain_probability">☂ %1$d %%</string>
+    <string name="max_min">%1$s / %2$s</string>
+    <string name="pressure">Presión: %1$.0f hPa</string>
+    <string name="share">Compartir</string>
+    <string name="see_on_map">Ver en el mapa</string>
+    <string name="share_chooser_title">Compartir previsión</string>
+    <string name="share_text">El tiempo en %1$s: %2$s, %3$s. Mañana: %4$s, %5$d %% de probabilidad de lluvia. Datos: Open-Meteo.com</string>
+    <string name="no_maps_app">No hay ninguna app de mapas instalada.</string>
+    <string name="shake_hint">Agita para actualizar</string>
+    <string name="shake_detected">Actualizando…</string>
+    <string name="data_attribution">Datos: Open-Meteo.com</string>
+
+    <!-- Condiciones (código WMO) -->
+    <string name="condition_clear">Despejado</string>
+    <string name="condition_partly_cloudy">Parcialmente nuboso</string>
+    <string name="condition_overcast">Cubierto</string>
+    <string name="condition_fog">Niebla</string>
+    <string name="condition_drizzle">Llovizna</string>
+    <string name="condition_rain">Lluvia</string>
+    <string name="condition_snow">Nieve</string>
+    <string name="condition_thunderstorm">Tormenta</string>
+    <string name="condition_unknown">Desconocido</string>
+
+    <!-- Notificación (paso 7) -->
+    <string name="channel_rain_name">Avisos de lluvia</string>
+    <string name="channel_rain_description">Te avisa si mañana va a llover.</string>
+    <string name="rain_notification_title">Mañana lloverá (%1$d %%)</string>
+    <string name="rain_notification_text">Coge el paraguas ☂</string>
+</resources>

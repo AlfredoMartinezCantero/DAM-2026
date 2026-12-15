@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: js/demo-ui.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: js/demo-ui.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * Alfredo | iu · demostraciones
+ * Namespace técnico: Alfredo.iu
+ */
+window.Alfredo = window.Alfredo || {};
+window.Alfredo.iu = window.Alfredo.iu || {};
+
+(() => {
+  "use strict";
+
+  class ToastDemo {
+    constructor(selectorPila = "#toastStack") {
+      this.pila = document.querySelector(selectorPila);
+      this.iconos = {
+        success: "✓",
+        info: "i",
+        warning: "!",
+        danger: "×"
+      };
+    }
+
+    mostrar(tipo = "info", titulo = "Información", texto = "Mensaje de ejemplo") {
+      if (!this.pila) {
+        return;
+      }
+
+      const toast = document.createElement("article");
+      toast.className = `ju-toast is-${tipo}`;
+      toast.innerHTML = `
+        &lt;div class="ju-toast-icon">${this.iconos[tipo] || "i"}&lt;/div>
+        &lt;div>
+          &lt;p class="ju-toast-title">${titulo}&lt;/p>
+          &lt;p class="ju-toast-text">${texto}&lt;/p>
+        &lt;/div>
+        &lt;button class="ju-toast-close" type="button" aria-label="Cerrar">×&lt;/button>
+      `;
+
+      const cerrar = () => {
+        toast.classList.add("is-leaving");
+        setTimeout(() => toast.remove(), 240);
+      };
+
+      toast.querySelector(".ju-toast-close").addEventListener("click", cerrar);
+      this.pila.appendChild(toast);
+      setTimeout(cerrar, 5000);
+    }
+  }
+
+  /**
+   * Demostraciones de componentes de las páginas independientes (formularios y toasts).
+   * @memberof Alfredo.iu
+   * @private
+   */
+  class DemoIU {
+    constructor() {
+      this.toast = new ToastDemo();
+      this.textos = {
+        success: ["Guardado correctamente", "La operación se ha completado."],
+        info: ["Información", "Este es un mensaje informativo."],
+        warning: ["Revisión necesaria", "Conviene revisar los datos antes de continuar."],
+        danger: ["Operación fallida", "No se ha podido completar la operación."]
+      };
+    }
+
+    iniciar() {
+      document.addEventListener("click", (evento) => {
+        const boton = evento.target.closest("[data-toast]");
+
+        if (!boton) {
+          return;
+        }
+
+        const tipo = boton.dataset.toast;
+        this.toast.mostrar(tipo, ...this.textos[tipo]);
+      });
+
+      document.getElementById("formDemo")?.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+        this.toast.mostrar(
+          "success",
+          "Formulario guardado",
+          "El evento submit se ha capturado correctamente."
+        );
+      });
+    }
+  }
+
+  window.Alfredo.iu.ToastDemo = ToastDemo;
+  window.Alfredo.iu.DemoIU = DemoIU;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    window.Alfredo.iu.demo = new DemoIU();
+    window.Alfredo.iu.demo.iniciar();
+  });
+})();
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-api_chat.html">api/chat</a></li></ul><h3>Namespaces</h3><ul><li><a href="Alfredo.html">Alfredo</a></li><li><a href="Alfredo.iu.html">Alfredo.iu</a></li></ul><h3>Classes</h3><ul><li><a href="Alfredo.iu.Analitica.html">Alfredo.iu.Analitica</a></li><li><a href="Alfredo.iu.AplicacionIU.html">Alfredo.iu.AplicacionIU</a></li><li><a href="Alfredo.iu.AyudaCampos.html">Alfredo.iu.AyudaCampos</a></li><li><a href="Alfredo.iu.AyudaIU.html">Alfredo.iu.AyudaIU</a></li><li><a href="Alfredo.iu.BuscadorAyuda.html">Alfredo.iu.BuscadorAyuda</a></li><li><a href="Alfredo.iu.ChatIU.html">Alfredo.iu.ChatIU</a></li><li><a href="Alfredo.iu.ConfiguracionIU.html">Alfredo.iu.ConfiguracionIU</a></li><li><a href="Alfredo.iu.CopiaSeguridad.html">Alfredo.iu.CopiaSeguridad</a></li><li><a href="Alfredo.iu.DOM.html">Alfredo.iu.DOM</a></li><li><a href="Alfredo.iu.DatosInforme.html">Alfredo.iu.DatosInforme</a></li><li><a href="Alfredo.iu.Descargas.html">Alfredo.iu.Descargas</a></li><li><a href="Alfredo.iu.DictadoIU.html">Alfredo.iu.DictadoIU</a></li><li><a href="Alfredo.iu.DrawerIU.html">Alfredo.iu.DrawerIU</a></li><li><a href="Alfredo.iu.EstadoIU.html">Alfredo.iu.EstadoIU</a></li><li><a href="Alfredo.iu.Exportar.html">Alfredo.iu.Exportar</a></li><li><a href="Alfredo.iu.FocoIU.html">Alfredo.iu.FocoIU</a></li><li><a href="Alfredo.iu.Formato.html">Alfredo.iu.Formato</a></li><li><a href="Alfredo.iu.FormularioPedido.html">Alfredo.iu.FormularioPedido</a></li><li><a href="Alfredo.iu.GraficaInforme.html">Alfredo.iu.GraficaInforme</a></li><li><a href="Alfredo.iu.IdentidadIU.html">Alfredo.iu.IdentidadIU</a></li><li><a href="Alfredo.iu.InformesIU.html">Alfredo.iu.InformesIU</a></li><li><a href="Alfredo.iu.ModalIU.html">Alfredo.iu.ModalIU</a></li><li><a href="Alfredo.iu.ModuloDatos.html">Alfredo.iu.ModuloDatos</a></li><li><a href="Alfredo.iu.ModuloPedidos.html">Alfredo.iu.ModuloPedidos</a></li><li><a href="Alfredo.iu.OrigenDatos.html">Alfredo.iu.OrigenDatos</a></li><li><a href="Alfredo.iu.PanelIU.html">Alfredo.iu.PanelIU</a></li><li><a href="Alfredo.iu.PanelPreparacionPedido.html">Alfredo.iu.PanelPreparacionPedido</a></li><li><a href="Alfredo.iu.PlantillaPDF.html">Alfredo.iu.PlantillaPDF</a></li><li><a href="Alfredo.iu.RecorridoIU.html">Alfredo.iu.RecorridoIU</a></li><li><a href="Alfredo.iu.TablaIU.html">Alfredo.iu.TablaIU</a></li><li><a href="Alfredo.iu.TableroPreparacion.html">Alfredo.iu.TableroPreparacion</a></li><li><a href="Alfredo.iu.ToastIU.html">Alfredo.iu.ToastIU</a></li><li><a href="Alfredo.iu.Utilidades.html">Alfredo.iu.Utilidades</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

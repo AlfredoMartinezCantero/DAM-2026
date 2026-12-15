@@ -1,0 +1,8 @@
+# Dependencias para generar la documentación (MkDocs). Instalación:
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements-docs.txt      (Windows)
+#   .venv/bin/python -m pip install -r requirements-docs.txt          (Linux/macOS)
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+mkdocs-print-site-plugin==3.0.1
+pymdown-extensions==14.0

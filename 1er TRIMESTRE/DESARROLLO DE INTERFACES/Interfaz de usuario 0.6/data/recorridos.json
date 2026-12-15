@@ -1,0 +1,29 @@
+{
+  "descripcion": "Recorridos guiados de la aplicación. Cada paso abre su pantalla (ruta) y resalta un control (selector).",
+  "recorridos": {
+    "primeros-pasos": {
+      "titulo": "Primeros pasos",
+      "pantallas": ["resumen", "clientes", "productos", "pedidos", "preparacion", "configuracion"],
+      "pasos": [
+        { "ruta": "resumen", "selector": "#navegacion", "titulo": "Menú principal", "texto": "Desde aquí cambias de pantalla: clientes, productos, pedidos, preparación, informes y configuración." },
+        { "ruta": "resumen", "selector": ".stats-grid", "titulo": "Indicadores", "texto": "El resumen calcula importes, pedidos pendientes y existencias con tus registros actuales." },
+        { "ruta": "clientes", "selector": ".search-box", "titulo": "Buscador", "texto": "Filtra la tabla mientras escribes, sin distinguir tildes ni mayúsculas. Atajo: / o Ctrl K." },
+        { "ruta": "clientes", "selector": "#nuevo", "titulo": "Crear registros", "texto": "Abre el formulario lateral para añadir un registro a la pantalla en la que estás." },
+        { "ruta": "clientes", "selector": ".table-panel", "titulo": "Tabla de registros", "texto": "Pulsa una cabecera para ordenar y una fila para editarla. Abajo eliges cuántas filas ver por página." },
+        { "ruta": "clientes", "selector": "#exportarCSV", "titulo": "Exportar", "texto": "Descarga en CSV los registros filtrados, en el mismo orden que ves en pantalla." },
+        { "ruta": "clientes", "selector": "#ayudaAbrir", "titulo": "Ayuda de cada pantalla", "texto": "Pulsa ? o la tecla F1 para ver la ayuda de la pantalla o del campo en el que estás." },
+        { "ruta": "clientes", "selector": "#chatAbrir", "titulo": "Asistente", "texto": "Resuelve dudas de uso y prepara borradores de clientes que siempre revisas antes de guardar." }
+      ]
+    },
+    "informes": {
+      "titulo": "Generar un informe",
+      "pantallas": ["informes"],
+      "pasos": [
+        { "ruta": "informes", "selector": "#informeTipo", "titulo": "Elige el informe", "texto": "Ventas agrupa pedidos con subtotales; Inventario agrupa productos por categoría." },
+        { "ruta": "informes", "selector": ".informe-grupo:not([hidden])", "titulo": "Filtros", "texto": "Decide qué registros salen en el informe: fechas, estado, cliente o categoría." },
+        { "ruta": "informes", "selector": "#generarInforme", "titulo": "Generar", "texto": "Crea el PDF con tus datos actuales. Si los filtros no devuelven registros, verás un aviso en lugar de un informe vacío." },
+        { "ruta": "informes", "selector": ".informe-acciones", "titulo": "Imprimir y exportar", "texto": "Imprime el informe o descárgalo en PDF, Excel, CSV o HTML." }
+      ]
+    }
+  }
+}

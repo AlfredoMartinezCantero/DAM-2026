@@ -1,0 +1,223 @@
+openapi: 3.0.3
+info:
+  title: API del asistente de Alfredo
+  version: "1.0.0"
+  description: |
+    Puente entre la interfaz de Alfredo y un modelo local de [Ollama](https://ollama.com/).
+    El navegador nunca llama a Ollama directamente: envía el mensaje a este punto de acceso,
+    que valida la entrada, aplica la política del asistente y devuelve una respuesta en texto
+    o un **borrador de cliente** para revisar en el formulario.
+
+    La implementan dos archivos equivalentes: `api/chat.cjs` (servidor de Node, `npm start`)
+    y `api/chat.php` (Apache/XAMPP). Ninguno lee ni modifica los datos de la aplicación.
+  license:
+    name: Uso educativo
+servers:
+  - url: http://127.0.0.1:8766
+    description: Servidor local de desarrollo (npm start)
+tags:
+  - name: Asistente
+    description: Conversación con el modelo local
+paths:
+  /api/chat.php:
+    post:
+      tags: [Asistente]
+      operationId: enviarMensaje
+      summary: Enviar un mensaje al asistente
+      description: |
+        Recibe el mensaje y, opcionalmente, los últimos intercambios de la conversación.
+
+        - Preguntas sobre las capacidades del asistente o peticiones de consultar stock o registros
+          reciben una **respuesta fija verificada**, sin llamar al modelo.
+        - Peticiones explícitas de crear un cliente activan el **modo borrador**: el modelo
+          extrae los datos y la respuesta incluye `accion.tipo = preparar_cliente`.
+        - El resto se responde como conversación de ayuda (`accion: null`).
+
+        El modelo genera como máximo 1024 tokens en modo ayuda y 2048 en modo borrador.
+        La espera máxima es `timeoutSegundos` de `api/ollama.json` (180 s).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Peticion"
+            examples:
+              ayuda:
+                summary: Pregunta de uso
+                value:
+                  mensaje: ¿Cómo confirmo un pedido?
+                  historial: []
+              borrador:
+                summary: Alta de cliente
+                value:
+                  mensaje: Crea un cliente llamado Lucía Pérez Gómez, email lucia@ejemplo.es, de la empresa Norte SL
+                  historial: []
+              continuacion:
+                summary: Con historial
+                value:
+                  mensaje: Su teléfono es 600123123
+                  historial:
+                    - role: user
+                      content: Prepara el alta del cliente Lucía Pérez, lucia@ejemplo.es
+                    - role: assistant
+                      content: He preparado un borrador de cliente…
+      responses:
+        "200":
+          description: Respuesta del asistente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Respuesta"
+              examples:
+                ayuda:
+                  summary: Respuesta de ayuda
+                  value:
+                    respuesta: Abre Pedidos, edita el pedido, elige el estado Confirmado y pulsa Guardar.
+                    accion: null
+                borrador:
+                  summary: Borrador de cliente
+                  value:
+                    respuesta: He preparado un borrador de cliente. Pulsa «Revisar nuevo cliente», comprueba los campos y completa los que falten. Todavía no se ha guardado ningún registro.
+                    accion:
+                      tipo: preparar_cliente
+                      datos:
+                        nombre: Lucía
+                        apellidos: Pérez Gómez
+                        email: lucia@ejemplo.es
+                        telefono: ""
+                        empresa: Norte SL
+                        observaciones: ""
+        "400":
+          description: |
+            Entrada incorrecta. Mensajes posibles: «Introduce un mensaje de texto.»,
+            «El mensaje admite un máximo de 4000 caracteres.», «El historial debe contener como
+            máximo 6 intercambios completos.», «El historial contiene un mensaje incorrecto.»,
+            «El JSON enviado no es válido.»
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { respuesta: El mensaje admite un máximo de 4000 caracteres., accion: null }
+        "405":
+          description: "Método distinto de POST. Incluye la cabecera `Allow: POST`."
+          headers:
+            Allow:
+              schema: { type: string, example: POST }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { respuesta: Utiliza POST para enviar un mensaje., accion: null }
+        "413":
+          description: Cuerpo mayor de 1 MiB.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { respuesta: La petición es demasiado grande., accion: null }
+        "415":
+          description: El cuerpo no es `application/json`.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { respuesta: Envía el mensaje como application/json., accion: null }
+        "500":
+          description: Error inesperado del servidor.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { respuesta: No se pudo procesar la consulta., accion: null }
+        "502":
+          description: |
+            Ollama no está disponible, no tiene el modelo o devolvió una respuesta incorrecta.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { respuesta: No se ha podido conectar con Ollama. Comprueba que esté ejecutándose en el equipo del servidor., accion: null }
+        "503":
+          description: Solo en `chat.php`. Falta la extensión cURL de PHP.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "504":
+          description: Ollama ha superado el tiempo de espera.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { respuesta: Ollama ha superado el tiempo de espera. Vuelve a intentarlo., accion: null }
+components:
+  schemas:
+    Peticion:
+      type: object
+      required: [mensaje]
+      properties:
+        mensaje:
+          type: string
+          minLength: 1
+          maxLength: 4000
+          description: Texto del usuario. Se recortan los espacios de los extremos; no puede quedar vacío.
+        historial:
+          type: array
+          maxItems: 12
+          description: |
+            Intercambios anteriores, del más antiguo al más reciente. Número par de elementos
+            que alternan `user` y `assistant`, empezando por `user` (como máximo 6 intercambios).
+            Si se omite, se toma como vacío.
+          items:
+            $ref: "#/components/schemas/MensajeHistorial"
+    MensajeHistorial:
+      type: object
+      required: [role, content]
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+          minLength: 1
+          maxLength: 16000
+          description: No vacío. Máximo 4000 caracteres en los mensajes `user` y 16000 en los `assistant`.
+    Respuesta:
+      type: object
+      required: [respuesta, accion]
+      properties:
+        respuesta:
+          type: string
+          description: Texto para mostrar al usuario. Se muestra como texto plano, nunca como HTML.
+        accion:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AccionPrepararCliente"
+          description: "`null` salvo cuando el asistente ha preparado un borrador de cliente."
+    AccionPrepararCliente:
+      type: object
+      required: [tipo, datos]
+      properties:
+        tipo:
+          type: string
+          enum: [preparar_cliente]
+        datos:
+          $ref: "#/components/schemas/BorradorCliente"
+    BorradorCliente:
+      type: object
+      description: |
+        Datos para rellenar el formulario de **Nuevo cliente**. No se guarda nada: el usuario
+        revisa el formulario y pulsa Guardar. Los campos sin dato llegan como cadena vacía.
+      required: [nombre, apellidos, email, telefono, empresa, observaciones]
+      properties:
+        nombre: { type: string }
+        apellidos: { type: string }
+        email: { type: string }
+        telefono: { type: string }
+        empresa: { type: string }
+        observaciones:
+          type: string
+          description: Información adicional con sus etiquetas (método de pago, fecha de creación…).
+    Error:
+      type: object
+      required: [respuesta, accion]
+      properties:
+        respuesta:
+          type: string
+          description: Mensaje del error en español, listo para mostrar.
+        accion:
+          type: object
+          nullable: true
+          description: Siempre `null` en los errores.

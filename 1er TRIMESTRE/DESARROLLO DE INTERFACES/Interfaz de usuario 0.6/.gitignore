@@ -1,0 +1,4 @@
+node_modules/
+# Entorno de Python para generar la documentación
+.venv/
+__pycache__/

@@ -1,0 +1,53 @@
+erDiagram
+    CLIENTE ||--o{ PEDIDO : "realiza"
+    PEDIDO ||--|{ LINEA_PEDIDO : "contiene"
+    PRODUCTO ||--o{ LINEA_PEDIDO : "aparece en"
+    PEDIDO ||--o| PREPARACION : "registra"
+
+    CLIENTE {
+        int id PK
+        string nombre "obligatorio"
+        string apellidos
+        string email "obligatorio"
+        string telefono
+        string empresa
+        date fecha_nacimiento
+        int numero_empleados
+        decimal facturacion
+        string web
+        string tipo_cliente
+        bool activo
+        string observaciones
+    }
+    PRODUCTO {
+        int id PK
+        string nombre "obligatorio"
+        string descripcion
+        string categoria "obligatorio"
+        decimal precio "obligatorio"
+        int stock "obligatorio"
+        date fecha_alta
+        string fabricante
+        string web
+        bool disponible
+    }
+    PEDIDO {
+        int id PK
+        string nombre "Pedido #id"
+        int cliente_id FK
+        string cliente "copia del nombre"
+        date fecha
+        string estado "pendiente | confirmado | cancelado"
+        string notas
+        decimal total "derivado de las lineas"
+    }
+    LINEA_PEDIDO {
+        int producto_id FK
+        string nombre "copia del producto"
+        int cantidad
+        int precio_centimos "copia del precio"
+    }
+    PREPARACION {
+        int_array productos "lineas preparadas"
+        bool lista
+    }

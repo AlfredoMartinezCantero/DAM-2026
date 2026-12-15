@@ -1,0 +1,1138 @@
+{
+ "descripcion": "Generado por scripts/generar-ayuda.mjs a partir de docs/. No editar: cambia la documentación y vuelve a generarlo.",
+ "pantallas": {
+  "clientes": {
+   "titulo": "Clientes",
+   "enlace": "usuario/clientes/",
+   "html": "<ol>\n<li><strong>Crear</strong>: pulsa <strong>+ Nuevo cliente</strong>, completa al menos <strong>Nombre</strong> y <strong>Correo electrónico</strong> y pulsa <strong>Crear</strong>.</li>\n<li><strong>Buscar</strong>: escribe en el buscador de la cabecera (atajo <kbd>/</kbd>). No distingue tildes ni mayúsculas.</li>\n<li><strong>Filtrar</strong> por empresa con el desplegable <strong>Empresa</strong> de la tabla.</li>\n<li><strong>Editar</strong>: pulsa la fila o su botón <strong>Editar</strong>.</li>\n<li><strong>Eliminar</strong>: botón <strong>Eliminar</strong> de la fila. No se puede eliminar un cliente que tenga pedidos.</li>\n<li><strong>Exportar CSV</strong> descarga los clientes filtrados, en el orden en que los ves.</li>\n</ol>"
+  },
+  "configuracion": {
+   "titulo": "Configuración",
+   "enlace": "usuario/configuracion/",
+   "html": "<ul>\n<li><strong>Tablas compactas</strong> reduce la altura de las filas.</li>\n<li><strong>Umbral de stock bajo</strong>: los productos con stock disponible igual o inferior se marcan como stock bajo. También lo usa el informe de inventario.</li>\n<li><strong>Descargar copia JSON</strong> guarda clientes, productos y pedidos en un archivo.</li>\n<li><strong>Restaurar copia JSON</strong> sustituye los registros por los de una copia, después de comprobarla y de pedirte confirmación.</li>\n<li><strong>Restablecer datos iniciales</strong> borra los registros guardados y vuelve a los datos de ejemplo de la aplicación.</li>\n<li>Las preferencias se guardan al cambiarlas.</li>\n</ul>"
+  },
+  "identidad": {
+   "titulo": "Manual de identidad",
+   "enlace": "usuario/identidad-y-componentes/#manual-de-identidad",
+   "html": "<ul>\n<li>Presenta la <strong>marca</strong> Alfredo: símbolo, tipografía y tono.</li>\n<li>Los <strong>colores</strong> se leen del CSS de la aplicación; pulsa un código para copiarlo.</li>\n<li><strong>Descargar símbolo SVG</strong> guarda el logotipo y <strong>Exportar identidad JSON</strong> guarda marca y colores.</li>\n<li>El manual completo, en una página imprimible, está en <em>manual-identidad.html</em>.</li>\n</ul>"
+  },
+  "componentes": {
+   "titulo": "Componentes",
+   "enlace": "usuario/identidad-y-componentes/#componentes",
+   "html": "<ul>\n<li>Es una <strong>biblioteca de demostración</strong>: los formularios y botones de esta pantalla no guardan datos.</li>\n<li>Elige una ficha (<strong>Formulario</strong>, <strong>Login</strong>, <strong>Toasts</strong>, <strong>Modal / paneles</strong>) o arrástrala sobre el área central.</li>\n<li>Sirve para comprobar cómo se ven y se comportan los componentes de la interfaz.</li>\n</ul>"
+  },
+  "informes": {
+   "titulo": "Informes",
+   "enlace": "usuario/informes/",
+   "html": "<ol>\n<li>Elige el <strong>Informe</strong>: <em>Ventas</em> (pedidos agrupados) o <em>Inventario</em> (productos por categoría).</li>\n<li>Ajusta los <strong>filtros</strong>. Deciden qué registros entran en el informe.</li>\n<li>Elige el <strong>idioma</strong> y pulsa <strong>Generar informe</strong>. El PDF aparece en la vista previa.</li>\n<li>Usa <strong>Imprimir</strong> o exporta a <strong>PDF</strong>, <strong>Excel</strong>, <strong>CSV</strong> o <strong>HTML</strong>.</li>\n</ol>\n<ul>\n<li>Si los filtros no devuelven registros, verás un aviso en lugar de un informe vacío.</li>\n<li>Si no hay pedidos, puedes pulsar <strong>Cargar pedidos de ejemplo</strong>.</li>\n</ul>"
+  },
+  "pedidos": {
+   "titulo": "Pedidos",
+   "enlace": "usuario/pedidos/",
+   "html": "<ul>\n<li><strong>Pendiente</strong>: no reserva stock. Se comprueba de nuevo al confirmarlo.</li>\n<li><strong>Confirmado</strong>: reserva sus unidades y aparece en el tablero de Preparación.</li>\n<li><strong>Cancelado</strong>: no reserva nada. Se conserva en el historial.</li>\n<li>Cada producto va en <strong>una sola línea</strong>, con cantidad entera. El desplegable indica las unidades disponibles.</li>\n<li>El total se calcula al momento, sin impuestos ni descuentos.</li>\n<li><strong>Preparar pedido</strong> (en los confirmados) abre la lista de comprobación de la preparación.</li>\n</ul>"
+  },
+  "preparacion": {
+   "titulo": "Preparación",
+   "enlace": "usuario/preparacion/",
+   "html": "<ul>\n<li><strong>Por preparar</strong>: pedidos confirmados sin ninguna línea marcada.</li>\n<li><strong>En preparación</strong>: tienen alguna línea marcada.</li>\n<li><strong>Listos para recoger</strong>: se han marcado como listos.</li>\n<li>Pulsa una tarjeta para abrir su lista de productos y marca cada línea al prepararla. Cada marca se guarda al momento.</li>\n<li>Con todas las líneas marcadas, pulsa <strong>Marcar como listo</strong>.</li>\n</ul>"
+  },
+  "productos": {
+   "titulo": "Productos",
+   "enlace": "usuario/productos/",
+   "html": "<ul>\n<li><strong>Stock total</strong>: unidades físicas que tienes.</li>\n<li><strong>Reservado</strong>: unidades comprometidas por pedidos <strong>confirmados</strong>. Se calcula solo.</li>\n<li><strong>Stock disponible</strong> = stock total − reservado. Es lo que puedes vender.</li>\n<li>Los productos con stock disponible igual o inferior al <strong>umbral</strong> (Configuración) se marcan como stock bajo.</li>\n<li>Desmarca <strong>Disponible</strong> para dejar de vender un producto sin borrarlo.</li>\n<li>No se puede eliminar un producto que aparezca en algún pedido.</li>\n</ul>"
+  },
+  "resumen": {
+   "titulo": "Resumen",
+   "enlace": "usuario/resumen/",
+   "html": "<ul>\n<li><strong>Indicadores</strong>: importe de los pedidos confirmados, pedidos pendientes, número de clientes y número de productos.</li>\n<li><strong>Evolución de pedidos</strong>: importe confirmado de los últimos seis meses. Cambia el mes de <strong>Hasta</strong> para ver otro periodo.</li>\n<li><strong>Consultar datos de la gráfica</strong> muestra las mismas cifras en una tabla.</li>\n<li><strong>Estado de los pedidos</strong> reparte todos los pedidos entre confirmados, pendientes y cancelados.</li>\n<li><strong>Existencias por categoría</strong> suma las unidades disponibles, descontando las reservas.</li>\n</ul>"
+  }
+ },
+ "temas": [
+  {
+   "pagina": "Accesibilidad",
+   "titulo": "Accesibilidad",
+   "enlace": "accesibilidad/",
+   "texto": "Alfredo y esta documentación se han diseñado para poder usarse con teclado, lector de pantalla y ampliación, siguiendo las pautas WCAG 2.2 nivel AA como referencia."
+  },
+  {
+   "pagina": "Accesibilidad",
+   "titulo": "En la aplicación",
+   "enlace": "accesibilidad/#en-la-aplicacion",
+   "texto": "Aspecto Qué se ha hecho Teclado Todo se puede usar sin ratón. Enlace Saltar al contenido, foco visible y atajos Capas Paneles, ventanas, ayuda y recorrido atrapan el foco con tab, se cierran con esc y devuelven el foco al botón que los abrió Formularios Cada campo tiene su etiqueta. Los textos de ayuda se asocian con aria-describedby. Los errores se anuncian con role=\"alert\" y, en los filtros de informes, el campo se marca con aria-invalid Mensajes Los avisos y estados se anuncian con regiones aria-live Color Los estados (stock bajo, pedido confirmado…) siempre se acompañan de texto, no solo de color Gráficos Cada gráfico de informe incluye un resumen en texto Ayuda El panel de ayuda es un diálogo con título; los resultados de búsqueda se anuncian Movimiento El recorrido guiado y los paneles respetan la preferencia de reducir movimiento del sistema"
+  },
+  {
+   "pagina": "Accesibilidad",
+   "titulo": "En esta documentación",
+   "enlace": "accesibilidad/#en-esta-documentacion",
+   "texto": "Estructura de títulos ordenada y un índice en cada página. Todas las capturas tienen texto alternativo que describe lo que muestran. Los procedimientos se entienden sin ver las imágenes. Modo claro y oscuro (botón de la cabecera) y contraste suficiente en ambos. Se puede ampliar al 200 % sin perder contenido. En móvil, el menú se abre con el botón de la cabecera. El buscador y el menú funcionan con teclado. Las tablas tienen encabezados y los enlaces describen su destino. Versión en PDF con índice para leer o imprimir sin conexión."
+  },
+  {
+   "pagina": "Accesibilidad",
+   "titulo": "Limitaciones conocidas",
+   "enlace": "accesibilidad/#limitaciones-conocidas",
+   "texto": "La vista previa del informe es un PDF dentro de un marco: su accesibilidad depende del visor del navegador. Las exportaciones a HTML, Excel y CSV son más fáciles de leer con un lector de pantalla. Las tarjetas del tablero de preparación se mueven entre columnas con su panel, no arrastrándolas. El dictado de voz depende del navegador. ¿Has encontrado una barrera? Descríbela, indicando la pantalla y el navegador, a la persona responsable del proyecto."
+  },
+  {
+   "pagina": "Administración y copias",
+   "titulo": "Administración y copias",
+   "enlace": "admin/administracion/",
+   "texto": "Tareas de mantenimiento: copias de seguridad, restauración, vuelta a los datos iniciales, usuarios y actualización. Los datos viven en el navegador Los cambios se guardan en el localStorage de un navegador concreto en un equipo concreto. Borrar los datos de navegación, usar una ventana privada, cambiar de navegador o de puerto hace que no los veas. La única forma de conservarlos o moverlos es una copia de seguridad."
+  },
+  {
+   "pagina": "Administración y copias",
+   "titulo": "Hacer una copia de seguridad",
+   "enlace": "admin/administracion/#hacer-una-copia-de-seguridad",
+   "texto": "Abre Configuración. En Datos del espacio, pulsa Descargar copia JSON. El navegador descarga alfredo-copia.json con todos los clientes, productos y pedidos, incluida su preparación. Guarda el archivo fuera del equipo (memoria USB, nube…). Te recomendamos renombrarlo con la fecha, por ejemplo alfredo-copia-2026-12-15.json. Resultado esperado: un archivo JSON con \"version\": 1 y las listas clientes, productos y pedidos (formato). Con qué frecuencia Haz una copia al final de cada jornada de trabajo y siempre antes de: restablecer datos, restaurar otra copia, borrar datos del navegador o actualizar la aplicación."
+  },
+  {
+   "pagina": "Administración y copias",
+   "titulo": "Restaurar una copia",
+   "enlace": "admin/administracion/#restaurar-una-copia",
+   "texto": "Abre Configuración y pulsa Restaurar copia JSON. Elige el archivo de copia. Alfredo comprueba la copia antes de tocar nada: formato y versión, todas las validaciones de los formularios, que cada pedido apunte a clientes y productos que existen y que haya stock para las reservas. Si algo falla, aparece «No se puede restaurar la copia» con el motivo, y tus datos no cambian. Consulta los mensajes de copia. Si es válida, un diálogo resume su contenido (fecha y número de clientes, productos y pedidos). Pulsa Restaurar copia. La página se recarga con los datos de la copia. Resultado esperado: los indicadores de Resumen coinciden con los de la copia. Las preferencias no cambian. La restauración sustituye todos los registros; no los mezcla. Si un paso de la escritura falla, Alfredo deja las tres listas como estaban."
+  },
+  {
+   "pagina": "Administración y copias",
+   "titulo": "Restablecer los datos iniciales",
+   "enlace": "admin/administracion/#restablecer-los-datos-iniciales",
+   "texto": "Útil para empezar de cero o preparar una demostración. Haz antes una copia de seguridad si quieres conservar los datos actuales. En Configuración, pulsa Restablecer datos iniciales (botón rojo). Confirma con Restablecer. Se borran las claves de clientes, productos y pedidos y se vuelven a cargar los datos de data/. Las preferencias se conservan. Para tener datos con los que probar los informes, usa después Informes → Cargar pedidos de ejemplo."
+  },
+  {
+   "pagina": "Administración y copias",
+   "titulo": "Usuarios y acceso",
+   "enlace": "admin/administracion/#usuarios-y-acceso",
+   "texto": "Alfredo es una aplicación de un solo usuario y sin autenticación: La pantalla de acceso (login.html y la demostración en Componentes) es una maqueta de interfaz: no comprueba credenciales. No hay usuarios, roles ni permisos que administrar. Quien abre el navegador del equipo tiene acceso completo. No hay sincronización: dos navegadores, o dos personas, tienen datos independientes. Está pensado para una sola pestaña abierta a la vez. Para proteger los datos: usa una cuenta de sistema operativo con contraseña, no publiques el servidor fuera de 127.0.0.1 y guarda las copias en un lugar seguro, porque contienen datos personales de clientes (nombre, email y teléfono)."
+  },
+  {
+   "pagina": "Administración y copias",
+   "titulo": "Actualizar la aplicación",
+   "enlace": "admin/administracion/#actualizar-la-aplicacion",
+   "texto": "Haz una copia de seguridad. Sustituye la carpeta por la nueva versión. Los datos del navegador no se tocan. Arranca con npm start y comprueba la pantalla Resumen. Si al abrirla aparece «Revisa el almacenamiento», el formato ha cambiado: restaura tu copia."
+  },
+  {
+   "pagina": "Administración y copias",
+   "titulo": "Actualizar librerías y documentación",
+   "enlace": "admin/administracion/#actualizar-librerias-y-documentacion",
+   "texto": "Qué Comando Resultado Dependencias de desarrollo npm ci node_modules/ según package-lock.json Librerías de informes y Swagger UI npm run lib Copias en lib/ y docs/api/swagger/ Toda la documentación npm run docs data/ayuda.json, docs/codigo/, ayuda/ y el PDF Pruebas npm test Todas en verde"
+  },
+  {
+   "pagina": "Administración y copias",
+   "titulo": "Registro de actividad",
+   "enlace": "admin/administracion/#registro-de-actividad",
+   "texto": "La aplicación no guarda un registro de cambios. El servidor de desarrollo muestra en la terminal la dirección al arrancar y los errores del asistente. Para investigar un problema, abre las herramientas del navegador (f12) y revisa la pestaña Consola."
+  },
+  {
+   "pagina": "Configuración",
+   "titulo": "Configuración",
+   "enlace": "admin/configuracion/",
+   "texto": "Alfredo se configura en tres sitios: el servidor (variables de entorno), el asistente (api/ollama.json) y las preferencias de cada navegador (pantalla Configuración)."
+  },
+  {
+   "pagina": "Configuración",
+   "titulo": "Servidor local",
+   "enlace": "admin/configuracion/#servidor-local",
+   "texto": "Ajuste Cómo se cambia Valor por defecto Puerto Variable de entorno PORT 8766 Dirección Fija en servidor.cjs 127.0.0.1 (solo este equipo) Ejemplo para arrancar en el puerto 9000: === \"PowerShell\" $env:PORT = 9000; npm start === \"Bash\" PORT=9000 npm start Cada puerto tiene sus propios datos El navegador guarda localStorage por origen (protocolo, dirección y puerto). Si cambias el puerto, verás los datos iniciales. Para llevarte tus datos, haz una copia de seguridad antes de cambiarlo y restáurala después. El servidor escucha solo en 127.0.0.1 a propósito: otros equipos de la red no pueden acceder a tus datos ni al asistente."
+  },
+  {
+   "pagina": "Configuración",
+   "titulo": "Asistente (Ollama)",
+   "enlace": "admin/configuracion/#asistente-ollama",
+   "texto": "El asistente es opcional. Sin Ollama, todo lo demás funciona y el chat muestra un aviso al enviar un mensaje. Instala Ollama y déjalo en ejecución. Descarga el modelo: ollama pull phi4-mini:latest Arranca Alfredo con npm start y abre Asistente IA. La configuración está en api/ollama.json: Clave Significado Valor modelo Modelo de Ollama phi4-mini:latest url Punto de acceso de Ollama http://127.0.0.1:11434/api/chat timeoutSegundos Espera máxima por respuesta 180 sistema Instrucciones generales del modelo Texto en español Para usar otro modelo, descárgalo con ollama pull y cambia modelo. Reinicia el servidor después de editar el archivo. Los otros dos archivos de api/ (chat-politica.json y chat-formato.json) definen qué puede responder el asistente y el formato de los borradores de cliente; solo deberías cambiarlos si modificas el código. El navegador nunca se comunica con Ollama directamente: envía el mensaje a /api/chat.php y el servidor lo reenvía. La interfaz está documentada en API del asistente."
+  },
+  {
+   "pagina": "Configuración",
+   "titulo": "Servidor web con PHP",
+   "enlace": "admin/configuracion/#servidor-web-con-php",
+   "texto": "Si publicas Alfredo en Apache (por ejemplo, XAMPP) en lugar de usar npm start: Copia la carpeta dentro de htdocs/, por ejemplo htdocs/alfredo/. Activa la extensión cURL en php.ini (extension=curl) y reinicia Apache. Abre http://localhost/alfredo/. api/chat.php hace lo mismo que el servidor de Node y lee los mismos archivos de configuración. Si falta cURL, el asistente responde con el error 503 «Activa la extensión cURL de PHP»."
+  },
+  {
+   "pagina": "Configuración",
+   "titulo": "Preferencias de usuario",
+   "enlace": "admin/configuracion/#preferencias-de-usuario",
+   "texto": "Se cambian en la pantalla Configuración y se guardan en este navegador (Alfredo.iu.preferencias.v1). Preferencia Efecto Por defecto Tablas compactas Reduce la altura de las filas de todas las tablas Desactivada Umbral de stock bajo Marca en ámbar los productos con ese número de unidades disponibles o menos. También lo usa el subinforme de stock bajo 5 Restaurar una copia de seguridad o restablecer los datos no cambia las preferencias."
+  },
+  {
+   "pagina": "Configuración",
+   "titulo": "Documentación",
+   "enlace": "admin/configuracion/#documentacion",
+   "texto": "La ayuda se publica en ayuda/ y la aplicación la enlaza con rutas relativas (ayuda/…). Si la mueves a otra dirección, cambia la constante BASE_AYUDA de js/ayuda.js. Cómo regenerarla: Cómo se genera esta documentación."
+  },
+  {
+   "pagina": "Instalación",
+   "titulo": "Instalación",
+   "enlace": "admin/instalacion/",
+   "texto": "Alfredo es una aplicación web que se ejecuta en tu propio equipo. Un pequeño servidor de Node.js sirve las páginas y hace de puente con el asistente. No necesita base de datos ni conexión a Internet."
+  },
+  {
+   "pagina": "Instalación",
+   "titulo": "Requisitos",
+   "enlace": "admin/instalacion/#requisitos",
+   "texto": "Componente Versión Para qué Node.js 20.19 o posterior, 22.13 o posterior, o 24 y siguientes Servidor local (npm start) y pruebas Navegador Chrome, Edge, Firefox o Safari actuales Usar la aplicación Ollama (opcional) Cualquiera reciente, con el modelo phi4-mini:latest Asistente IA Python (solo para regenerar la ayuda) 3.10 o posterior MkDocs Espacio en disco: unos 5 MB para la aplicación; unos 200 MB si instalas las dependencias de desarrollo (node_modules)."
+  },
+  {
+   "pagina": "Instalación",
+   "titulo": "Instalar y arrancar",
+   "enlace": "admin/instalacion/#instalar-y-arrancar",
+   "texto": "Copia la carpeta Interfaz de usuario 0.6 en tu equipo (o clona el repositorio). Abre una terminal en esa carpeta. Arranca el servidor: npm start Debe aparecer Alfredo: http://127.0.0.1:8766. Abre http://127.0.0.1:8766 en el navegador. Verás la pantalla Resumen. PowerShell bloquea npm Si aparece un error sobre npm.ps1 y la ejecución de scripts, usa npm.cmd start en lugar de npm start. Para usar la aplicación no hace falta npm install: el servidor no tiene dependencias y las librerías de informes ya están copiadas en lib/. Esta ayuda ya está generada en ayuda/. No abras index.html con doble clic La aplicación carga sus datos con fetch, que no funciona con direcciones file://. Ábrela siempre a través del servidor."
+  },
+  {
+   "pagina": "Instalación",
+   "titulo": "Comprobar la instalación",
+   "enlace": "admin/instalacion/#comprobar-la-instalacion",
+   "texto": "Comprobación Resultado esperado Abrir http://127.0.0.1:8766 Pantalla Resumen con indicadores Abrir http://127.0.0.1:8766/ayuda/ Esta documentación Pulsar f1 en la aplicación Panel de ayuda de la pantalla actual Informes → Generar informe Vista previa del PDF Asistente IA → escribir «hola» Respuesta del modelo (solo con Ollama en marcha)"
+  },
+  {
+   "pagina": "Instalación",
+   "titulo": "Instalación para desarrollo",
+   "enlace": "admin/instalacion/#instalacion-para-desarrollo",
+   "texto": "Necesaria solo para ejecutar las pruebas, actualizar las librerías o regenerar la documentación. npm ci # dependencias exactas de package-lock.json npm test # pruebas automáticas npm run lib # copia pdfmake, Chart.js, SheetJS y Swagger UI a lib/ Para regenerar la documentación también necesitas el entorno de Python: python -m venv .venv .venv\\Scripts\\python -m pip install -r requirements-docs.txt npm run docs El proceso completo se explica en Cómo se genera esta documentación."
+  },
+  {
+   "pagina": "Instalación",
+   "titulo": "Instalar en un servidor web",
+   "enlace": "admin/instalacion/#instalar-en-un-servidor-web",
+   "texto": "Alfredo puede publicarse como sitio estático (Apache de XAMPP, Nginx, GitHub Pages…) copiando la carpeta completa. La gestión de clientes, productos, pedidos e informes funciona igual. El asistente necesita además: PHP 8 con la extensión cURL activada, que ejecuta api/chat.php, y Ollama en el mismo servidor. Detalles en Configuración."
+  },
+  {
+   "pagina": "Instalación",
+   "titulo": "Desinstalar",
+   "enlace": "admin/instalacion/#desinstalar",
+   "texto": "Detén el servidor con ctrl+c en la terminal. Si quieres conservar los datos, descarga antes una copia de seguridad. Borra la carpeta de la aplicación. Borra los datos del navegador: Configuración → Restablecer datos iniciales, o elimina los datos del sitio 127.0.0.1:8766 en la configuración de privacidad del navegador."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "Solución de problemas",
+   "enlace": "admin/problemas/",
+   "texto": "Busca el síntoma y sigue los pasos en orden. Si no se resuelve, revisa la consola del navegador (f12 → Consola)."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "La aplicación no abre",
+   "enlace": "admin/problemas/#la-aplicacion-no-abre",
+   "texto": "Síntoma: el navegador dice «No se puede acceder a este sitio» en 127.0.0.1:8766. Comprueba que la terminal con npm start sigue abierta y muestra Alfredo: http://127.0.0.1:8766. Si aparece EADDRINUSE, el puerto está ocupado: cierra la otra instancia o usa otro puerto ($env:PORT = 9000; npm start). Recuerda que cada puerto tiene sus propios datos. Si npm no se reconoce, instala Node.js y abre una terminal nueva. Si PowerShell bloquea npm.ps1, usa npm.cmd start."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "«No se pudieron cargar los orígenes de datos»",
+   "enlace": "admin/problemas/#no-se-pudieron-cargar-los-origenes-de-datos",
+   "texto": "Causa: la página se abrió como archivo (file:///…/index.html) o falta algún archivo de data/. Abre siempre http://127.0.0.1:8766, no el archivo. Comprueba que existen data/clientes.json, productos.json, pedidos.json, menu.json y entidades.json."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "No se guardan los cambios",
+   "enlace": "admin/problemas/#no-se-guardan-los-cambios",
+   "texto": "Síntoma: aparece «No se han guardado los cambios…» o los datos desaparecen al recargar. ¿Estás en una ventana privada? Allí el almacenamiento se borra al cerrarla. Revisa que el navegador permita los datos de sitios para 127.0.0.1 (Configuración del navegador → Privacidad → Cookies y datos de sitios). El almacenamiento puede estar lleno (unos 5 MB por sitio). Descarga una copia, pulsa Restablecer datos iniciales y vuelve a restaurarla. ¿Has cambiado de puerto o de navegador? Los datos siguen en el anterior. Haz allí una copia y restáurala en el nuevo."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "Aviso «Revisa el almacenamiento»",
+   "enlace": "admin/problemas/#aviso-revisa-el-almacenamiento",
+   "texto": "Causa: los datos guardados no superan las validaciones (por ejemplo, se editaron a mano o vienen de otra versión). Alfredo muestra los datos iniciales y no borra la copia dañada hasta que guardes algún cambio. No guardes nada todavía. Si tienes una copia de seguridad, restáurala. Si no, puedes recuperar los datos manualmente: f12 → Aplicación → Almacenamiento local → copia el valor de la clave Alfredo.iu.….v1 y corrígelo con ayuda del diccionario de datos."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "Los informes no se generan",
+   "enlace": "admin/problemas/#los-informes-no-se-generan",
+   "texto": "Síntoma: «No se ha podido cargar pdfmake / Chart.js…» o la vista previa queda vacía. Comprueba que existe la carpeta lib/ con pdfmake.min.js, vfs_fonts.js, chart.umd.min.js y xlsx.full.min.js. Si falta, ejecuta npm ci y npm run lib. Recarga la página con ctrl+f5. Si aparece No hay datos para estos filtros, no es un error: amplía el rango de fechas o carga los pedidos de ejemplo."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "El PDF no se ve en la vista previa",
+   "enlace": "admin/problemas/#el-pdf-no-se-ve-en-la-vista-previa",
+   "texto": "Algunos navegadores bloquean los visores de PDF integrados. Usa el botón PDF para descargarlo y ábrelo con tu lector habitual. Para imprimir, usa Imprimir o imprime el archivo descargado."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "El asistente no responde",
+   "enlace": "admin/problemas/#el-asistente-no-responde",
+   "texto": "Mensaje Solución No se ha podido conectar con Ollama… Inicia Ollama (ollama serve o la aplicación de escritorio) El modelo … no está disponible… ollama pull phi4-mini:latest Ollama ha superado el tiempo de espera… La primera respuesta carga el modelo y tarda más. Vuelve a enviar el mensaje Activa la extensión cURL de PHP… Solo con Apache/PHP: activa extension=curl en php.ini El chat no aparece Comprueba que js/chat.js se carga (f12 → Red)"
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "El dictado de voz no funciona",
+   "enlace": "admin/problemas/#el-dictado-de-voz-no-funciona",
+   "texto": "El botón Dictar está desactivado: el navegador no tiene reconocimiento de voz (por ejemplo, Firefox). Usa Chrome o Edge, o escribe el mensaje. «Permiso denegado»: permite el micrófono en el icono del candado de la barra de direcciones. El reconocimiento de algunos navegadores necesita Internet aunque Ollama sea local."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "La ayuda no se abre o está desactualizada",
+   "enlace": "admin/problemas/#la-ayuda-no-se-abre-o-esta-desactualizada",
+   "texto": "Comprueba que existe ayuda/index.html. Si no, genera la documentación: npm run docs. Si f1 no hace nada, comprueba que el foco no está en la barra de direcciones: haz clic en la página y vuelve a probar. También puedes usar el botón ? de la cabecera. Si el panel dice «No hay ayuda específica para esta pantalla», falta data/ayuda.json: ejecuta npm run docs:ayuda."
+  },
+  {
+   "pagina": "Solución de problemas",
+   "titulo": "Restablecer el recorrido guiado",
+   "enlace": "admin/problemas/#restablecer-el-recorrido-guiado",
+   "texto": "El recorrido de bienvenida solo se ofrece la primera vez. Para volver a verlo, ábrelo desde el panel de ayuda (Iniciar recorrido) o borra la clave Alfredo.iu.recorrido.v1 en f12 → Aplicación → Almacenamiento local."
+  },
+  {
+   "pagina": "Almacenamiento local",
+   "titulo": "Almacenamiento local",
+   "enlace": "datos/almacenamiento/",
+   "texto": "Alfredo no tiene servidor de datos. Funciona con dos capas: Archivos JSON en data/: definen los campos y aportan los datos iniciales. La aplicación nunca los modifica. localStorage del navegador: guarda los cambios del usuario. Si existe una clave, sus datos sustituyen a los iniciales. Al abrir Alfredo: data/clientes.json ──► ¿existe Alfredo.iu.clientes.v1? ──sí──► datos guardados └──no──► datos iniciales del JSON Al guardar: formulario ──► validación ──► una sola escritura en localStorage"
+  },
+  {
+   "pagina": "Almacenamiento local",
+   "titulo": "Claves de localStorage",
+   "enlace": "datos/almacenamiento/#claves-de-localstorage",
+   "texto": "Clave Contenido Formato Alfredo.iu.clientes.v1 Clientes Array de CLIENTE (diccionario) Alfredo.iu.productos.v1 Productos Array de PRODUCTO (diccionario) Alfredo.iu.pedidos.v1 Pedidos con líneas y preparación Array de PEDIDO (diccionario) Alfredo.iu.preferencias.v1 Preferencias { \"compacta\": boolean, \"umbral\": entero 0–99999 } Alfredo.iu.recorrido.v1 Recorrido guiado ya visto o descartado Texto \"visto\" Alfredo.iu.chat.posicion.v1 Posición del botón del asistente { \"x\": 0–1, \"y\": 0–1 } (proporción de la ventana) Alfredo.iu.chat.panel.v1 Posición del panel del asistente { \"x\": 0–1, \"y\": 0–1 } El sufijo .v1 es la versión del formato. Si en el futuro cambia la estructura, se usará una clave nueva para no leer datos antiguos con reglas nuevas. Qué no se guarda Las reservas y el stock disponible: se calculan a partir de los pedidos. La conversación del asistente: solo está en memoria mientras la página está abierta. Los informes generados: se crean bajo demanda con los datos del momento."
+  },
+  {
+   "pagina": "Almacenamiento local",
+   "titulo": "Carga y errores",
+   "enlace": "datos/almacenamiento/#carga-y-errores",
+   "texto": "Al iniciar, cada módulo lee su clave y valida todos los registros. Si la clave contiene datos dañados, se muestran los datos iniciales con el aviso «Revisa el almacenamiento». La copia dañada se conserva hasta que guardes cambios, por si quieres recuperarla. Cada guardado valida la colección completa y la escribe de una sola vez. Si la escritura falla (almacenamiento lleno o bloqueado), los datos en memoria no cambian y aparece un error. Las preferencias y las posiciones del asistente son opcionales: si no se pueden leer, se usan los valores por defecto."
+  },
+  {
+   "pagina": "Almacenamiento local",
+   "titulo": "Archivos de data/",
+   "enlace": "datos/almacenamiento/#archivos-de-data",
+   "texto": "Archivo Contenido clientes.json, productos.json titulo, singular, columnas de la tabla, campos del formulario y registros iniciales (registros o datos) pedidos.json Columnas de la tabla de pedidos; sin registros iniciales menu.json Pantallas del menú lateral: id, texto y url entidades.json Fichas de la pantalla Componentes ejemplo.json Clientes y pedidos de ejemplo para los informes ayuda.json Ayuda contextual generada desde esta documentación ayuda-campos.json Textos de ayuda de los campos (fuente única) recorridos.json Pasos de los recorridos guiados"
+  },
+  {
+   "pagina": "Almacenamiento local",
+   "titulo": "Definición de un campo",
+   "enlace": "datos/almacenamiento/#definicion-de-un-campo",
+   "texto": "{ \"nombre\": \"stock\", \"etiqueta\": \"Stock total\", \"tipo\": \"number\", \"requerido\": true, \"min\": 0, \"paso\": 1 } Propiedad Uso nombre Clave del campo en el registro etiqueta Texto visible en el formulario tipo text, email, tel, url, date, number, select, checkbox o textarea requerido Obligatorio al guardar min, paso Límites de los números opciones Valores permitidos de un select defecto Valor inicial al crear"
+  },
+  {
+   "pagina": "Almacenamiento local",
+   "titulo": "Formato de la copia de seguridad",
+   "enlace": "datos/almacenamiento/#formato-de-la-copia-de-seguridad",
+   "texto": "Configuración → Descargar copia JSON genera alfredo-copia.json: { \"version\": 1, \"exportado\": \"2026-12-15T10:30:00.000Z\", \"clientes\": [ ... ], \"productos\": [ ... ], \"pedidos\": [ ... ] } Para restaurarla, la copia debe tener version: 1, las tres listas, registros válidos, referencias correctas entre pedidos, clientes y productos, y stock suficiente para las reservas. Procedimiento en Administración y copias."
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "Modelo de datos",
+   "enlace": "datos/modelo/",
+   "texto": "Alfredo guarda tres colecciones: clientes, productos y pedidos. Las líneas de cada pedido y su preparación van dentro del propio pedido. No hay base de datos: cada colección es un array JSON en localStorage (consulta Almacenamiento local)."
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "Diagrama entidad-relación",
+   "enlace": "datos/modelo/#diagrama-entidad-relacion",
+   "texto": "Relación Cardinalidad Cómo se implementa Cliente → Pedido 1 : 0..N pedido.cliente_id = cliente.id Pedido → Línea 1 : 1..N Array pedido.lineas, embebido Producto → Línea 1 : 0..N linea.producto_id = producto.id Pedido → Preparación 1 : 0..1 Objeto pedido.preparacion o null Fuente del diagrama (Mermaid) El diagrama se genera con npm run docs:diagramas a partir de docs/datos/modelo-er.mmd: erDiagram CLIENTE ||--o{ PEDIDO : \"realiza\" PEDIDO ||--|{ LINEA_PEDIDO : \"contiene\" PRODUCTO ||--o{ LINEA_PEDIDO : \"aparece en\" PEDIDO ||--o| PREPARACION : \"registra\" CLIENTE { int id PK string nombre \"obligatorio\" string apellidos string email \"obligatorio\" string telefono string empresa date fecha_nacimiento int numero_empleados decimal facturacion string web string tipo_cliente bool activo string observaciones } PRODUCTO { int id PK string nombre \"obligatorio\" string descripcion string categoria \"obligatorio\" decimal precio \"obligatorio\" int stock \"obligatorio\" date fecha_alta string fabricante string web bool disponible } PEDIDO { int id PK string nombre \"Pedido #id\" int cliente_id FK string cliente \"copia del nombre\" date fecha string estado \"pendiente | confirmado | cancelado\" string notas decimal total \"derivado de las lineas\" } LINEA_PEDIDO { int producto_id FK string nombre \"copia del producto\" int cantidad int precio_centimos \"copia del precio\" } PREPARACION { int_array productos \"lineas preparadas\" bool lista }"
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "Claves e integridad",
+   "enlace": "datos/modelo/#claves-e-integridad",
+   "texto": "Como no hay un gestor de base de datos, la aplicación aplica las reglas de integridad al guardar (ModuloDatos y ModuloPedidos): Clave primaria: id, entero positivo y único en su colección. Se asigna como el mayor id existente + 1. Claves foráneas: no se puede eliminar un cliente o un producto al que haga referencia algún pedido, incluidos los cancelados. Unicidad en las líneas: un producto aparece como mucho una vez por pedido. La pareja (pedido.id, producto_id) identifica cada línea. Stock: el stock total de un producto no puede ser menor que sus unidades reservadas. Total: pedido.total debe coincidir con la suma de cantidad × precio_centimos de sus líneas, dividida entre 100. Preparación: solo existe en pedidos confirmados y solo puede marcar productos del propio pedido."
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "Datos derivados",
+   "enlace": "datos/modelo/#datos-derivados",
+   "texto": "Algunos valores no se guardan: se calculan cada vez a partir de los pedidos, para que nunca queden desactualizados. Valor Cálculo Reservado de un producto Suma de cantidad de sus líneas en pedidos confirmados Stock disponible stock − reservado Estado de preparación Por preparar, n de m preparadas o Listo para recoger, según preparacion Importe confirmado Suma de total de los pedidos confirmados (en céntimos, para evitar errores de redondeo)"
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "Diccionario de datos",
+   "enlace": "datos/modelo/#diccionario-de-datos",
+   "texto": ""
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "CLIENTE · Alfredo.iu.clientes.v1",
+   "enlace": "datos/modelo/#cliente-alfredoiuclientesv1",
+   "texto": "| Campo | Tipo JSON | Obligatorio | Restricciones | Descripción | |---|---|---|---|---| | id | entero | Sí | Clave primaria, única, mayor que 0 | Identificador | | nombre | texto | Sí | — | Nombre. Obligatorio. Nombre de pila; los apellidos van en su propio campo. | | apellidos | texto | No | — | Apellidos | | email | texto | Sí | formato email | Correo electrónico. Obligatorio. Formato nombre@dominio.es; se comprueba al guardar. | | telefono | texto | No | — | Teléfono. Los números españoles de 9 cifras se agrupan solos (612 345 678). Admite el prefijo +34. | | empresa | texto | No | — | Empresa. Opcional. Se usa como filtro en la lista de clientes. | | fecha_nacimiento | texto AAAA-MM-DD | No | — | Fecha de nacimiento | | numero_empleados | entero | No | mín. 0; entero | Número de empleados | | facturacion | número | No | mín. 0; paso 0,01 | Facturación anual. Importe en euros, con hasta dos decimales. | | web | texto | No | http:// o https:// | Página web. Dirección completa que empiece por http:// o https://. | | tipo_cliente | texto | No | Particular / Autónomo / Empresa / Administración | Tipo de cliente | | activo | booleano | No | por defecto: sí | Cliente activo. Desmárcalo para conservar el historial de un cliente con el que ya no trabajas. | | observaciones | texto | No | — | Observaciones |"
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "PRODUCTO · Alfredo.iu.productos.v1",
+   "enlace": "datos/modelo/#producto-alfredoiuproductosv1",
+   "texto": "| Campo | Tipo JSON | Obligatorio | Restricciones | Descripción | |---|---|---|---|---| | id | entero | Sí | Clave primaria, única, mayor que 0 | Identificador | | nombre | texto | Sí | — | Nombre del producto. Obligatorio. Es el nombre que aparece en pedidos e informes. | | descripcion | texto | No | — | Descripción | | categoria | texto | Sí | Informática / Periféricos / Telefonía / Oficina / Almacenamiento | Categoría. Obligatoria. Agrupa el informe de inventario y el filtro de la lista. | | precio | número | Sí | mín. 0; paso 0,01 | Precio. Precio actual en euros, sin impuestos. Los pedidos ya guardados conservan su precio. | | stock | entero | Sí | mín. 0; entero | Stock total. Unidades físicas. No puede ser menor que las reservadas por pedidos confirmados. | | fecha_alta | texto AAAA-MM-DD | No | — | Fecha de alta | | fabricante | texto | No | — | Fabricante | | web | texto | No | http:// o https:// | Página del producto | | disponible | booleano | No | por defecto: sí | Disponible. Si lo desmarcas, el producto deja de ofrecerse en pedidos nuevos, pero se conserva en los existentes. |"
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "PEDIDO · Alfredo.iu.pedidos.v1",
+   "enlace": "datos/modelo/#pedido-alfredoiupedidosv1",
+   "texto": "Campo Tipo JSON Obligatorio Descripción id entero Sí Clave primaria nombre texto Sí «Pedido #id». Se usa en mensajes y en la confirmación al eliminar cliente_id entero Sí Clave foránea a CLIENTE cliente texto Sí Nombre y apellidos del cliente al crear el pedido. Se conserva aunque cambie el cliente fecha texto AAAA-MM-DD Sí Fecha del pedido; debe existir en el calendario estado texto Sí pendiente, confirmado o cancelado notas texto No Texto libre; vacío por defecto lineas array de LÍNEA Sí Al menos una preparacion PREPARACIÓN o null No Solo en pedidos confirmados total número Sí Importe en euros, calculado a partir de las líneas"
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "LÍNEA DE PEDIDO (dentro de pedido.lineas)",
+   "enlace": "datos/modelo/#linea-de-pedido-dentro-de-pedidolineas",
+   "texto": "Campo Tipo JSON Descripción producto_id entero Clave foránea a PRODUCTO; única dentro del pedido nombre texto Nombre del producto al guardar la línea cantidad entero ≥ 1 Unidades pedidas precio_centimos entero ≥ 0 Precio unitario en céntimos al guardar la línea"
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "PREPARACIÓN (dentro de pedido.preparacion)",
+   "enlace": "datos/modelo/#preparacion-dentro-de-pedidopreparacion",
+   "texto": "Campo Tipo JSON Descripción productos array de enteros producto_id de las líneas ya preparadas, sin repetir lista booleano true cuando se marca «Listo para recoger». Exige todas las líneas preparadas"
+  },
+  {
+   "pagina": "Modelo de datos",
+   "titulo": "Ejemplo de pedido",
+   "enlace": "datos/modelo/#ejemplo-de-pedido",
+   "texto": "{ \"id\": 25, \"nombre\": \"Pedido #25\", \"cliente_id\": 3, \"cliente\": \"Marta Ruiz Soler\", \"fecha\": \"2026-12-15\", \"estado\": \"confirmado\", \"notas\": \"\", \"lineas\": [ { \"producto_id\": 2, \"nombre\": \"Monitor UltraView 27\", \"cantidad\": 2, \"precio_centimos\": 22990 }, { \"producto_id\": 3, \"nombre\": \"Teclado Mecánico K500\", \"cantidad\": 3, \"precio_centimos\": 7995 } ], \"preparacion\": { \"productos\": [2, 3], \"lista\": true }, \"total\": 699.65 }"
+  },
+  {
+   "pagina": "API del asistente",
+   "titulo": "API del asistente",
+   "enlace": "desarrollo/api/",
+   "texto": "El asistente usa un único punto de acceso, POST /api/chat.php, descrito con OpenAPI 3.0 en openapi.yaml. Abrir la especificación interactiva (Swagger UI) Descargar openapi.yaml Probar la API El botón Try it out de Swagger UI solo está activo si abres esta ayuda desde la aplicación en marcha (http://127.0.0.1:8766/ayuda/), con Ollama en ejecución."
+  },
+  {
+   "pagina": "API del asistente",
+   "titulo": "Resumen",
+   "enlace": "desarrollo/api/#resumen",
+   "texto": "Método y ruta POST /api/chat.php Petición application/json, como máximo 1 MiB Respuesta JSON { \"respuesta\": string, \"accion\": object | null }, también en los errores Implementaciones api/chat.cjs (Node) y api/chat.php (PHP), con el mismo contrato Configuración api/ollama.json, api/chat-politica.json, api/chat-formato.json"
+  },
+  {
+   "pagina": "API del asistente",
+   "titulo": "Petición",
+   "enlace": "desarrollo/api/#peticion",
+   "texto": "{ \"mensaje\": \"Crea un cliente llamado Lucía Pérez Gómez, email lucia@ejemplo.es\", \"historial\": [ { \"role\": \"user\", \"content\": \"Hola\" }, { \"role\": \"assistant\", \"content\": \"¡Hola! ¿En qué te ayudo?\" } ] } Campo Tipo Reglas mensaje string Obligatorio, no vacío, máximo 4000 caracteres historial array Opcional. Máximo 12 elementos, número par, alternando user y assistant"
+  },
+  {
+   "pagina": "API del asistente",
+   "titulo": "Respuesta",
+   "enlace": "desarrollo/api/#respuesta",
+   "texto": "{ \"respuesta\": \"He preparado un borrador de cliente. Pulsa «Revisar nuevo cliente»…\", \"accion\": { \"tipo\": \"preparar_cliente\", \"datos\": { \"nombre\": \"Lucía\", \"apellidos\": \"Pérez Gómez\", \"email\": \"lucia@ejemplo.es\", \"telefono\": \"\", \"empresa\": \"\", \"observaciones\": \"\" } } } La interfaz muestra respuesta como texto y, si llega accion, ofrece Revisar nuevo cliente, que abre el formulario relleno sin guardarlo."
+  },
+  {
+   "pagina": "API del asistente",
+   "titulo": "Códigos de estado",
+   "enlace": "desarrollo/api/#codigos-de-estado",
+   "texto": "Código Cuándo 200 Respuesta del modelo o respuesta fija verificada 400 Mensaje vacío o demasiado largo, historial incorrecto o JSON no válido 405 Método distinto de POST (cabecera Allow: POST) 413 Petición mayor de 1 MiB 415 Tipo de contenido distinto de application/json 500 Error inesperado 502 Ollama no disponible, modelo no instalado o respuesta incorrecta 503 Solo PHP: falta la extensión cURL 504 Ollama ha superado el tiempo de espera"
+  },
+  {
+   "pagina": "API del asistente",
+   "titulo": "Ejemplo con curl",
+   "enlace": "desarrollo/api/#ejemplo-con-curl",
+   "texto": "curl -s http://127.0.0.1:8766/api/chat.php \\ -H \"Content-Type: application/json\" \\ -d '{\"mensaje\":\"¿Qué puedes hacer?\"}' Devuelve la respuesta fija de capacidades sin llamar al modelo, así que funciona aunque Ollama esté parado."
+  },
+  {
+   "pagina": "API del asistente",
+   "titulo": "Seguridad",
+   "enlace": "desarrollo/api/#seguridad",
+   "texto": "El servidor escucha solo en 127.0.0.1. El asistente no tiene acceso a los datos: solo recibe el texto que escribe el usuario. Se validan método, tipo, tamaño, estructura y roles del historial, y la salida del modelo antes de devolverla. La respuesta se pinta como texto (textContent), nunca como HTML."
+  },
+  {
+   "pagina": "Arquitectura",
+   "titulo": "Arquitectura",
+   "enlace": "desarrollo/arquitectura/",
+   "texto": "Alfredo es una aplicación de una sola página escrita en HTML, CSS y JavaScript sin frameworks ni paso de compilación. Un servidor de Node.js sin dependencias sirve los archivos y hace de puente con Ollama. ┌──────────────────────── Navegador ────────────────────────┐ │ index.html │ │ ├─ js/componentes.js núcleo: datos, formularios, foco, │ │ │ modal, panel lateral, AplicacionIU │ │ ├─ js/pedidos.js pedidos, líneas y preparación │ │ ├─ js/vistas.js tablas, resumen, tablero, │ │ │ configuración y copias │ │ ├─ js/informes.js informes (pdfmake, Chart.js, SheetJS)│ │ ├─ js/ayuda.js ayuda contextual y recorridos │ │ └─ js/chat.js asistente y dictado de voz │ │ │ fetch data/*.json │ localStorage │ └────────┼───────────────────────────┼──────────────────────┘ ▼ ▼ servidor.cjs (127.0.0.1:8766) Alfredo.iu.*.v1 │ POST /api/chat.php ▼ api/chat.cjs ──► Ollama (127.0.0.1:11434)"
+  },
+  {
+   "pagina": "Arquitectura",
+   "titulo": "Organización del código",
+   "enlace": "desarrollo/arquitectura/#organizacion-del-codigo",
+   "texto": "Todos los scripts añaden sus clases al espacio de nombres global window.Alfredo.iu y se cargan en este orden: cada uno usa las clases de los anteriores. Archivo Responsabilidad Clases principales js/componentes.js Utilidades del DOM, carga de JSON, validación y guardado, componentes reutilizables y la aplicación OrigenDatos, ModuloDatos, AyudaCampos, FocoIU, ModalIU, DrawerIU, ToastIU, AplicacionIU js/pedidos.js Reglas de pedidos: stock, reservas, totales y preparación ModuloPedidos, FormularioPedido, PanelPreparacionPedido js/vistas.js Pantallas TablaIU, Analitica, TableroPreparacion, ConfiguracionIU, CopiaSeguridad js/informes.js Informes DatosInforme, PlantillaPDF, GraficaInforme, ExportarInforme, InformesIU js/ayuda.js Ayuda AyudaIU, RecorridoIU, BuscadorAyuda js/chat.js Asistente ChatIU, DictadoIU servidor.cjs Servidor estático y ruta del chat — api/chat.cjs · api/chat.php Puente con Ollama (Node o PHP) crearChat La referencia completa de cada clase y método está en Referencia del código."
+  },
+  {
+   "pagina": "Arquitectura",
+   "titulo": "Flujo de datos",
+   "enlace": "desarrollo/arquitectura/#flujo-de-datos",
+   "texto": "AplicacionIU.iniciar() carga data/*.json con OrigenDatos y crea un ModuloDatos por colección. Cada módulo lee su clave de localStorage; si existe y es válida, sustituye a los datos iniciales. Las pantallas leen los registros de los módulos y nunca escriben en localStorage directamente. Al guardar, el módulo valida toda la colección, la escribe y solo entonces actualiza la memoria. Si falla, no cambia nada. ModuloPedidos amplía la validación: comprueba stock, disponibilidad y referencias, y calcula las reservas."
+  },
+  {
+   "pagina": "Arquitectura",
+   "titulo": "Navegación y accesibilidad",
+   "enlace": "desarrollo/arquitectura/#navegacion-y-accesibilidad",
+   "texto": "Cada pantalla es un fragmento de la URL (#clientes, #informes…). cambiarModulo() dibuja la pantalla en #escenario. FocoIU gestiona las capas: recorrido > ayuda > modal > panel lateral. La capa activa atrapa el foco con tab y el resto se marca inert. Al cerrar una capa, el foco vuelve al control que la abrió."
+  },
+  {
+   "pagina": "Arquitectura",
+   "titulo": "Ayuda integrada",
+   "enlace": "desarrollo/arquitectura/#ayuda-integrada",
+   "texto": "La ayuda de la aplicación sale de esta misma documentación (fuente única): Archivo Lo usa Lo genera data/ayuda.json Panel de ayuda (f1): texto de cada pantalla y temas del buscador scripts/generar-ayuda.mjs desde docs/ data/ayuda-campos.json Notas bajo los campos y ayuda del campo activo Se edita a mano; también genera las tablas de Campos data/recorridos.json Recorridos guiados Se edita a mano; también genera Recorridos Los tres son opcionales: si faltan, la aplicación funciona y el panel indica que no hay ayuda específica."
+  },
+  {
+   "pagina": "Arquitectura",
+   "titulo": "Pruebas",
+   "enlace": "desarrollo/arquitectura/#pruebas",
+   "texto": "npm test Las pruebas (tests/*.test.cjs) usan el ejecutor de Node y jsdom. Cargan los scripts reales en un DOM simulado y comprueban reglas de datos, formularios, foco, informes, ayuda contextual, copias de seguridad, el API del chat y que la documentación cubre todas las pantallas y campos."
+  },
+  {
+   "pagina": "Referencia del código",
+   "titulo": "Referencia del código",
+   "enlace": "desarrollo/codigo/",
+   "texto": "La referencia de clases y métodos se genera con JSDoc a partir de los comentarios /** … */ del código fuente. Abrir la referencia del código"
+  },
+  {
+   "pagina": "Referencia del código",
+   "titulo": "Qué incluye",
+   "enlace": "desarrollo/codigo/#que-incluye",
+   "texto": "Sección Contenido Alfredo.iu Todas las clases de la interfaz AplicacionIU Arranque, navegación y atajos de teclado ModuloDatos · ModuloPedidos Validación y guardado de registros CopiaSeguridad Copia, restauración y restablecimiento AyudaIU · RecorridoIU Ayuda contextual y recorridos DatosInforme · PlantillaPDF Informes api/chat Puente con Ollama"
+  },
+  {
+   "pagina": "Referencia del código",
+   "titulo": "Convenciones",
+   "enlace": "desarrollo/codigo/#convenciones",
+   "texto": "/** * Comprueba una copia antes de restaurarla. * @param {*} copia Contenido del archivo JSON. * @param {Object<string, ModuloDatos>} modulos Módulos de la aplicación. * @returns {{clientes: number, productos: number, pedidos: number, exportado: string}} * @throws {Error} Con un mensaje para el usuario si la copia no se puede restaurar. */ static validar(copia, modulos) { … } Las clases se documentan con @memberof Alfredo.iu, porque se definen dentro de funciones autoejecutables. Los métodos internos llevan @private y no aparecen en la referencia. Los mensajes de error que ve el usuario se escriben en @throws. Para regenerarla: npm run docs:codigo (configuración en jsdoc.json)."
+  },
+  {
+   "pagina": "Cómo se genera esta documentación",
+   "titulo": "Herramienta elegida: MkDocs con Material",
+   "enlace": "desarrollo/documentacion/#herramienta-elegida-mkdocs-con-material",
+   "texto": "La documentación de usuario se escribe en Markdown y se genera con MkDocs y el tema Material for MkDocs. Necesidad Cómo la cubre MkDocs Material Ayuda HTML navegable con índice Menú lateral, índice de cada página, enlaces internos comprobados al generar Buscador Búsqueda en el navegador, sin servidor, con soporte de español Funciona sin Internet junto a la app Sitio estático en ayuda/; fuentes del sistema (font: false) y sin CDN Accesibilidad Tema con navegación por teclado, enlace «saltar al contenido», modo claro/oscuro y contraste adecuado PDF del manual Complemento print-site: una página imprimible con portada e índice que se convierte en PDF Fácil de mantener Markdown en el mismo repositorio que el código; revisión con Git Publicación automática Se genera con un comando y se publica con GitHub Actions en GitHub Pages"
+  },
+  {
+   "pagina": "Cómo se genera esta documentación",
+   "titulo": "Alternativas consideradas",
+   "enlace": "desarrollo/documentacion/#alternativas-consideradas",
+   "texto": "Herramienta Por qué no JSDoc solo Es para código, no para manuales de usuario. Se usa para la referencia del código Docusaurus Necesita React y una compilación pesada para un proyecto sin frameworks Sphinx Pensado para reStructuredText y Python; más configuración para el mismo resultado HelpNDoc / Help+Manual Editores visuales con licencia y formato propio, difíciles de versionar en Git Páginas HTML a mano Sin buscador, índice ni comprobación de enlaces; muy costoso de mantener"
+  },
+  {
+   "pagina": "Cómo se genera esta documentación",
+   "titulo": "Fuente única, varios formatos",
+   "enlace": "desarrollo/documentacion/#fuente-unica-varios-formatos",
+   "texto": "Todo se escribe una sola vez en docs/ y se generan cinco salidas: ┌──► ayuda/ sitio HTML (MkDocs) docs/*.md ───────────┼──► ayuda/print_page/ ──► docs/descargas/manual-alfredo.pdf └──► data/ayuda.json ayuda contextual de la app (F1) data/ayuda-campos.json ──► notas de los formularios + tablas de «Campos y validaciones» data/recorridos.json ──► recorridos guiados + página «Recorridos guiados» js/*.js (JSDoc) ──► docs/codigo/ referencia del código docs/api/openapi.yaml ──► Swagger UI referencia de la API"
+  },
+  {
+   "pagina": "Cómo se genera esta documentación",
+   "titulo": "Ayuda contextual desde el manual",
+   "enlace": "desarrollo/documentacion/#ayuda-contextual-desde-el-manual",
+   "texto": "Cada página del manual de usuario indica en su cabecera la pantalla a la que corresponde, y marca el fragmento que se mostrará en el panel de ayuda: --- pantalla: clientes --- # Clientes Guarda los datos de contacto y facturación de tus clientes… scripts/generar-ayuda.mjs convierte ese fragmento a HTML, añade el enlace a la página completa y lo guarda en data/ayuda.json. También extrae los apartados de todas las páginas para el buscador del panel de ayuda. Así, el texto de la ayuda dentro de la aplicación y el del manual nunca se contradicen."
+  },
+  {
+   "pagina": "Cómo se genera esta documentación",
+   "titulo": "Comandos",
+   "enlace": "desarrollo/documentacion/#comandos",
+   "texto": "Comando Qué hace npm run docs Todo lo siguiente, en orden npm run docs:ayuda data/ayuda.json y las tablas generadas de docs/_generado/ npm run docs:codigo Referencia JSDoc en docs/codigo/ npm run docs:diagramas docs/img/modelo-er.svg desde el código Mermaid npm run docs:sitio Sitio en ayuda/ (MkDocs en modo estricto: un enlace roto detiene la generación) npm run docs:pdf manual-alfredo.pdf con Chrome sin interfaz npm run docs:capturas Vuelve a hacer todas las capturas de pantalla con datos de ejemplo npm run docs:servir Vista previa con recarga automática en http://127.0.0.1:8000 Las capturas no se incluyen en npm run docs porque solo hay que repetirlas cuando cambia la interfaz. Requisitos: Node.js, Python con requirements-docs.txt en .venv y Google Chrome o Microsoft Edge (para el PDF, las capturas y el diagrama)."
+  },
+  {
+   "pagina": "Cómo se genera esta documentación",
+   "titulo": "Publicación automática",
+   "enlace": "desarrollo/documentacion/#publicacion-automatica",
+   "texto": "El flujo .github/workflows/documentacion-alfredo.yml del repositorio: Se ejecuta al subir cambios en la carpeta de la aplicación. Instala Node.js y Python, ejecuta las pruebas y genera la ayuda, la referencia JSDoc y el sitio. Publica ayuda/ en GitHub Pages. Para activarlo, en GitHub: Settings → Pages → Source: GitHub Actions."
+  },
+  {
+   "pagina": "Cómo se genera esta documentación",
+   "titulo": "Estructura de docs/",
+   "enlace": "desarrollo/documentacion/#estructura-de-docs",
+   "texto": "docs/ ├── index.md, guia-rapida.md, faq.md, accesibilidad.md, descargas.md ├── tutoriales/ tutorial paso a paso y recorridos guiados ├── usuario/ manual de usuario (una página por pantalla) ├── referencia/ pantallas, campos, atajos y mensajes ├── datos/ modelo entidad-relación y almacenamiento ├── admin/ instalación, configuración, administración y problemas ├── desarrollo/ arquitectura, API, código y esta página ├── api/ openapi.yaml y Swagger UI ├── img/ logotipo, diagrama y capturas ├── codigo/ (generado) referencia JSDoc ├── _generado/ (generado) tablas incluidas en las páginas └── _plantillas/ portada del PDF"
+  },
+  {
+   "pagina": "Cómo se genera esta documentación",
+   "titulo": "Guía de estilo",
+   "enlace": "desarrollo/documentacion/#guia-de-estilo",
+   "texto": "Segunda persona y tono directo: «Pulsa Guardar». Los nombres de botones y campos, en negrita y tal como aparecen en pantalla. Las teclas con la sintaxis f1, que se ve como f1. Procedimientos en pasos numerados y con el resultado esperado al final. Cada captura lleva un texto alternativo que describe lo que muestra."
+  },
+  {
+   "pagina": "Descargar en PDF",
+   "titulo": "Descargar en PDF",
+   "enlace": "descargas/",
+   "texto": "El manual completo está disponible en un único PDF, con portada, índice y todas las secciones de esta ayuda (excepto la referencia del código, que se consulta en línea). Descargar el manual en PDF También puedes imprimir solo una página con ctrl+p: la versión impresa oculta el menú y el buscador."
+  },
+  {
+   "pagina": "Descargar en PDF",
+   "titulo": "Otros formatos",
+   "enlace": "descargas/#otros-formatos",
+   "texto": "Formato Dónde Sitio web navegable Esta ayuda, en ayuda/ o en GitHub Pages Ayuda dentro de la aplicación f1 o botón ? Especificación de la API openapi.yaml Fuente Markdown Carpeta docs/ del proyecto El PDF se genera desde las mismas páginas Markdown que esta web (fuente única), así que su contenido siempre coincide."
+  },
+  {
+   "pagina": "Preguntas frecuentes",
+   "titulo": "Datos",
+   "enlace": "faq/#datos",
+   "texto": "¿Dónde se guardan mis datos? En el almacenamiento local (localStorage) del navegador que usas, en tu equipo. No se envían a ningún servidor. Consulta Almacenamiento local. ¿Puedo usar Alfredo en dos ordenadores con los mismos datos? No hay sincronización. Puedes llevar los datos de uno a otro con una copia de seguridad y restaurarla en el otro. He borrado los datos del navegador. ¿Puedo recuperarlos? Solo si tienes una copia de seguridad. Por eso conviene descargarla con frecuencia. ¿Por qué no puedo eliminar un cliente? Porque tiene pedidos. Así no se pierde el historial de ventas. Desmarca Cliente activo para dejar de usarlo."
+  },
+  {
+   "pagina": "Preguntas frecuentes",
+   "titulo": "Pedidos y stock",
+   "enlace": "faq/#pedidos-y-stock",
+   "texto": "¿Qué diferencia hay entre stock total, reservado y disponible? Total: unidades que tienes en el almacén. Reservado: unidades de pedidos confirmados. Disponible: total − reservado. Es lo que puedes vender en un pedido nuevo. Más detalles en Productos. ¿Un pedido pendiente reserva stock? No. Solo los confirmados. Al cancelarlo o volver a pendiente, la reserva se libera. Si cambio el precio de un producto, ¿cambian los pedidos anteriores? No. Cada línea guarda el precio del momento en que se guardó el pedido. ¿Los importes incluyen IVA? No. Alfredo no calcula impuestos ni descuentos."
+  },
+  {
+   "pagina": "Preguntas frecuentes",
+   "titulo": "Informes",
+   "enlace": "faq/#informes",
+   "texto": "El informe dice «No hay datos para estos filtros» Ningún pedido cumple los filtros. Amplía las fechas o elige Todos los estados. Si estás probando, pulsa Cargar pedidos de ejemplo. ¿En qué formatos puedo exportar un informe? PDF, Excel, CSV y HTML. También puedes imprimirlo. Ver Informes."
+  },
+  {
+   "pagina": "Preguntas frecuentes",
+   "titulo": "Asistente",
+   "enlace": "faq/#asistente",
+   "texto": "¿El asistente necesita Internet? No. Usa un modelo de Ollama en tu propio equipo. Solo el dictado de voz puede necesitar Internet, según el navegador. ¿El asistente puede ver o cambiar mis datos? No. Solo recibe lo que escribes. Puede preparar un borrador de cliente, pero eres tú quien lo revisa y lo guarda. ¿Qué hago si el asistente no responde? Comprueba que Ollama está en marcha y que el modelo está descargado. Ver Solución de problemas."
+  },
+  {
+   "pagina": "Preguntas frecuentes",
+   "titulo": "Ayuda y acceso",
+   "enlace": "faq/#ayuda-y-acceso",
+   "texto": "¿Cómo consulto la ayuda sin salir de la aplicación? Pulsa f1 o el botón ? de la cabecera. Ver Primeros pasos. ¿Tengo que iniciar sesión? No. La pantalla de acceso es una demostración. Alfredo no tiene usuarios ni contraseñas. Ver Usuarios y acceso. ¿Puedo usar Alfredo solo con el teclado? Sí. Consulta los atajos de teclado y la página de accesibilidad."
+  },
+  {
+   "pagina": "Guía rápida",
+   "titulo": "Guía rápida",
+   "enlace": "guia-rapida/",
+   "texto": "Lo imprescindible para empezar a trabajar con Alfredo. Cada apartado enlaza con su explicación completa."
+  },
+  {
+   "pagina": "Guía rápida",
+   "titulo": "1. Abre la aplicación",
+   "enlace": "guia-rapida/#1-abre-la-aplicacion",
+   "texto": "Desde la carpeta del proyecto ejecuta npm start y abre http://127.0.0.1:8766 en el navegador. Si es la primera vez, consulta la instalación."
+  },
+  {
+   "pagina": "Guía rápida",
+   "titulo": "2. Muévete por las pantallas",
+   "enlace": "guia-rapida/#2-muevete-por-las-pantallas",
+   "texto": "El menú lateral lleva a cada pantalla: Resumen, Clientes, Productos, Pedidos, Preparación, Informes, Manual de identidad, Componentes y Configuración. En el móvil, el menú se abre con el botón ☰."
+  },
+  {
+   "pagina": "Guía rápida",
+   "titulo": "3. Las cinco tareas más habituales",
+   "enlace": "guia-rapida/#3-las-cinco-tareas-mas-habituales",
+   "texto": "Tarea Cómo se hace Dar de alta un cliente Clientes → + Nuevo cliente → completa nombre y email → Crear. Más Añadir un producto Productos → + Nuevo producto → nombre, categoría, precio y stock → Crear. Más Registrar un pedido Pedidos → + Nuevo pedido → cliente, productos y estado → Guardar pedido. Más Preparar un pedido Preparación → pulsa la tarjeta → marca cada línea → Marcar como listo. Más Sacar un informe Informes → elige informe y filtros → Generar informe → imprime o exporta. Más"
+  },
+  {
+   "pagina": "Guía rápida",
+   "titulo": "4. Tres reglas que conviene saber",
+   "enlace": "guia-rapida/#4-tres-reglas-que-conviene-saber",
+   "texto": "Stock y reservas Un pedido confirmado reserva sus unidades. Uno pendiente no reserva nada. Cancelar, pasar a pendiente o eliminar un pedido libera su reserva. Disponible = stock total − reservado. No puedes vender más de lo disponible. Los datos se guardan en este navegador Los cambios se guardan en el almacenamiento local del navegador. Si borras los datos del navegador o cambias de equipo, no los verás. Haz copias de seguridad desde Configuración."
+  },
+  {
+   "pagina": "Guía rápida",
+   "titulo": "5. Atajos útiles",
+   "enlace": "guia-rapida/#5-atajos-utiles",
+   "texto": "Tecla Acción f1 o ? Ayuda de la pantalla o del campo actual / o ctrl+k Ir al buscador de la tabla esc Cerrar el panel, la ventana o la ayuda abiertos Lista completa en Atajos de teclado."
+  },
+  {
+   "pagina": "Guía rápida",
+   "titulo": "6. ¿Te has quedado atascado?",
+   "enlace": "guia-rapida/#6-te-has-quedado-atascado",
+   "texto": "Pulsa f1 en la pantalla en la que estés. Haz el recorrido guiado desde el panel de ayuda. Consulta las preguntas frecuentes o la solución de problemas."
+  },
+  {
+   "pagina": "Ayuda de Alfredo",
+   "titulo": "Ayuda de Alfredo",
+   "enlace": "",
+   "texto": "Alfredo es un espacio de gestión para un pequeño negocio: guarda clientes, un catálogo de productos con existencias y pedidos que reservan stock. Además prepara los pedidos para su recogida, genera informes en PDF, Excel, CSV y HTML e incluye un asistente opcional con inteligencia artificial local. Esta documentación acompaña a la versión 0.6 de la aplicación."
+  },
+  {
+   "pagina": "Ayuda de Alfredo",
+   "titulo": "¿Qué necesitas hacer?",
+   "enlace": "#que-necesitas-hacer",
+   "texto": "Quiero… Empieza por Aprender a usar Alfredo en cinco minutos Guía rápida Seguir una tarea completa paso a paso Tutorial: del pedido al informe Saber cómo se hace algo concreto Manual de usuario Consultar qué hace un botón, un campo o un mensaje Guía de referencia Instalar Alfredo o resolver un problema Instalación y Solución de problemas Hacer o restaurar una copia de seguridad Administración y copias Conocer cómo se guardan los datos Modelo de datos Ampliar o mantener el código Arquitectura"
+  },
+  {
+   "pagina": "Ayuda de Alfredo",
+   "titulo": "Ayuda dentro de la aplicación",
+   "enlace": "#ayuda-dentro-de-la-aplicacion",
+   "texto": "No hace falta salir de Alfredo para consultar la ayuda: Pulsa el botón ? de la cabecera o la tecla f1. Se abre la ayuda de la pantalla en la que estás. Si el cursor está en un campo de un formulario, f1 muestra primero la explicación de ese campo. Los campos que necesitan aclaración tienen un texto de ayuda debajo. Desde el panel de ayuda puedes buscar en todo el manual e iniciar un recorrido guiado. Todo se explica en Primeros pasos."
+  },
+  {
+   "pagina": "Ayuda de Alfredo",
+   "titulo": "Cómo está organizada esta documentación",
+   "enlace": "#como-esta-organizada-esta-documentacion",
+   "texto": "Guía rápida y tutoriales: para empezar y aprender haciendo. Manual de usuario: una página por pantalla, organizada por tareas. Guía de referencia: descripción precisa de pantallas, campos, validaciones, atajos y mensajes. Datos: modelo entidad-relación, diccionario de datos y estructura de localStorage. Instalación y administración: requisitos, instalación, configuración, copias de seguridad y problemas frecuentes. Desarrollo: arquitectura, API del asistente (OpenAPI), referencia del código (JSDoc) y cómo se genera esta documentación. Usa el buscador de la parte superior para encontrar cualquier tema. También puedes descargar el manual completo en PDF."
+  },
+  {
+   "pagina": "Atajos de teclado",
+   "titulo": "Atajos de teclado",
+   "enlace": "referencia/atajos/",
+   "texto": "Alfredo se puede usar por completo con el teclado. Los controles muestran un contorno violeta cuando tienen el foco."
+  },
+  {
+   "pagina": "Atajos de teclado",
+   "titulo": "Generales",
+   "enlace": "referencia/atajos/#generales",
+   "texto": "Atajo Dónde Acción f1 En cualquier pantalla Abre o cierra la ayuda de la pantalla. Si el foco está en un campo con ayuda, la muestra primero ? Fuera de un campo de texto Igual que f1 / Fuera de un campo de texto, en Clientes, Productos o Pedidos Lleva el foco al buscador ctrl+k o cmd+k Clientes, Productos o Pedidos Lleva el foco al buscador esc Con un panel, ventana o ayuda abiertos Cierra la capa superior: recorrido, ayuda, ventana modal o panel lateral, en ese orden tab / shift+tab En paneles y ventanas Recorre los controles sin salir de la capa abierta El primer elemento de la página es el enlace Saltar al contenido, visible al pulsar tab."
+  },
+  {
+   "pagina": "Atajos de teclado",
+   "titulo": "Asistente IA",
+   "enlace": "referencia/atajos/#asistente-ia",
+   "texto": "Atajo Acción enter Envía el mensaje shift+enter Nueva línea en el mensaje esc Cierra el panel del asistente Flechas Con el botón flotante o la cabecera del panel enfocados, los desplazan shift + flechas Desplazamiento mayor home Devuelve el botón o el panel a su posición inicial"
+  },
+  {
+   "pagina": "Atajos de teclado",
+   "titulo": "Recorrido guiado",
+   "enlace": "referencia/atajos/#recorrido-guiado",
+   "texto": "Atajo Acción enter o space Activa el botón enfocado (Anterior, Siguiente, Salir) esc Sale del recorrido"
+  },
+  {
+   "pagina": "Campos y validaciones",
+   "titulo": "Campos y validaciones",
+   "enlace": "referencia/campos/",
+   "texto": "Referencia de todos los campos de los formularios: tipo, obligatoriedad, restricciones y texto de ayuda. Tablas generadas a partir de la aplicación Las tablas de esta página se generan con scripts/generar-ayuda.mjs a partir de las mismas definiciones que usa la aplicación (data/clientes.json, data/productos.json y data/ayuda-campos.json). La columna Ayuda es el texto que aparece bajo cada campo en la aplicación."
+  },
+  {
+   "pagina": "Campos y validaciones",
+   "titulo": "Reglas comunes",
+   "enlace": "referencia/campos/#reglas-comunes",
+   "texto": "Los campos obligatorios se comprueban en el navegador antes de enviar el formulario y otra vez al guardar. Los números respetan su mínimo y su paso: el stock admite enteros; el precio, céntimos. Los emails deben tener el formato nombre@dominio.ext. Las webs deben empezar por http:// o https://. El ID lo asigna la aplicación (el mayor existente + 1) y no se puede editar. Los textos se guardan sin espacios al principio ni al final."
+  },
+  {
+   "pagina": "Campos y validaciones",
+   "titulo": "Clientes",
+   "enlace": "referencia/campos/#clientes",
+   "texto": "| Campo | Control | Obligatorio | Restricciones | Ayuda en pantalla | |---|---|---|---|---| | ID | Automático | — | mín. 0; entero | Lo asigna la aplicación | | Nombre | Texto | Sí | — | Obligatorio. Nombre de pila; los apellidos van en su propio campo. | | Apellidos | Texto | No | — | | | Correo electrónico | Email | Sí | formato email | Obligatorio. Formato nombre@dominio.es; se comprueba al guardar. | | Teléfono | Teléfono | No | — | Los números españoles de 9 cifras se agrupan solos (612 345 678). Admite el prefijo +34. | | Empresa | Texto | No | — | Opcional. Se usa como filtro en la lista de clientes. | | Fecha de nacimiento | Fecha | No | — | | | Número de empleados | Número | No | mín. 0; entero | | | Facturación anual | Número | No | mín. 0; paso 0,01 | Importe en euros, con hasta dos decimales. | | Página web | URL | No | http:// o https:// | Dirección completa que empiece por http:// o https://. | | Tipo de cliente | Desplegable | No | Particular / Autónomo / Empresa / Administración | | | Cliente activo | Casilla | No | por defecto: sí | Desmárcalo para conservar el historial de un cliente con el que ya no trabajas. | | Observaciones | Texto largo | No | — | |"
+  },
+  {
+   "pagina": "Campos y validaciones",
+   "titulo": "Productos",
+   "enlace": "referencia/campos/#productos",
+   "texto": "| Campo | Control | Obligatorio | Restricciones | Ayuda en pantalla | |---|---|---|---|---| | ID | Automático | — | mín. 0; entero | Lo asigna la aplicación | | Nombre del producto | Texto | Sí | — | Obligatorio. Es el nombre que aparece en pedidos e informes. | | Descripción | Texto largo | No | — | | | Categoría | Desplegable | Sí | Informática / Periféricos / Telefonía / Oficina / Almacenamiento | Obligatoria. Agrupa el informe de inventario y el filtro de la lista. | | Precio | Número | Sí | mín. 0; paso 0,01 | Precio actual en euros, sin impuestos. Los pedidos ya guardados conservan su precio. | | Stock total | Número | Sí | mín. 0; entero | Unidades físicas. No puede ser menor que las reservadas por pedidos confirmados. | | Fecha de alta | Fecha | No | — | | | Fabricante | Texto | No | — | | | Página del producto | URL | No | http:// o https:// | | | Disponible | Casilla | No | por defecto: sí | Si lo desmarcas, el producto deja de ofrecerse en pedidos nuevos, pero se conserva en los existentes. |"
+  },
+  {
+   "pagina": "Campos y validaciones",
+   "titulo": "Pedidos",
+   "enlace": "referencia/campos/#pedidos",
+   "texto": "| Campo | Ayuda en pantalla | |---|---| | Cliente | Obligatorio. El pedido guarda el nombre del cliente en el momento de crearlo. | | Fecha | Fecha del pedido. Se usa en el resumen mensual y en el filtro de fechas de los informes. | | Estado | Pendiente: no reserva stock. Confirmado: reserva las unidades. Cancelado: libera la reserva. | | Productos | Cada producto en una sola línea, con cantidad entera. El desplegable indica las unidades disponibles. | | Notas | Texto libre para el equipo, por ejemplo condiciones de entrega. | Reglas adicionales al guardar un pedido: Al menos una línea; cada producto en una sola línea. Cantidades enteras mayores que cero y no superiores al stock disponible (salvo en pedidos cancelados). Solo se pueden elegir productos Disponibles. Un pedido confirmado puede mantener o reducir un producto que ya tenía, aunque esté fuera de venta. El total se calcula en céntimos a partir del precio guardado en cada línea."
+  },
+  {
+   "pagina": "Campos y validaciones",
+   "titulo": "Filtros de informes",
+   "enlace": "referencia/campos/#filtros-de-informes",
+   "texto": "| Campo | Ayuda en pantalla | |---|---| | Informe | Ventas resume pedidos; Inventario resume productos por categoría. | | Desde | Opcional. Incluye los pedidos de esta fecha en adelante. | | Hasta | Opcional. No puede ser anterior a la fecha inicial. | | Estado | Por defecto, solo confirmados: son los pedidos que cuentan como venta. | | Agrupar por | Define los grupos, sus subtotales y las barras del gráfico. | | Categoría | Limita el inventario a una categoría del catálogo. | | Idioma del informe | Traduce títulos, columnas, estados y formato de números del documento. |"
+  },
+  {
+   "pagina": "Campos y validaciones",
+   "titulo": "Configuración",
+   "enlace": "referencia/campos/#configuracion",
+   "texto": "| Campo | Ayuda en pantalla | |---|---| | Umbral de stock bajo | Número entre 0 y 99 999. También decide el subinforme de stock bajo del inventario. | | Restaurar copia JSON | Sustituye todos los registros por los de una copia descargada desde esta pantalla. |"
+  },
+  {
+   "pagina": "Mensajes y avisos",
+   "titulo": "Mensajes y avisos",
+   "enlace": "referencia/mensajes/",
+   "texto": "Mensajes que muestra Alfredo, su causa y qué hacer. Los errores de formulario aparecen en rojo dentro del panel; los avisos generales, abajo a la derecha."
+  },
+  {
+   "pagina": "Mensajes y avisos",
+   "titulo": "Formularios de clientes y productos",
+   "enlace": "referencia/mensajes/#formularios-de-clientes-y-productos",
+   "texto": "Mensaje Causa Qué hacer Completa el campo X. Falta un campo obligatorio Rellénalo y vuelve a guardar Introduce un email válido. El email no tiene formato nombre@dominio.ext Corrígelo Introduce una dirección web completa (https://...). La web no es una URL Escribe la dirección completa La web debe empezar por http:// o https://. Otro protocolo Usa http o https Revisa X: introduce un número válido, como mínimo n. Número negativo o con decimales no permitidos Corrige el valor Selecciona X. Opción no válida en un desplegable Elige una opción de la lista No se puede eliminar un cliente con pedidos asociados. El cliente tiene pedidos Consérvalo; desmarca Cliente activo No se puede eliminar un producto con pedidos asociados. El producto está en algún pedido Desmarca Disponible El stock total de X no puede ser inferior a las n unidades reservadas. Has bajado el stock por debajo de lo reservado Sube el stock o libera reservas El registro ya no existe. Otro proceso lo eliminó Cierra el panel y recarga la lista"
+  },
+  {
+   "pagina": "Mensajes y avisos",
+   "titulo": "Pedidos",
+   "enlace": "referencia/mensajes/#pedidos",
+   "texto": "Mensaje Causa Qué hacer Selecciona un cliente existente. No has elegido cliente Elige uno Añade al menos un producto. El pedido no tiene líneas Añade un producto No repitas un producto: ajusta su cantidad en una sola línea. El mismo producto está en dos líneas Quita una y suma la cantidad Las cantidades deben ser números enteros mayores que cero. Cantidad 0, negativa o decimal Corrígela Stock insuficiente de X: quedan n unidades disponibles. Pides más de lo disponible Reduce la cantidad o aumenta el stock X no está disponible para nuevos pedidos. El producto está fuera de venta Elige otro o vuelve a ponerlo en venta Uno de los productos ya no existe. Se eliminó un producto mientras editabas Quita esa línea Introduce una fecha válida. Fecha vacía o incorrecta Elige una fecha Solo se pueden preparar pedidos confirmados. El pedido ya no está confirmado Confírmalo antes de prepararlo Pedido guardado (aviso) El pedido se ha guardado —"
+  },
+  {
+   "pagina": "Mensajes y avisos",
+   "titulo": "Informes",
+   "enlace": "referencia/mensajes/#informes",
+   "texto": "Mensaje Causa Qué hacer No hay datos para estos filtros Ningún registro cumple los filtros Amplía las fechas, elige Todos los estados o pulsa Restablecer filtros La fecha inicial no puede ser posterior a la fecha final. Desde es posterior a Hasta Corrige el rango Has cambiado los filtros. Pulsa «Generar informe»… La vista previa no corresponde a los filtros Vuelve a generar No se ha podido cargar pdfmake / Chart.js… Falta la carpeta lib/ o la página se abrió sin servidor Consulta Solución de problemas Informe generado / Exportación preparada (avisos) Acción completada — Sin datos (aviso) Igual que «No hay datos para estos filtros» —"
+  },
+  {
+   "pagina": "Mensajes y avisos",
+   "titulo": "Copias de seguridad",
+   "enlace": "referencia/mensajes/#copias-de-seguridad",
+   "texto": "Mensaje Causa Qué hacer El archivo no es un JSON válido. El archivo está dañado o no es JSON Elige el archivo alfredo-copia.json correcto El archivo no contiene una copia de Alfredo. JSON con otra estructura Usa una copia descargada desde Configuración La copia no es compatible: se esperaba la versión 1 del formato. Copia de otra versión Consulta el formato de la copia La copia no incluye la lista de X. Falta clientes, productos o pedidos Usa una copia completa Revisa los X de la copia: … Algún registro no supera las validaciones Corrige el archivo o usa otra copia El pedido #n pertenece a un cliente que no está en la copia. Referencia rota La copia está incompleta o editada a mano El stock de X (n) es inferior a sus m unidades reservadas. Stock incoherente con los pedidos confirmados Corrige la copia El navegador no ha permitido guardar la copia. No se ha modificado ningún dato. Almacenamiento lleno o bloqueado Consulta Solución de problemas"
+  },
+  {
+   "pagina": "Mensajes y avisos",
+   "titulo": "Almacenamiento y carga",
+   "enlace": "referencia/mensajes/#almacenamiento-y-carga",
+   "texto": "Mensaje Causa Qué hacer No se han guardado los cambios. Comprueba que el navegador permita el almacenamiento local… El navegador bloquea localStorage o no tiene espacio Ver Solución de problemas No se pudieron recuperar los X guardados… (aviso Revisa el almacenamiento) Los datos guardados están dañados Se muestran los iniciales; restaura una copia No se pudieron cargar los orígenes de datos Página abierta como archivo (file://) Ábrela con npm start"
+  },
+  {
+   "pagina": "Mensajes y avisos",
+   "titulo": "Asistente",
+   "enlace": "referencia/mensajes/#asistente",
+   "texto": "Mensaje Causa Qué hacer No se ha podido conectar con Ollama… Ollama no está en ejecución Inícialo; ver Configuración El modelo … no está disponible en Ollama… Falta el modelo ollama pull phi4-mini:latest Ollama ha superado el tiempo de espera… El modelo tarda más de 180 s Vuelve a intentarlo o usa un equipo más potente El mensaje admite un máximo de 4000 caracteres. Mensaje demasiado largo Acórtalo La especificación completa de las respuestas de error del asistente está en API del asistente."
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Pantallas",
+   "enlace": "referencia/pantallas/",
+   "texto": "Descripción de cada pantalla, sus zonas y sus controles. Para saber cómo hacer una tarea, consulta el manual de usuario."
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Elementos comunes",
+   "enlace": "referencia/pantallas/#elementos-comunes",
+   "texto": "Elemento Ubicación Función Menú lateral Izquierda Navega entre pantallas. En pantallas de 700 px o menos se oculta y se abre con ☰ Ruta Cabecera «Mi espacio / pantalla» Buscador Cabecera (Clientes, Productos, Pedidos) Filtra la tabla al escribir. Atajos / y ctrl+k + Nuevo … Cabecera (Clientes, Productos, Pedidos) Abre el formulario de alta en el panel lateral ? Cabecera Ayuda de la pantalla actual (f1) A Cabecera Abre la pantalla de acceso de demostración ✦ Asistente IA Flotante, abajo a la derecha Abre el asistente. Se puede arrastrar Avisos (toasts) Abajo a la derecha Confirman acciones o informan de errores. Se cierran a los 5 segundos o con ×"
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Resumen",
+   "enlace": "referencia/pantallas/#resumen",
+   "texto": "Zona Contenido Indicadores Importe confirmado, pedidos pendientes, clientes y productos Evolución de pedidos Gráfica de barras de seis meses. Control Hasta (mes) y tabla desplegable Consultar datos de la gráfica Estado de los pedidos Gráfico circular y leyenda: confirmados, pendientes y cancelados Últimos pedidos Los cinco más recientes por fecha. Si no hay pedidos, botón Crear un pedido Existencias por categoría Barras de unidades disponibles por categoría"
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Clientes, Productos y Pedidos",
+   "enlace": "referencia/pantallas/#clientes-productos-y-pedidos",
+   "texto": "Las tres pantallas comparten estructura: Zona Contenido Encabezado Título, descripción y Exportar CSV. En Pedidos, además, Tablero de preparación Indicadores Cuatro tarjetas propias de cada pantalla Barra de la tabla Número de registros, filtro (Empresa, Categoría o Estado) y Limpiar filtros Tabla Columnas ordenables (pulsa la cabecera) y columna Acciones con Editar y Eliminar. En pedidos confirmados, también Preparar pedido Pie de la tabla «x–y de n registros», Filas por página (10, 25, 50) y paginación ← → Al pulsar una fila se abre su edición. Con la tabla vacía aparece un mensaje con Limpiar filtros o Crear …."
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Indicadores por pantalla",
+   "enlace": "referencia/pantallas/#indicadores-por-pantalla",
+   "texto": "Pantalla Indicadores Clientes Clientes, empresas diferentes, clientes con teléfono y clientes con pedidos Productos Productos, unidades disponibles, valor del stock y productos con stock bajo Pedidos Pedidos, confirmados, pendientes e importe confirmado"
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Columnas",
+   "enlace": "referencia/pantallas/#columnas",
+   "texto": "Pantalla Columnas Clientes ID, Nombre, Apellidos, Email, Teléfono, Empresa Productos ID, Producto, Categoría, Precio, Stock total, Reservado, Stock disponible, En venta Pedidos ID, Cliente, Fecha, Estado, Preparación, Total"
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Panel lateral (formularios)",
+   "enlace": "referencia/pantallas/#panel-lateral-formularios",
+   "texto": "Elemento Función Etiqueta superior CREAR, ACTUALIZAR o PREPARACIÓN Borde izquierdo Arrástralo para cambiar el ancho (de 340 px al 70 % de la ventana) Textos bajo los campos Ayuda del campo; f1 la amplía en el panel de ayuda Mensaje en rojo Error al guardar; el formulario conserva lo escrito Botones Crear o Guardar cambios, Cancelar y, al editar, Eliminar El formulario de pedido añade las líneas de productos (+ Añadir producto, Quitar), el subtotal de cada línea y el Total."
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Preparación",
+   "enlace": "referencia/pantallas/#preparacion",
+   "texto": "Tres columnas, Por preparar, En preparación y Listos para recoger, con su recuento. Cada tarjeta muestra la referencia del pedido, el cliente, las líneas preparadas, una barra de avance y la acción Preparar pedido o Ver preparación. El botón Ver todos los pedidos vuelve a Pedidos."
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Informes",
+   "enlace": "referencia/pantallas/#informes",
+   "texto": "Zona Contenido Aviso sin pedidos Solo si no hay pedidos: botón Cargar pedidos de ejemplo Configura el informe Selector Informe, filtros de ventas o de inventario, Idioma del informe, Generar informe y Restablecer filtros Vista previa Estado del informe, botones Imprimir, PDF, Excel, CSV y HTML, cuatro indicadores y el visor del PDF Resumen del gráfico Desplegable con los valores del gráfico en texto"
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Configuración",
+   "enlace": "referencia/pantallas/#configuracion",
+   "texto": "Panel Controles Visualización Tablas compactas (casilla) y Umbral de stock bajo (número) Datos del espacio Registros por módulo, tamaño, Descargar copia JSON, Restaurar copia JSON y Restablecer datos iniciales Acerca del espacio Versión, reglas básicas y enlaces al manual de identidad y al de administración"
+  },
+  {
+   "pagina": "Pantallas",
+   "titulo": "Panel de ayuda",
+   "enlace": "referencia/pantallas/#panel-de-ayuda",
+   "texto": "Sección Contenido Campo Solo si se abrió con el foco en un campo con ayuda En esta pantalla Resumen de la pantalla y enlace a su apartado del manual Campos de esta pantalla Desplegable con la ayuda de cada campo Aprende con un recorrido Botón para iniciar el recorrido guiado Buscar en la ayuda Buscador en todos los apartados del manual Más ayuda Guía rápida, tutorial, preguntas frecuentes, manual completo y PDF"
+  },
+  {
+   "pagina": "Tutorial: del pedido al informe",
+   "titulo": "Tutorial: del pedido al informe",
+   "enlace": "tutoriales/pedido-a-informe/",
+   "texto": "En este tutorial registrarás un pedido, lo prepararás para su recogida y generarás un informe de ventas en PDF con ese pedido incluido. Recorre las tres partes principales de Alfredo: pedidos, preparación e informes. Duración 10 minutos Necesitas Alfredo abierto en el navegador (instalación) Resultado Un pedido confirmado y preparado, y un PDF con las ventas de la clienta agrupadas por mes Antes de empezar: datos de ejemplo Para que el informe tenga contenido, abre Informes y pulsa Cargar pedidos de ejemplo. Se guardan 24 pedidos y 4 clientes de ejemplo, entre ellos Marta Ruiz Soler, a la que usaremos en el tutorial. Si ya tienes pedidos, el botón no aparece: usa cualquier cliente tuyo."
+  },
+  {
+   "pagina": "Tutorial: del pedido al informe",
+   "titulo": "Parte 1. Registrar el pedido",
+   "enlace": "tutoriales/pedido-a-informe/#parte-1-registrar-el-pedido",
+   "texto": "En el menú lateral, pulsa Pedidos. Pulsa + Nuevo pedido, en la cabecera. Se abre el formulario en un panel a la derecha. En Cliente, elige Marta Ruiz Soler. Deja la Fecha de hoy y cambia el Estado a confirmado. Un pedido confirmado reserva sus unidades. En Producto 1, elige Monitor UltraView 27 y escribe 2 en Cantidad. El desplegable indica las unidades disponibles de cada producto. Pulsa + Añadir producto, elige Teclado Mecánico K500 y escribe 3. Comprueba que el Total se ha actualizado: 2 × 229,90 € + 3 × 79,95 € = 699,65 €. Pulsa Guardar pedido. Resultado esperado: aparece el aviso «Pedido guardado» y el panel se cierra. Si escribes Marta en el buscador, verás el nuevo pedido en estado Confirmado y preparación Por preparar. Si aparece «Stock insuficiente…» Has pedido más unidades de las disponibles. Reduce la cantidad o aumenta el stock del producto en Productos. Consulta Mensajes y avisos."
+  },
+  {
+   "pagina": "Tutorial: del pedido al informe",
+   "titulo": "Parte 2. Preparar el pedido",
+   "enlace": "tutoriales/pedido-a-informe/#parte-2-preparar-el-pedido",
+   "texto": "Pulsa Preparación en el menú. Tu pedido está en la columna Por preparar. Pulsa su tarjeta. Se abre la lista de productos del pedido. Marca la casilla de cada línea a medida que la preparas. Cada marca se guarda al momento. Con todas las líneas marcadas, pulsa Marcar como listo y después Cerrar. Resultado esperado: la tarjeta pasa a la columna Listos para recoger. El pedido sigue reservando su stock hasta que lo canceles o lo elimines."
+  },
+  {
+   "pagina": "Tutorial: del pedido al informe",
+   "titulo": "Parte 3. Generar el informe de ventas",
+   "enlace": "tutoriales/pedido-a-informe/#parte-3-generar-el-informe-de-ventas",
+   "texto": "Pulsa Informes en el menú. Deja Informe en Ventas · pedidos agrupados. En Filtros de ventas, elige el cliente Marta Ruiz Soler y en Agrupar por elige Mes. Deja el estado en Confirmados. Pulsa Generar informe. Resultado esperado: en la vista previa aparece el PDF con: La cabecera con el logotipo y el título «Informe de ventas». Los filtros aplicados (cliente y agrupación) y cuatro indicadores: pedidos, unidades, importe total y ticket medio. Un gráfico de barras con el importe de cada mes. El detalle con las líneas numeradas, un subtotal por mes y el total general. Tu pedido aparece en el mes actual. El pie de cada página con la fecha de generación y «Página X de Y». Pulsa PDF para descargarlo o Imprimir para enviarlo a la impresora."
+  },
+  {
+   "pagina": "Tutorial: del pedido al informe",
+   "titulo": "Lo que has aprendido",
+   "enlace": "tutoriales/pedido-a-informe/#lo-que-has-aprendido",
+   "texto": "Un pedido confirmado reserva stock y aparece en el tablero de Preparación. El avance de la preparación se guarda línea a línea. Los informes se generan con tus datos actuales y los filtros deciden qué registros incluyen. Siguiente paso: prueba el informe de inventario o exporta el mismo informe a Excel."
+  },
+  {
+   "pagina": "Recorridos guiados en la aplicación",
+   "titulo": "Recorridos guiados en la aplicación",
+   "enlace": "tutoriales/recorridos/",
+   "texto": "Además de los tutoriales de este manual, Alfredo incluye recorridos guiados interactivos. La aplicación resalta cada control y explica para qué sirve, mientras cambia de pantalla por ti."
+  },
+  {
+   "pagina": "Recorridos guiados en la aplicación",
+   "titulo": "Cómo iniciar un recorrido",
+   "enlace": "tutoriales/recorridos/#como-iniciar-un-recorrido",
+   "texto": "La primera vez que abres Alfredo, el Resumen muestra el aviso «¿Es tu primera vez en Alfredo?». Pulsa Empezar recorrido. Si eliges Ahora no, el aviso no vuelve a aparecer. En cualquier momento: pulsa ? o f1 y, en el panel de ayuda, pulsa Iniciar recorrido. Se propone el recorrido que corresponde a la pantalla actual."
+  },
+  {
+   "pagina": "Recorridos guiados en la aplicación",
+   "titulo": "Cómo se maneja",
+   "enlace": "tutoriales/recorridos/#como-se-maneja",
+   "texto": "Control Acción Siguiente / Terminar Pasa al paso siguiente. En el último paso, termina el recorrido Anterior Vuelve al paso anterior Salir del recorrido o esc Termina el recorrido en cualquier momento tab Recorre los botones de la tarjeta; el foco no sale de ella mientras el recorrido está abierto Al terminar, el foco vuelve al botón ? de la cabecera, para que puedas repetir el recorrido cuando quieras."
+  },
+  {
+   "pagina": "Recorridos guiados en la aplicación",
+   "titulo": "Recorridos disponibles",
+   "enlace": "tutoriales/recorridos/#recorridos-disponibles",
+   "texto": "Primeros pasos Se propone desde: Resumen, Clientes, Productos, Pedidos, Preparación, Configuración. 8 pasos. | Paso | Pantalla | Qué se resalta | Explicación | |---|---|---|---| | 1 | Resumen | Menú principal | Desde aquí cambias de pantalla: clientes, productos, pedidos, preparación, informes y configuración. | | 2 | Resumen | Indicadores | El resumen calcula importes, pedidos pendientes y existencias con tus registros actuales. | | 3 | Clientes | Buscador | Filtra la tabla mientras escribes, sin distinguir tildes ni mayúsculas. Atajo: / o Ctrl K. | | 4 | Clientes | Crear registros | Abre el formulario lateral para añadir un registro a la pantalla en la que estás. | | 5 | Clientes | Tabla de registros | Pulsa una cabecera para ordenar y una fila para editarla. Abajo eliges cuántas filas ver por página. | | 6 | Clientes | Exportar | Descarga en CSV los registros filtrados, en el mismo orden que ves en pantalla. | | 7 | Clientes | Ayuda de cada pantalla | Pulsa ? o la tecla F1 para ver la ayuda de la pantalla o del campo en el que estás. | | 8 | Clientes | Asistente | Resuelve dudas de uso y prepara borradores de clientes que siempre revisas antes de guardar. | Generar un informe Se propone desde: Informes. 4 pasos. | Paso | Pantalla | Qué se resalta | Explicación | |---|---|---|---| | 1 | Informes | Elige el informe | Ventas agrupa pedidos con subtotales; Inventario agrupa productos por categoría. | | 2 | Informes | Filtros | Decide qué registros salen en el informe: fechas, "
+  },
+  {
+   "pagina": "Asistente IA",
+   "titulo": "Asistente IA",
+   "enlace": "usuario/asistente/",
+   "texto": "El asistente responde dudas sobre el uso de Alfredo y puede preparar el borrador de un cliente nuevo a partir de un texto. Funciona con un modelo de lenguaje local (Ollama), así que necesita que el administrador lo haya configurado."
+  },
+  {
+   "pagina": "Asistente IA",
+   "titulo": "Hacer una pregunta",
+   "enlace": "usuario/asistente/#hacer-una-pregunta",
+   "texto": "Pulsa ✦ Asistente IA, en la esquina inferior derecha. Escribe tu pregunta y pulsa enter o Enviar. Con shift+enter añades una línea nueva. La primera respuesta puede tardar mientras se carga el modelo. Pulsa Cancelar si no quieres esperar; el texto se conserva. El asistente recuerda los últimos 6 intercambios mientras la página esté abierta. Nueva conversación o recargar la página los borra. La conversación no se guarda en ningún sitio."
+  },
+  {
+   "pagina": "Asistente IA",
+   "titulo": "Preparar un cliente",
+   "enlace": "usuario/asistente/#preparar-un-cliente",
+   "texto": "Escribe, por ejemplo: «Crea un cliente llamado Nora Sánchez, email nora@example.com, teléfono 612345678, empresa Ejemplo SL». El asistente responde con el botón Revisar nuevo cliente. Púlsalo: se abre el formulario de Clientes con los datos extraídos. Revisa y corrige los campos y pulsa Guardar cliente. Solo entonces se crea el cliente. Revisa siempre el borrador La extracción la hace una IA y puede contener errores. El asistente no consulta ni modifica tus registros: no conoce tu stock ni tus pedidos, y no guarda nada sin que lo confirmes."
+  },
+  {
+   "pagina": "Asistente IA",
+   "titulo": "Dictado por voz",
+   "enlace": "usuario/asistente/#dictado-por-voz",
+   "texto": "Pulsa Dictar, permite el uso del micrófono y habla en español. El texto se inserta en el mensaje; pulsa Detener, revísalo y después Enviar. El dictado lo gestiona el navegador y puede usar un servicio externo. Si tu navegador no lo admite, el botón aparece desactivado."
+  },
+  {
+   "pagina": "Asistente IA",
+   "titulo": "Mover el panel",
+   "enlace": "usuario/asistente/#mover-el-panel",
+   "texto": "Arrastra el botón flotante o la cabecera del panel para cambiarlos de sitio. Con el teclado, enfócalos y usa las flechas (shift para pasos mayores) o home para volver a la posición inicial. La posición se recuerda en este navegador."
+  },
+  {
+   "pagina": "Clientes",
+   "titulo": "Clientes",
+   "enlace": "usuario/clientes/",
+   "texto": "La pantalla Clientes guarda tu agenda: datos de contacto, empresa y observaciones de cada cliente. Crear: pulsa + Nuevo cliente, completa al menos Nombre y Correo electrónico y pulsa Crear. Buscar: escribe en el buscador de la cabecera (atajo /). No distingue tildes ni mayúsculas. Filtrar por empresa con el desplegable Empresa de la tabla. Editar: pulsa la fila o su botón Editar. Eliminar: botón Eliminar de la fila. No se puede eliminar un cliente que tenga pedidos. Exportar CSV descarga los clientes filtrados, en el orden en que los ves."
+  },
+  {
+   "pagina": "Clientes",
+   "titulo": "Dar de alta un cliente",
+   "enlace": "usuario/clientes/#dar-de-alta-un-cliente",
+   "texto": "Pulsa + Nuevo cliente en la cabecera. Completa los campos. Son obligatorios Nombre y Correo electrónico. Pulsa Crear. El teléfono se ordena solo: si escribes 612345678, se guarda como 612 345 678. Las reglas de cada campo están en Campos y validaciones. Resultado: aparece el aviso «Registro creado» y el cliente se añade a la tabla con el siguiente número de ID libre. Alta desde el asistente También puedes pedir al asistente que prepare un cliente a partir de un texto. El asistente solo rellena un borrador: el cliente no se guarda hasta que revisas el formulario y pulsas Guardar cliente."
+  },
+  {
+   "pagina": "Clientes",
+   "titulo": "Buscar y filtrar",
+   "enlace": "usuario/clientes/#buscar-y-filtrar",
+   "texto": "El buscador de la cabecera busca en todos los datos visibles del cliente mientras escribes. Atajos: / o ctrl+k. El desplegable Empresa muestra solo los clientes de una empresa. Limpiar filtros aparece cuando hay una búsqueda o un filtro activos. Pulsa la cabecera de una columna para ordenar. Si la vuelves a pulsar, cambia el sentido (↑ ↓). En el pie de la tabla eliges 10, 25 o 50 filas por página y pasas de página con ← y →."
+  },
+  {
+   "pagina": "Clientes",
+   "titulo": "Editar un cliente",
+   "enlace": "usuario/clientes/#editar-un-cliente",
+   "texto": "Pulsa la fila del cliente o su botón Editar. Cambia los datos y pulsa Guardar cambios."
+  },
+  {
+   "pagina": "Clientes",
+   "titulo": "Eliminar un cliente",
+   "enlace": "usuario/clientes/#eliminar-un-cliente",
+   "texto": "Pulsa Eliminar en la fila, o Eliminar dentro del formulario de edición. Confirma en la ventana «Eliminar cliente». Clientes con pedidos Un cliente con pedidos, incluidos los cancelados, no se puede eliminar. Así no quedan pedidos sin cliente. Si ya no trabajas con él, desmarca Cliente activo."
+  },
+  {
+   "pagina": "Clientes",
+   "titulo": "Exportar la lista",
+   "enlace": "usuario/clientes/#exportar-la-lista",
+   "texto": "Exportar CSV descarga alfredo-clientes.csv con todos los clientes filtrados, no solo la página visible, y en el orden actual. El archivo está preparado para abrirse en Excel: separador ;, codificación UTF-8 y protección contra fórmulas."
+  },
+  {
+   "pagina": "Configuración",
+   "titulo": "Configuración",
+   "enlace": "usuario/configuracion/",
+   "texto": "Preferencias de visualización y gestión de los datos guardados en el navegador. Tablas compactas reduce la altura de las filas. Umbral de stock bajo: los productos con stock disponible igual o inferior se marcan como stock bajo. También lo usa el informe de inventario. Descargar copia JSON guarda clientes, productos y pedidos en un archivo. Restaurar copia JSON sustituye los registros por los de una copia, después de comprobarla y de pedirte confirmación. Restablecer datos iniciales borra los registros guardados y vuelve a los datos de ejemplo de la aplicación. Las preferencias se guardan al cambiarlas."
+  },
+  {
+   "pagina": "Configuración",
+   "titulo": "Preferencias",
+   "enlace": "usuario/configuracion/#preferencias",
+   "texto": "Preferencia Efecto Tablas compactas Filas más bajas en todas las tablas Umbral de stock bajo Valor entre 0 y 99 999. Por defecto, 5 Cada cambio se guarda al momento y muestra el aviso «Preferencias guardadas». Se conservan al volver a abrir Alfredo en el mismo navegador."
+  },
+  {
+   "pagina": "Configuración",
+   "titulo": "Datos del espacio",
+   "enlace": "usuario/configuracion/#datos-del-espacio",
+   "texto": "El panel muestra cuántos registros hay de cada tipo y cuánto ocupan. Desde él: Descargar copia JSON: crea alfredo-copia.json con todos los registros. Guárdalo en un lugar seguro. Restaurar copia JSON: elige un archivo de copia. Alfredo lo comprueba, te muestra cuántos registros contiene y pide confirmación antes de sustituir nada. Restablecer datos iniciales: borra los registros guardados en este navegador, después de pedir confirmación. Estas tareas se explican paso a paso en Administración y copias."
+  },
+  {
+   "pagina": "Manual de identidad y componentes",
+   "titulo": "Manual de identidad y componentes",
+   "enlace": "usuario/identidad-y-componentes/",
+   "texto": "Dos pantallas de consulta que no modifican tus registros."
+  },
+  {
+   "pagina": "Manual de identidad y componentes",
+   "titulo": "Manual de identidad",
+   "enlace": "usuario/identidad-y-componentes/#manual-de-identidad",
+   "texto": "Presenta la marca Alfredo: símbolo, tipografía y tono. Los colores se leen del CSS de la aplicación; pulsa un código para copiarlo. Descargar símbolo SVG guarda el logotipo y Exportar identidad JSON guarda marca y colores. El manual completo, en una página imprimible, está en manual-identidad.html. La versión completa, con normas de uso del logotipo y ejemplos de componentes, está en manual-identidad.html, en la carpeta de la aplicación. Ábrela desde el navegador e imprímela o guárdala como PDF con el botón de la cabecera."
+  },
+  {
+   "pagina": "Manual de identidad y componentes",
+   "titulo": "Componentes",
+   "enlace": "usuario/identidad-y-componentes/#componentes",
+   "texto": "Es una biblioteca de demostración: los formularios y botones de esta pantalla no guardan datos. Elige una ficha (Formulario, Login, Toasts, Modal / paneles) o arrástrala sobre el área central. Sirve para comprobar cómo se ven y se comportan los componentes de la interfaz. La pantalla Componentes reúne ejemplos de los componentes reutilizables de la interfaz: formularios, pantalla de acceso, notificaciones, ventana modal y panel lateral. Las fichas superiores cambian el ejemplo; también puedes arrastrar una ficha al área central. La pantalla de acceso (login.html) es una demostración: Alfredo no tiene cuentas de usuario. Consulta Administración."
+  },
+  {
+   "pagina": "Informes",
+   "titulo": "Informes",
+   "enlace": "usuario/informes/",
+   "texto": "La pantalla Informes genera documentos a partir de tus registros actuales. Puedes verlos en pantalla, imprimirlos y exportarlos a PDF, Excel, CSV y HTML, en español o en inglés. Elige el Informe: Ventas (pedidos agrupados) o Inventario (productos por categoría). Ajusta los filtros. Deciden qué registros entran en el informe. Elige el idioma y pulsa Generar informe. El PDF aparece en la vista previa. Usa Imprimir o exporta a PDF, Excel, CSV o HTML. Si los filtros no devuelven registros, verás un aviso en lugar de un informe vacío. Si no hay pedidos, puedes pulsar Cargar pedidos de ejemplo."
+  },
+  {
+   "pagina": "Informes",
+   "titulo": "Informe de ventas",
+   "enlace": "usuario/informes/#informe-de-ventas",
+   "texto": "Resume los pedidos y los agrupa por cliente, estado o mes. Filtro Efecto Desde / Hasta Rango de fechas del pedido. Los dos son opcionales Estado Confirmados por defecto, que son los que cuentan como venta. Con Todos los estados se suman también pendientes y cancelados Cliente Un cliente o todos Agrupar por Cliente, estado o mes: define los grupos, sus subtotales y las barras del gráfico Contenido: líneas numeradas con pedido, fecha, cliente, estado, unidades e importe; un subtotal y un recuento por grupo; el total general; los indicadores pedidos, unidades, importe total y ticket medio; un gráfico de barras del importe por grupo, y el subinforme Resumen por producto, con el porcentaje del total de cada producto."
+  },
+  {
+   "pagina": "Informes",
+   "titulo": "Informe de inventario",
+   "enlace": "usuario/informes/#informe-de-inventario",
+   "texto": "Resume los productos agrupados por categoría. Filtro Efecto Categoría Una categoría del catálogo o todas Solo productos disponibles para la venta Excluye los productos fuera de venta Contenido: precio, stock, reservado, disponible y valor disponible (unidades disponibles × precio) de cada producto, con subtotales por categoría y total general; un gráfico de sectores del valor por categoría y el subinforme Productos con stock bajo, que usa el umbral de Configuración."
+  },
+  {
+   "pagina": "Informes",
+   "titulo": "Estructura del documento",
+   "enlace": "usuario/informes/#estructura-del-documento",
+   "texto": "Todos los informes tienen las mismas secciones: Cabecera en cada página, con el logotipo y el título. Título, descripción y filtros aplicados. Indicadores y gráfico. Encabezado de columnas, que se repite al empezar cada página. Detalle con grupos, subtotales y total general. Subinforme y nota sobre cómo se calculan los importes. Pie en cada página, con la fecha y hora de generación y «Página X de Y»."
+  },
+  {
+   "pagina": "Informes",
+   "titulo": "Imprimir y exportar",
+   "enlace": "usuario/informes/#imprimir-y-exportar",
+   "texto": "Botón Resultado Imprimir Abre el diálogo de impresión del navegador con el PDF PDF Descarga el documento que ves en la vista previa Excel Libro .xlsx con tres hojas: informe, datos del gráfico y subinforme CSV Tabla con grupo, detalle, subtotales y total, lista para hojas de cálculo HTML Página independiente con el gráfico incluido, que se puede abrir sin Alfredo Los nombres de archivo siguen el patrón alfredo-informe-<tipo>-<idioma>-<fecha>, por ejemplo alfredo-informe-ventas-es-2026-12-15.pdf. Si cambias los filtros La vista previa no cambia sola. Aparece el aviso «Has cambiado los filtros» y tienes que pulsar Generar informe de nuevo. Las exportaciones usan siempre el último informe generado."
+  },
+  {
+   "pagina": "Informes",
+   "titulo": "Cuando no hay datos",
+   "enlace": "usuario/informes/#cuando-no-hay-datos",
+   "texto": "Si ningún registro cumple los filtros, Alfredo no genera un informe vacío: muestra «No hay datos para estos filtros» con una sugerencia y el botón Restablecer filtros. Si la fecha inicial es posterior a la final, el campo Desde se marca en rojo y aparece «La fecha inicial no puede ser posterior a la fecha final»."
+  },
+  {
+   "pagina": "Pedidos",
+   "titulo": "Pedidos",
+   "enlace": "usuario/pedidos/",
+   "texto": "Un pedido reúne un cliente, una fecha, un estado y una o varias líneas de productos con su cantidad. El estado decide si el pedido reserva stock. Pendiente: no reserva stock. Se comprueba de nuevo al confirmarlo. Confirmado: reserva sus unidades y aparece en el tablero de Preparación. Cancelado: no reserva nada. Se conserva en el historial. Cada producto va en una sola línea, con cantidad entera. El desplegable indica las unidades disponibles. El total se calcula al momento, sin impuestos ni descuentos. Preparar pedido (en los confirmados) abre la lista de comprobación de la preparación."
+  },
+  {
+   "pagina": "Pedidos",
+   "titulo": "Crear un pedido",
+   "enlace": "usuario/pedidos/#crear-un-pedido",
+   "texto": "Pulsa + Nuevo pedido. Elige el Cliente. La Fecha es la de hoy; puedes cambiarla. Elige el Estado: pendiente si aún no está cerrado o confirmado para reservar el stock. En Productos, elige un producto y escribe la Cantidad. Bajo cada línea verás el precio por unidad y el subtotal. Para añadir otro producto, pulsa + Añadir producto. Para quitar una línea, pulsa Quitar. Revisa el Total y pulsa Guardar pedido. El paso a paso completo, con capturas, está en el tutorial."
+  },
+  {
+   "pagina": "Pedidos",
+   "titulo": "Estados y reservas de stock",
+   "enlace": "usuario/pedidos/#estados-y-reservas-de-stock",
+   "texto": "Cambio Efecto en el stock Crear como pendiente Ninguno. Se comprueba que haya stock suficiente Crear como confirmado Reserva las unidades de cada línea De pendiente a confirmado Reserva las unidades, si siguen disponibles Editar un confirmado Sustituye la reserva anterior por la nueva A pendiente o cancelado Libera la reserva y reinicia la preparación Eliminar el pedido Libera la reserva Precios guardados Al guardar, cada línea conserva el nombre y el precio del producto en ese momento. Si después cambias el catálogo, el pedido no cambia."
+  },
+  {
+   "pagina": "Pedidos",
+   "titulo": "Editar o eliminar un pedido",
+   "enlace": "usuario/pedidos/#editar-o-eliminar-un-pedido",
+   "texto": "Pulsa la fila o su botón Editar para modificarlo. Eliminar pide confirmación y libera la reserva. Si cambias la cantidad de una línea ya preparada, esa línea se desmarca para comprobarla otra vez. Si cambias el cliente o pasas el pedido a pendiente o cancelado, la preparación vuelve a empezar."
+  },
+  {
+   "pagina": "Pedidos",
+   "titulo": "Filtrar por estado",
+   "enlace": "usuario/pedidos/#filtrar-por-estado",
+   "texto": "El desplegable Estado de la tabla muestra solo los pedidos pendientes, confirmados o cancelados. La columna Preparación indica el avance de los confirmados: Por preparar, 1 de 2 preparadas o Listo para recoger."
+  },
+  {
+   "pagina": "Preparación",
+   "titulo": "Preparación",
+   "enlace": "usuario/preparacion/",
+   "texto": "El tablero de Preparación muestra los pedidos confirmados según su avance, para saber qué falta por preparar y qué puede recoger ya el cliente. Por preparar: pedidos confirmados sin ninguna línea marcada. En preparación: tienen alguna línea marcada. Listos para recoger: se han marcado como listos. Pulsa una tarjeta para abrir su lista de productos y marca cada línea al prepararla. Cada marca se guarda al momento. Con todas las líneas marcadas, pulsa Marcar como listo."
+  },
+  {
+   "pagina": "Preparación",
+   "titulo": "Preparar un pedido",
+   "enlace": "usuario/preparacion/#preparar-un-pedido",
+   "texto": "Pulsa la tarjeta del pedido. También puedes pulsar Preparar pedido en la tabla de Pedidos. Marca la casilla de cada producto a medida que lo preparas. El contador y la barra muestran el avance, por ejemplo «1 de 2 líneas preparadas». Cuando todas estén marcadas, pulsa Marcar como listo. Pulsa Cerrar. La tarjeta cambia de columna. Marcar como listo solo se activa con todas las líneas marcadas."
+  },
+  {
+   "pagina": "Preparación",
+   "titulo": "Qué reinicia la preparación",
+   "enlace": "usuario/preparacion/#que-reinicia-la-preparacion",
+   "texto": "Cambiar la cantidad de una línea desmarca esa línea. Añadir o quitar líneas obliga a revisar el estado «Listo para recoger». Cambiar el cliente, o pasar el pedido a pendiente o cancelado, reinicia toda la preparación. El progreso se guarda en el propio pedido. Si recargas la página, las casillas siguen marcadas."
+  },
+  {
+   "pagina": "Primeros pasos",
+   "titulo": "Primeros pasos",
+   "enlace": "usuario/primeros-pasos/",
+   "texto": "Esta página explica cómo está organizada la pantalla de Alfredo, cómo moverte por ella y cómo pedir ayuda en cualquier momento."
+  },
+  {
+   "pagina": "Primeros pasos",
+   "titulo": "Partes de la pantalla",
+   "enlace": "usuario/primeros-pasos/#partes-de-la-pantalla",
+   "texto": "Menú lateral: lleva a cada pantalla. La pantalla activa aparece resaltada. En pantallas estrechas, el menú se oculta y se abre con el botón ☰. Cabecera: muestra dónde estás (por ejemplo, «Mi espacio / Clientes»). En Clientes, Productos y Pedidos incluye además el buscador y el botón + Nuevo. Botón ?: abre la ayuda de la pantalla actual. Contenido: indicadores, tablas, formularios o informes, según la pantalla. Asistente IA: botón flotante en la esquina inferior derecha. Consulta Asistente IA."
+  },
+  {
+   "pagina": "Primeros pasos",
+   "titulo": "Las pantallas",
+   "enlace": "usuario/primeros-pasos/#las-pantallas",
+   "texto": "Pantalla Para qué sirve Resumen Ver de un vistazo ventas confirmadas, pedidos y existencias Clientes Mantener la agenda de clientes Productos Mantener el catálogo, los precios y el stock Pedidos Registrar pedidos y reservar stock Preparación Preparar los pedidos confirmados para su recogida Informes Generar, imprimir y exportar informes Manual de identidad Consultar la marca, los colores y los componentes visuales Componentes Ver ejemplos de los componentes de la interfaz (formularios, avisos, ventanas) Configuración Preferencias, copias de seguridad y restauración"
+  },
+  {
+   "pagina": "Primeros pasos",
+   "titulo": "Trabajar con formularios",
+   "enlace": "usuario/primeros-pasos/#trabajar-con-formularios",
+   "texto": "Al crear o editar un registro se abre un panel lateral a la derecha: Los campos obligatorios se comprueban antes de guardar. Si falta alguno, el navegador señala el primero. Los errores de las reglas de negocio, como un email repetido o stock insuficiente, aparecen en rojo encima de los botones. Los datos que has escrito no se pierden. Puedes ensanchar el panel arrastrando su borde izquierdo. Cancelar, la × o esc cierran el panel sin guardar."
+  },
+  {
+   "pagina": "Primeros pasos",
+   "titulo": "La ayuda de cada pantalla",
+   "enlace": "usuario/primeros-pasos/#la-ayuda-de-cada-pantalla",
+   "texto": "Alfredo tiene una ayuda sensible al contexto: siempre muestra lo que corresponde al sitio en el que estás. Botón ? o tecla f1: abren el panel de ayuda de la pantalla actual. También puedes pulsar ? cuando el cursor no esté en un campo de texto. Ayuda de un campo: si el cursor está en un campo con ayuda (por ejemplo, Stock total), f1 muestra primero la explicación de ese campo. Textos bajo los campos: los campos que necesitan aclaración tienen una explicación breve debajo, que los lectores de pantalla leen al entrar en el campo. Buscador de la ayuda: dentro del panel puedes buscar en todo el manual sin salir de la aplicación. Recorrido guiado: el panel ofrece un recorrido interactivo por la pantalla. Consulta Recorridos guiados. === \"Ayuda de un campo\" Con el cursor en Stock total del formulario de producto, f1 abre la ayuda con la explicación de ese campo arriba. === \"Buscar en la ayuda\" Escribe en Buscar en la ayuda. Cada resultado abre el apartado del manual en una pestaña nueva. Cierra el panel con la ×, haciendo clic fuera de él o con esc. El cursor vuelve al lugar en el que estaba."
+  },
+  {
+   "pagina": "Primeros pasos",
+   "titulo": "Dónde se guardan tus datos",
+   "enlace": "usuario/primeros-pasos/#donde-se-guardan-tus-datos",
+   "texto": "Alfredo guarda los cambios en el navegador (almacenamiento local). No hay cuentas de usuario ni servidor de datos: Los datos son de ese navegador y ese equipo. Otro navegador o equipo empieza con los datos iniciales. Para llevarte los datos o protegerlos, usa Configuración → Descargar copia JSON. Consulta Administración y copias."
+  },
+  {
+   "pagina": "Productos",
+   "titulo": "Productos",
+   "enlace": "usuario/productos/",
+   "texto": "La pantalla Productos mantiene el catálogo: nombre, categoría, precio, stock y si el producto se puede vender. Stock total: unidades físicas que tienes. Reservado: unidades comprometidas por pedidos confirmados. Se calcula solo. Stock disponible = stock total − reservado. Es lo que puedes vender. Los productos con stock disponible igual o inferior al umbral (Configuración) se marcan como stock bajo. Desmarca Disponible para dejar de vender un producto sin borrarlo. No se puede eliminar un producto que aparezca en algún pedido."
+  },
+  {
+   "pagina": "Productos",
+   "titulo": "Columnas de la tabla",
+   "enlace": "usuario/productos/#columnas-de-la-tabla",
+   "texto": "Columna Significado Stock total Unidades que has introducido en el producto Reservado Suma de unidades en pedidos confirmados Stock disponible Stock total − reservado. Se resalta si está en el umbral de stock bajo o por debajo En venta Disponible o Fuera de venta Los indicadores superiores muestran el número de productos, las unidades disponibles, el valor del stock a precio de catálogo y cuántos productos tienen stock bajo."
+  },
+  {
+   "pagina": "Productos",
+   "titulo": "Añadir un producto",
+   "enlace": "usuario/productos/#anadir-un-producto",
+   "texto": "Pulsa + Nuevo producto. Completa Nombre del producto, Categoría, Precio y Stock total. Son obligatorios. Deja marcada la casilla Disponible si se puede vender ya. Pulsa Crear."
+  },
+  {
+   "pagina": "Productos",
+   "titulo": "Cambiar el precio o el stock",
+   "enlace": "usuario/productos/#cambiar-el-precio-o-el-stock",
+   "texto": "Pulsa la fila del producto o su botón Editar. Cambia Precio o Stock total y pulsa Guardar cambios. Precios históricos Cambiar el precio no modifica los pedidos ya guardados: cada pedido conserva el nombre y el precio que tenía cada línea al guardarse. Los informes usan esos precios. El stock no puede bajar de lo reservado Si intentas poner un stock total menor que las unidades reservadas, aparece el error «El stock total de … no puede ser inferior a las … unidades reservadas». Cancela o modifica antes los pedidos confirmados."
+  },
+  {
+   "pagina": "Productos",
+   "titulo": "Retirar un producto de la venta",
+   "enlace": "usuario/productos/#retirar-un-producto-de-la-venta",
+   "texto": "Desmarca Disponible y guarda. El producto: Aparece como Fuera de venta y no se puede elegir en pedidos nuevos. Se conserva en los pedidos que ya lo tienen. Un pedido confirmado puede mantener o reducir sus unidades."
+  },
+  {
+   "pagina": "Productos",
+   "titulo": "Eliminar un producto",
+   "enlace": "usuario/productos/#eliminar-un-producto",
+   "texto": "Solo se pueden eliminar los productos que no aparecen en ningún pedido, incluidos los cancelados. En otro caso, retíralo de la venta."
+  },
+  {
+   "pagina": "Productos",
+   "titulo": "Filtrar y exportar",
+   "enlace": "usuario/productos/#filtrar-y-exportar",
+   "texto": "El desplegable Categoría filtra el catálogo. El buscador, la ordenación, la paginación y Exportar CSV funcionan igual que en Clientes."
+  },
+  {
+   "pagina": "Resumen",
+   "titulo": "Resumen",
+   "enlace": "usuario/resumen/",
+   "texto": "El Resumen es la pantalla de inicio. Calcula sus cifras con los registros actuales: no hay datos simulados. Indicadores: importe de los pedidos confirmados, pedidos pendientes, número de clientes y número de productos. Evolución de pedidos: importe confirmado de los últimos seis meses. Cambia el mes de Hasta para ver otro periodo. Consultar datos de la gráfica muestra las mismas cifras en una tabla. Estado de los pedidos reparte todos los pedidos entre confirmados, pendientes y cancelados. Existencias por categoría suma las unidades disponibles, descontando las reservas."
+  },
+  {
+   "pagina": "Resumen",
+   "titulo": "Indicadores",
+   "enlace": "usuario/resumen/#indicadores",
+   "texto": "Indicador Qué cuenta Importe confirmado Suma de los pedidos en estado confirmado. No incluye impuestos ni descuentos y no representa cobros Pedidos pendientes Pedidos en estado pendiente, todavía sin reserva de stock Clientes Número de clientes de la agenda Productos Productos del catálogo, e indica cuántos están disponibles para la venta"
+  },
+  {
+   "pagina": "Resumen",
+   "titulo": "Ver otro periodo en la gráfica",
+   "enlace": "usuario/resumen/#ver-otro-periodo-en-la-grafica",
+   "texto": "En el panel Evolución de pedidos, cambia el mes del campo Hasta. La gráfica muestra ese mes y los cinco anteriores. Si no hay importes en el periodo, aparece el aviso «No hay importe confirmado en este periodo». Para leer las cifras exactas, despliega Consultar datos de la gráfica."
+  },
+  {
+   "pagina": "Resumen",
+   "titulo": "Existencias por categoría",
+   "enlace": "usuario/resumen/#existencias-por-categoria",
+   "texto": "Cada barra suma las unidades disponibles (stock total menos reservas) de los productos de una categoría. Para ver el detalle, pulsa Catálogo → o abre Productos. Primera vez Mientras no hayas hecho el recorrido guiado, el Resumen muestra una invitación para hacerlo. Consulta Recorridos guiados."
+  }
+ ]
+}

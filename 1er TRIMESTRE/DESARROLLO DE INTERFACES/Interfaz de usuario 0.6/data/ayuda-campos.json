@@ -1,0 +1,56 @@
+{
+  "descripcion": "Fuente única de las ayudas de campo. La aplicación las muestra bajo cada control (aria-describedby) y scripts/generar-ayuda.mjs las publica en la guía de referencia.",
+  "pantallas": {
+    "clientes": {
+      "titulo": "Formulario de cliente",
+      "campos": {
+        "nombre": { "etiqueta": "Nombre", "ayuda": "Obligatorio. Nombre de pila; los apellidos van en su propio campo." },
+        "email": { "etiqueta": "Correo electrónico", "ayuda": "Obligatorio. Formato nombre@dominio.es; se comprueba al guardar." },
+        "telefono": { "etiqueta": "Teléfono", "ayuda": "Los números españoles de 9 cifras se agrupan solos (612 345 678). Admite el prefijo +34." },
+        "empresa": { "etiqueta": "Empresa", "ayuda": "Opcional. Se usa como filtro en la lista de clientes." },
+        "web": { "etiqueta": "Página web", "ayuda": "Dirección completa que empiece por http:// o https://." },
+        "facturacion": { "etiqueta": "Facturación anual", "ayuda": "Importe en euros, con hasta dos decimales." },
+        "activo": { "etiqueta": "Cliente activo", "ayuda": "Desmárcalo para conservar el historial de un cliente con el que ya no trabajas." }
+      }
+    },
+    "productos": {
+      "titulo": "Formulario de producto",
+      "campos": {
+        "nombre": { "etiqueta": "Nombre del producto", "ayuda": "Obligatorio. Es el nombre que aparece en pedidos e informes." },
+        "categoria": { "etiqueta": "Categoría", "ayuda": "Obligatoria. Agrupa el informe de inventario y el filtro de la lista." },
+        "precio": { "etiqueta": "Precio", "ayuda": "Precio actual en euros, sin impuestos. Los pedidos ya guardados conservan su precio." },
+        "stock": { "etiqueta": "Stock total", "ayuda": "Unidades físicas. No puede ser menor que las reservadas por pedidos confirmados." },
+        "disponible": { "etiqueta": "Disponible", "ayuda": "Si lo desmarcas, el producto deja de ofrecerse en pedidos nuevos, pero se conserva en los existentes." }
+      }
+    },
+    "pedidos": {
+      "titulo": "Formulario de pedido",
+      "campos": {
+        "cliente_id": { "etiqueta": "Cliente", "ayuda": "Obligatorio. El pedido guarda el nombre del cliente en el momento de crearlo." },
+        "fecha": { "etiqueta": "Fecha", "ayuda": "Fecha del pedido. Se usa en el resumen mensual y en el filtro de fechas de los informes." },
+        "estado": { "etiqueta": "Estado", "ayuda": "Pendiente: no reserva stock. Confirmado: reserva las unidades. Cancelado: libera la reserva." },
+        "lineas": { "etiqueta": "Productos", "ayuda": "Cada producto en una sola línea, con cantidad entera. El desplegable indica las unidades disponibles." },
+        "notas": { "etiqueta": "Notas", "ayuda": "Texto libre para el equipo, por ejemplo condiciones de entrega." }
+      }
+    },
+    "informes": {
+      "titulo": "Filtros de informes",
+      "campos": {
+        "tipo": { "etiqueta": "Informe", "ayuda": "Ventas resume pedidos; Inventario resume productos por categoría." },
+        "desde": { "etiqueta": "Desde", "ayuda": "Opcional. Incluye los pedidos de esta fecha en adelante." },
+        "hasta": { "etiqueta": "Hasta", "ayuda": "Opcional. No puede ser anterior a la fecha inicial." },
+        "estado": { "etiqueta": "Estado", "ayuda": "Por defecto, solo confirmados: son los pedidos que cuentan como venta." },
+        "agrupar": { "etiqueta": "Agrupar por", "ayuda": "Define los grupos, sus subtotales y las barras del gráfico." },
+        "categoria": { "etiqueta": "Categoría", "ayuda": "Limita el inventario a una categoría del catálogo." },
+        "idioma": { "etiqueta": "Idioma del informe", "ayuda": "Traduce títulos, columnas, estados y formato de números del documento." }
+      }
+    },
+    "configuracion": {
+      "titulo": "Configuración",
+      "campos": {
+        "umbral": { "etiqueta": "Umbral de stock bajo", "ayuda": "Número entre 0 y 99 999. También decide el subinforme de stock bajo del inventario." },
+        "restaurar": { "etiqueta": "Restaurar copia JSON", "ayuda": "Sustituye todos los registros por los de una copia descargada desde esta pantalla." }
+      }
+    }
+  }
+}

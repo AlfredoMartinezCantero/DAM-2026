@@ -1,0 +1,18 @@
+{
+  "source": {
+    "include": ["js", "api/chat.cjs"],
+    "includePattern": ".+\\.c?js$",
+    "excludePattern": "(^|\\/|\\\\)(node_modules|lib)(\\/|\\\\)"
+  },
+  "opts": {
+    "destination": "docs/codigo",
+    "recurse": true,
+    "encoding": "utf8",
+    "readme": "docs/_codigo/README.md"
+  },
+  "plugins": ["plugins/markdown"],
+  "templates": {
+    "cleverLinks": true,
+    "default": { "includeDate": false, "useLongnameInNav": true }
+  }
+}

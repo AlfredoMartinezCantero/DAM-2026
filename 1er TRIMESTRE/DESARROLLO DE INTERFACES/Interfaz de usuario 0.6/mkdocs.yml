@@ -1,0 +1,135 @@
+# Documentación de Alfredo con MkDocs Material.
+# Fuente única: docs/ (Markdown). Genera el sitio HTML navegable en ayuda/ (servido por la app en /ayuda/),
+# la página imprimible de la que sale el PDF y, mediante scripts/generar-ayuda.mjs, la ayuda contextual de la app.
+site_name: Alfredo · Ayuda
+site_description: Manual de usuario, guía de referencia, instalación, administración y datos de Alfredo, espacio de gestión de clientes, productos y pedidos.
+site_url: ""
+docs_dir: docs
+site_dir: ayuda
+use_directory_urls: true
+copyright: Alfredo · Interfaz de usuario 0.6 · Documentación generada con MkDocs Material
+
+theme:
+  name: material
+  language: es
+  # Sin fuentes externas: el sitio funciona sin conexión junto a la aplicación.
+  font: false
+  logo: img/alfredo.svg
+  favicon: img/alfredo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo claro
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - content.code.copy
+
+extra_css:
+  - css/ayuda.css
+
+markdown_extensions:
+  - toc:
+      permalink: true
+      permalink_title: Enlace a este apartado
+      title: En esta página
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - def_list
+  - abbr
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path: [docs/_generado, docs]
+      check_paths: true
+
+plugins:
+  - search:
+      lang: es
+  # print-site debe ir el último: genera /print_page/, la fuente del manual en PDF.
+  - print-site:
+      add_to_navigation: false
+      print_page_title: Manual completo de Alfredo
+      add_cover_page: true
+      cover_page_template: docs/_plantillas/portada.tpl
+      add_table_of_contents: true
+      toc_title: Índice
+      toc_depth: 2
+      enumerate_headings: true
+      add_full_urls: false
+      exclude:
+        - desarrollo/codigo.md
+
+exclude_docs: |
+  _generado/
+  _codigo/
+  _plantillas/
+  datos/*.mmd
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Inicio: index.md
+  - Guía rápida: guia-rapida.md
+  - Tutoriales:
+      - "Tutorial: del pedido al informe": tutoriales/pedido-a-informe.md
+      - Recorridos guiados en la aplicación: tutoriales/recorridos.md
+  - Manual de usuario:
+      - Primeros pasos: usuario/primeros-pasos.md
+      - Resumen: usuario/resumen.md
+      - Clientes: usuario/clientes.md
+      - Productos: usuario/productos.md
+      - Pedidos: usuario/pedidos.md
+      - Preparación: usuario/preparacion.md
+      - Informes: usuario/informes.md
+      - Asistente IA: usuario/asistente.md
+      - Configuración: usuario/configuracion.md
+      - Identidad y componentes: usuario/identidad-y-componentes.md
+  - Guía de referencia:
+      - Pantallas: referencia/pantallas.md
+      - Campos y validaciones: referencia/campos.md
+      - Atajos de teclado: referencia/atajos.md
+      - Mensajes y avisos: referencia/mensajes.md
+  - Datos:
+      - Modelo de datos: datos/modelo.md
+      - Almacenamiento local: datos/almacenamiento.md
+  - Instalación y administración:
+      - Instalación: admin/instalacion.md
+      - Configuración: admin/configuracion.md
+      - Administración y copias: admin/administracion.md
+      - Solución de problemas: admin/problemas.md
+  - Desarrollo:
+      - Arquitectura: desarrollo/arquitectura.md
+      - API del asistente (OpenAPI): desarrollo/api.md
+      - Referencia del código (JSDoc): desarrollo/codigo.md
+      - Cómo se genera esta documentación: desarrollo/documentacion.md
+  - Preguntas frecuentes: faq.md
+  - Accesibilidad: accesibilidad.md
+  - Descargar en PDF: descargas.md

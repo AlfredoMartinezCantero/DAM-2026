@@ -1,0 +1,107 @@
+/* Colores de la identidad de Alfredo aplicados a Material for MkDocs. */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #211331;
+  --md-primary-fg-color--light: #3a2557;
+  --md-primary-fg-color--dark: #140b20;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #6842a6;
+  --md-accent-fg-color--transparent: rgba(104, 66, 166, 0.1);
+  --md-typeset-a-color: #5a3794;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #211331;
+  --md-primary-fg-color--light: #3a2557;
+  --md-primary-fg-color--dark: #140b20;
+  --md-accent-fg-color: #b89cf0;
+  --md-typeset-a-color: #c4adf3;
+  --md-hue: 268;
+}
+
+/* Fuentes del sistema: la ayuda funciona sin conexión. */
+:root {
+  --md-text-font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  --md-code-font-family: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+}
+
+/* Foco muy visible al navegar con teclado. */
+.md-typeset a:focus-visible,
+.md-nav__link:focus-visible,
+.md-search__input:focus-visible,
+.md-header__button:focus-visible,
+.md-button:focus-visible {
+  outline: 3px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Capturas de pantalla con borde, para separarlas del fondo. */
+.md-typeset img[src*="capturas/"] {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(33, 19, 49, 0.08);
+}
+.md-typeset img[src$="modelo-er.svg"] {
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+/* Pasos numerados del tutorial más destacados. */
+.md-typeset ol > li::marker {
+  font-weight: 700;
+  color: var(--md-accent-fg-color);
+}
+
+/* Resultado esperado. */
+.md-typeset .admonition.success,
+.md-typeset details.success {
+  border-color: #2f7d6d;
+}
+
+/* Portada del PDF (print-site). */
+.portada {
+  text-align: center;
+  padding-top: 18vh;
+}
+.portada-logo {
+  margin: 0 auto 24px;
+}
+.portada-antetitulo {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6842a6;
+  font-weight: 700;
+}
+.portada h1 {
+  font-size: 2.6rem;
+  margin: 0.2em 0;
+  color: #211331;
+}
+.portada-subtitulo {
+  font-size: 1.2rem;
+}
+.portada-datos {
+  margin: 48px auto 0;
+  text-align: left;
+}
+.portada-datos th {
+  white-space: nowrap;
+  padding-right: 16px;
+}
+
+@media print {
+  .md-typeset img[src*="capturas/"] {
+    max-height: 9cm;
+    width: auto;
+    box-shadow: none;
+  }
+  .md-typeset h1 {
+    page-break-before: always;
+  }
+  .portada h1 {
+    page-break-before: avoid;
+  }
+}

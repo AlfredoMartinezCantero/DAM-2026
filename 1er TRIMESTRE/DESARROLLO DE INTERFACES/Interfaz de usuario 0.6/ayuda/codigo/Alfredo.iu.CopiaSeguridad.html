@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Class: CopiaSeguridad</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Class: CopiaSeguridad</h1>
+
+    
+
+
+
+
+<section>
+
+<header>
+    
+        <h2><span class="attribs"><span class="type-signature"></span></span>
+            <span class="ancestors"><a href="Alfredo.html">Alfredo</a><a href="Alfredo.iu.html">.iu</a>.</span>CopiaSeguridad<span class="signature">()</span><span class="type-signature"></span></h2>
+        
+            <div class="class-description"><p>Copias de seguridad de los registros guardados en el navegador.
+Formato: <code>{ version: 1, exportado: ISO-8601, clientes: [], productos: [], pedidos: [] }</code>.</p></div>
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+
+    
+    <h2>Constructor</h2>
+    
+
+    
+    <h4 class="name" id="CopiaSeguridad"><span class="type-signature"></span>new CopiaSeguridad<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_vistas.js.html">js/vistas.js</a>, <a href="js_vistas.js.html#line717">line 717</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h3 class="subsection-title">Members</h3>
+
+        
+            
+<h4 class="name" id="modulos"><span class="type-signature"></span>modulos<span class="type-signature"></span></h4>
+
+
+
+
+<div class="description">
+    <p>Módulos incluidos en la copia, en orden de dependencia.</p>
+</div>
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_vistas.js.html">js/vistas.js</a>, <a href="js_vistas.js.html#line719">line 719</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+        
+    
+
+    
+        <h3 class="subsection-title">Methods</h3>
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".aplicar"><span class="type-signature">(static) </span>aplicar<span class="signature">(copia, modulos, almacen<span class="signature-attributes">opt</span>)</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Guarda la copia en localStorage. Si falla una escritura, deja las claves como estaban.</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+        <th>Default</th>
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>copia</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last"><p>Copia ya validada con <a href="Alfredo.iu.CopiaSeguridad.html#.validar"><code>Alfredo.iu.CopiaSeguridad.validar</code></a>.</p></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>modulos</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object.&lt;string, <a href="Alfredo.iu.ModuloDatos.html">Alfredo.iu.ModuloDatos</a>></span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>almacen</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Storage</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    window.localStorage
+                
+                </td>
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_vistas.js.html">js/vistas.js</a>, <a href="js_vistas.js.html#line788">line 788</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".crear"><span class="type-signature">(static) </span>crear<span class="signature">(modulos, fecha<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {Object}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Crea la copia con los registros actuales.</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+        <th>Default</th>
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>modulos</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object.&lt;string, <a href="Alfredo.iu.ModuloDatos.html">Alfredo.iu.ModuloDatos</a>></span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>fecha</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Date</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    new Date()
+                
+                </td>
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_vistas.js.html">js/vistas.js</a>, <a href="js_vistas.js.html#line727">line 727</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".restablecer"><span class="type-signature">(static) </span>restablecer<span class="signature">(modulos, almacen<span class="signature-attributes">opt</span>)</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Borra los registros guardados para volver a los datos iniciales de los JSON.
+Las preferencias se conservan.</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+        <th>Default</th>
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>modulos</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object.&lt;string, <a href="Alfredo.iu.ModuloDatos.html">Alfredo.iu.ModuloDatos</a>></span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>almacen</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Storage</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    window.localStorage
+                
+                </td>
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_vistas.js.html">js/vistas.js</a>, <a href="js_vistas.js.html#line812">line 812</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id=".validar"><span class="type-signature">(static) </span>validar<span class="signature">(copia, modulos)</span><span class="type-signature"> &rarr; {Object}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Comprueba una copia antes de restaurarla: versión, registros válidos,
+referencias entre pedidos, clientes y productos, y stock suficiente para las reservas.</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>copia</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">*</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>Contenido del archivo JSON.</p></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>modulos</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object.&lt;string, <a href="Alfredo.iu.ModuloDatos.html">Alfredo.iu.ModuloDatos</a>></span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>Módulos cargados (aportan las reglas de validación).</p></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_vistas.js.html">js/vistas.js</a>, <a href="js_vistas.js.html#line743">line 743</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Throws:</h5>
+
+        
+
+<dl>
+    <dt>
+        <div class="param-desc">
+        <p>Con un mensaje para el usuario si la copia no se puede restaurar.</p>
+        </div>
+    </dt>
+    <dd></dd>
+    <dt>
+        <dl>
+            <dt>
+                Type
+            </dt>
+            <dd>
+                
+<span class="param-type">Error</span>
+
+
+            </dd>
+        </dl>
+    </dt>
+    <dd></dd>
+</dl>
+
+
+    
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    <p>Resumen de la copia.</p>
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+    
+
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-api_chat.html">api/chat</a></li></ul><h3>Namespaces</h3><ul><li><a href="Alfredo.html">Alfredo</a></li><li><a href="Alfredo.iu.html">Alfredo.iu</a></li></ul><h3>Classes</h3><ul><li><a href="Alfredo.iu.Analitica.html">Alfredo.iu.Analitica</a></li><li><a href="Alfredo.iu.AplicacionIU.html">Alfredo.iu.AplicacionIU</a></li><li><a href="Alfredo.iu.AyudaCampos.html">Alfredo.iu.AyudaCampos</a></li><li><a href="Alfredo.iu.AyudaIU.html">Alfredo.iu.AyudaIU</a></li><li><a href="Alfredo.iu.BuscadorAyuda.html">Alfredo.iu.BuscadorAyuda</a></li><li><a href="Alfredo.iu.ChatIU.html">Alfredo.iu.ChatIU</a></li><li><a href="Alfredo.iu.ConfiguracionIU.html">Alfredo.iu.ConfiguracionIU</a></li><li><a href="Alfredo.iu.CopiaSeguridad.html">Alfredo.iu.CopiaSeguridad</a></li><li><a href="Alfredo.iu.DOM.html">Alfredo.iu.DOM</a></li><li><a href="Alfredo.iu.DatosInforme.html">Alfredo.iu.DatosInforme</a></li><li><a href="Alfredo.iu.Descargas.html">Alfredo.iu.Descargas</a></li><li><a href="Alfredo.iu.DictadoIU.html">Alfredo.iu.DictadoIU</a></li><li><a href="Alfredo.iu.DrawerIU.html">Alfredo.iu.DrawerIU</a></li><li><a href="Alfredo.iu.EstadoIU.html">Alfredo.iu.EstadoIU</a></li><li><a href="Alfredo.iu.Exportar.html">Alfredo.iu.Exportar</a></li><li><a href="Alfredo.iu.FocoIU.html">Alfredo.iu.FocoIU</a></li><li><a href="Alfredo.iu.Formato.html">Alfredo.iu.Formato</a></li><li><a href="Alfredo.iu.FormularioPedido.html">Alfredo.iu.FormularioPedido</a></li><li><a href="Alfredo.iu.GraficaInforme.html">Alfredo.iu.GraficaInforme</a></li><li><a href="Alfredo.iu.IdentidadIU.html">Alfredo.iu.IdentidadIU</a></li><li><a href="Alfredo.iu.InformesIU.html">Alfredo.iu.InformesIU</a></li><li><a href="Alfredo.iu.ModalIU.html">Alfredo.iu.ModalIU</a></li><li><a href="Alfredo.iu.ModuloDatos.html">Alfredo.iu.ModuloDatos</a></li><li><a href="Alfredo.iu.ModuloPedidos.html">Alfredo.iu.ModuloPedidos</a></li><li><a href="Alfredo.iu.OrigenDatos.html">Alfredo.iu.OrigenDatos</a></li><li><a href="Alfredo.iu.PanelIU.html">Alfredo.iu.PanelIU</a></li><li><a href="Alfredo.iu.PanelPreparacionPedido.html">Alfredo.iu.PanelPreparacionPedido</a></li><li><a href="Alfredo.iu.PlantillaPDF.html">Alfredo.iu.PlantillaPDF</a></li><li><a href="Alfredo.iu.RecorridoIU.html">Alfredo.iu.RecorridoIU</a></li><li><a href="Alfredo.iu.TablaIU.html">Alfredo.iu.TablaIU</a></li><li><a href="Alfredo.iu.TableroPreparacion.html">Alfredo.iu.TableroPreparacion</a></li><li><a href="Alfredo.iu.ToastIU.html">Alfredo.iu.ToastIU</a></li><li><a href="Alfredo.iu.Utilidades.html">Alfredo.iu.Utilidades</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

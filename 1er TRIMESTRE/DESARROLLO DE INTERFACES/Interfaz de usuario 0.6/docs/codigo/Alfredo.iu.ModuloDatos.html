@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Class: ModuloDatos</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Class: ModuloDatos</h1>
+
+    
+
+
+
+
+<section>
+
+<header>
+    
+        <h2><span class="attribs"><span class="type-signature"></span></span>
+            <span class="ancestors"><a href="Alfredo.html">Alfredo</a><a href="Alfredo.iu.html">.iu</a>.</span>ModuloDatos<span class="signature">(id, origen)</span><span class="type-signature"></span></h2>
+        
+            <div class="class-description"><p>Colección de registros de un módulo (clientes o productos) persistida en localStorage.
+La definición de campos y los datos iniciales proceden de <code>data/&lt;módulo&gt;.json</code>;
+los cambios se guardan en la clave <code>Alfredo.iu.&lt;módulo&gt;.v1</code>.</p></div>
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+
+    
+    <h2>Constructor</h2>
+    
+
+    
+    <h4 class="name" id="ModuloDatos"><span class="type-signature"></span>new ModuloDatos<span class="signature">(id, origen)</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>id</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>Identificador del módulo; también forma la clave de localStorage.</p></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>origen</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>Contenido del JSON inicial.</p></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_componentes.js.html">js/componentes.js</a>, <a href="js_componentes.js.html#line165">line 165</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h3 class="subsection-title">Methods</h3>
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="eliminar"><span class="type-signature"></span>eliminar<span class="signature">(id)</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Elimina un registro. Los módulos relacionados pueden impedirlo mediante <code>antesGuardar</code>.</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>id</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">number</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_componentes.js.html">js/componentes.js</a>, <a href="js_componentes.js.html#line348">line 348</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Throws:</h5>
+
+        
+
+    <div class="param-desc">
+    
+        
+<span class="param-type">Error</span>
+
+
+    
+    </div>
+
+
+    
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="guardar"><span class="type-signature"></span>guardar<span class="signature">(registros)</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Valida y guarda toda la colección con una sola escritura en localStorage.
+Si la escritura falla, los registros en memoria no cambian.</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>registros</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Array.&lt;Object></span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_componentes.js.html">js/componentes.js</a>, <a href="js_componentes.js.html#line301">line 301</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Throws:</h5>
+
+        
+
+    <div class="param-desc">
+    
+        
+<span class="param-type">Error</span>
+
+
+    
+    </div>
+
+
+    
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="guardarRegistro"><span class="type-signature"></span>guardarRegistro<span class="signature">(valores, id<span class="signature-attributes">opt, nullable</span>)</span><span class="type-signature"> &rarr; {Object}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Crea (id = null) o actualiza un registro.</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+        <th>Default</th>
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>valores</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                </td>
+            
+
+            <td class="description last"><p>Campos del formulario.</p></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>id</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">number</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+                    &lt;nullable><br>
+                
+
+                
+                </td>
+            
+
+            
+                <td class="default">
+                
+                    null
+                
+                </td>
+            
+
+            <td class="description last"><p>Identificador del registro que se edita.</p></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_componentes.js.html">js/componentes.js</a>, <a href="js_componentes.js.html#line323">line 323</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    <p>Registro guardado.</p>
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">Object</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="validar"><span class="type-signature"></span>validar<span class="signature">(registro)</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Comprueba un registro según la definición de campos (obligatorios, tipos, mínimos, opciones, email y URL).</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>registro</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_componentes.js.html">js/componentes.js</a>, <a href="js_componentes.js.html#line214">line 214</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Throws:</h5>
+
+        
+
+<dl>
+    <dt>
+        <div class="param-desc">
+        <p>Con un mensaje para el usuario si algún valor no es válido.</p>
+        </div>
+    </dt>
+    <dd></dd>
+    <dt>
+        <dl>
+            <dt>
+                Type
+            </dt>
+            <dd>
+                
+<span class="param-type">Error</span>
+
+
+            </dd>
+        </dl>
+    </dt>
+    <dd></dd>
+</dl>
+
+
+    
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="validarRegistros"><span class="type-signature"></span>validarRegistros<span class="signature">(registros)</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Valida una lista completa: registros correctos e identificadores únicos.</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>registros</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Array.&lt;Object></span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="js_componentes.js.html">js/componentes.js</a>, <a href="js_componentes.js.html#line283">line 283</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Throws:</h5>
+
+        
+
+    <div class="param-desc">
+    
+        
+<span class="param-type">Error</span>
+
+
+    
+    </div>
+
+
+    
+
+
+
+
+
+
+
+        
+    
+
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-api_chat.html">api/chat</a></li></ul><h3>Namespaces</h3><ul><li><a href="Alfredo.html">Alfredo</a></li><li><a href="Alfredo.iu.html">Alfredo.iu</a></li></ul><h3>Classes</h3><ul><li><a href="Alfredo.iu.Analitica.html">Alfredo.iu.Analitica</a></li><li><a href="Alfredo.iu.AplicacionIU.html">Alfredo.iu.AplicacionIU</a></li><li><a href="Alfredo.iu.AyudaCampos.html">Alfredo.iu.AyudaCampos</a></li><li><a href="Alfredo.iu.AyudaIU.html">Alfredo.iu.AyudaIU</a></li><li><a href="Alfredo.iu.BuscadorAyuda.html">Alfredo.iu.BuscadorAyuda</a></li><li><a href="Alfredo.iu.ChatIU.html">Alfredo.iu.ChatIU</a></li><li><a href="Alfredo.iu.ConfiguracionIU.html">Alfredo.iu.ConfiguracionIU</a></li><li><a href="Alfredo.iu.CopiaSeguridad.html">Alfredo.iu.CopiaSeguridad</a></li><li><a href="Alfredo.iu.DOM.html">Alfredo.iu.DOM</a></li><li><a href="Alfredo.iu.DatosInforme.html">Alfredo.iu.DatosInforme</a></li><li><a href="Alfredo.iu.Descargas.html">Alfredo.iu.Descargas</a></li><li><a href="Alfredo.iu.DictadoIU.html">Alfredo.iu.DictadoIU</a></li><li><a href="Alfredo.iu.DrawerIU.html">Alfredo.iu.DrawerIU</a></li><li><a href="Alfredo.iu.EstadoIU.html">Alfredo.iu.EstadoIU</a></li><li><a href="Alfredo.iu.Exportar.html">Alfredo.iu.Exportar</a></li><li><a href="Alfredo.iu.FocoIU.html">Alfredo.iu.FocoIU</a></li><li><a href="Alfredo.iu.Formato.html">Alfredo.iu.Formato</a></li><li><a href="Alfredo.iu.FormularioPedido.html">Alfredo.iu.FormularioPedido</a></li><li><a href="Alfredo.iu.GraficaInforme.html">Alfredo.iu.GraficaInforme</a></li><li><a href="Alfredo.iu.IdentidadIU.html">Alfredo.iu.IdentidadIU</a></li><li><a href="Alfredo.iu.InformesIU.html">Alfredo.iu.InformesIU</a></li><li><a href="Alfredo.iu.ModalIU.html">Alfredo.iu.ModalIU</a></li><li><a href="Alfredo.iu.ModuloDatos.html">Alfredo.iu.ModuloDatos</a></li><li><a href="Alfredo.iu.ModuloPedidos.html">Alfredo.iu.ModuloPedidos</a></li><li><a href="Alfredo.iu.OrigenDatos.html">Alfredo.iu.OrigenDatos</a></li><li><a href="Alfredo.iu.PanelIU.html">Alfredo.iu.PanelIU</a></li><li><a href="Alfredo.iu.PanelPreparacionPedido.html">Alfredo.iu.PanelPreparacionPedido</a></li><li><a href="Alfredo.iu.PlantillaPDF.html">Alfredo.iu.PlantillaPDF</a></li><li><a href="Alfredo.iu.RecorridoIU.html">Alfredo.iu.RecorridoIU</a></li><li><a href="Alfredo.iu.TablaIU.html">Alfredo.iu.TablaIU</a></li><li><a href="Alfredo.iu.TableroPreparacion.html">Alfredo.iu.TableroPreparacion</a></li><li><a href="Alfredo.iu.ToastIU.html">Alfredo.iu.ToastIU</a></li><li><a href="Alfredo.iu.Utilidades.html">Alfredo.iu.Utilidades</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

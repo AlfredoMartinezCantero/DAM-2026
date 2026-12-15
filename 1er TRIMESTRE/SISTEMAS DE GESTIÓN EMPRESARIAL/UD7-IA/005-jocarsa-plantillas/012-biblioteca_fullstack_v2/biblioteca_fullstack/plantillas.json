@@ -1,0 +1,428 @@
+[
+  {
+    "titulo": "HTML · Estructura básica",
+    "tecnologias": [
+      "HTML"
+    ],
+    "codigo": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Mi página</title>\n  </head>\n  <body>Hola mundo</body>\n</html>",
+    "id": 1
+  },
+  {
+    "titulo": "HTML · Formulario",
+    "tecnologias": [
+      "HTML"
+    ],
+    "codigo": "<form action=\"guardar.php\" method=\"POST\">\n  <label for=\"nombre\">Nombre</label>\n  <input id=\"nombre\" name=\"nombre\" required>\n  <button>Guardar</button>\n</form>",
+    "id": 2
+  },
+  {
+    "titulo": "CSS · Grid",
+    "tecnologias": [
+      "CSS"
+    ],
+    "codigo": "main{\n  display:grid;\n  grid-template-columns:repeat(4,1fr);\n  gap:10px;\n}\narticle{\n  grid-column:span 2;\n  grid-row:span 2;\n}",
+    "id": 3
+  },
+  {
+    "titulo": "CSS · Flexbox",
+    "tecnologias": [
+      "CSS"
+    ],
+    "codigo": "main{\n  display:flex;\n  justify-content:center;\n  align-items:center;\n  gap:10px;\n  flex-wrap:wrap;\n}",
+    "id": 4
+  },
+  {
+    "titulo": "CSS · Animación",
+    "tecnologias": [
+      "CSS"
+    ],
+    "codigo": "@keyframes aparecer{\n  from{opacity:0;transform:translateY(10px);}\n  to{opacity:1;transform:translateY(0);}\n}\narticle{animation:aparecer .4s ease both;}",
+    "id": 5
+  },
+  {
+    "titulo": "CSS · Responsive",
+    "tecnologias": [
+      "CSS"
+    ],
+    "codigo": "@media(max-width:600px){\n  main{grid-template-columns:1fr;}\n  article{grid-column:span 1;}\n}",
+    "id": 6
+  },
+  {
+    "titulo": "SQL · SELECT",
+    "tecnologias": [
+      "SQL"
+    ],
+    "codigo": "SELECT id, nombre FROM clientes;",
+    "id": 7
+  },
+  {
+    "titulo": "SQL · SELECT WHERE",
+    "tecnologias": [
+      "SQL"
+    ],
+    "codigo": "SELECT * FROM clientes\nWHERE ciudad = 'Valencia'\nORDER BY nombre ASC;",
+    "id": 8
+  },
+  {
+    "titulo": "SQL · INSERT",
+    "tecnologias": [
+      "SQL"
+    ],
+    "codigo": "INSERT INTO clientes (nombre, ciudad)\nVALUES ('Ana', 'Valencia');",
+    "id": 9
+  },
+  {
+    "titulo": "SQL · UPDATE",
+    "tecnologias": [
+      "SQL"
+    ],
+    "codigo": "UPDATE clientes\nSET nombre = 'Juan'\nWHERE id = 1;",
+    "id": 10
+  },
+  {
+    "titulo": "SQL · DELETE",
+    "tecnologias": [
+      "SQL"
+    ],
+    "codigo": "DELETE FROM clientes\nWHERE id = 1;",
+    "id": 11
+  },
+  {
+    "titulo": "SQL · CREATE TABLE",
+    "tecnologias": [
+      "SQL"
+    ],
+    "codigo": "CREATE TABLE clientes (\n  id INTEGER PRIMARY KEY,\n  nombre VARCHAR(100) NOT NULL,\n  ciudad VARCHAR(100)\n);",
+    "id": 12
+  },
+  {
+    "titulo": "SQL · JOIN",
+    "tecnologias": [
+      "SQL"
+    ],
+    "codigo": "SELECT clientes.nombre, pedidos.total\nFROM clientes\nINNER JOIN pedidos\nON clientes.id = pedidos.cliente_id;",
+    "id": 13
+  },
+  {
+    "titulo": "SQL · GROUP BY",
+    "tecnologias": [
+      "SQL"
+    ],
+    "codigo": "SELECT ciudad, COUNT(*) AS cantidad\nFROM clientes\nGROUP BY ciudad\nORDER BY cantidad DESC;",
+    "id": 14
+  },
+  {
+    "titulo": "SQL · Transacción",
+    "tecnologias": [
+      "SQL"
+    ],
+    "codigo": "START TRANSACTION;\nUPDATE cuentas SET saldo = saldo - 10 WHERE id = 1;\nUPDATE cuentas SET saldo = saldo + 10 WHERE id = 2;\nCOMMIT;",
+    "id": 15
+  },
+  {
+    "titulo": "PHP · MySQL con PDO",
+    "tecnologias": [
+      "PHP",
+      "MySQL",
+      "SQL"
+    ],
+    "codigo": "<?php\n$db = new PDO(\n  \"mysql:host=localhost;dbname=empresa;charset=utf8mb4\",\n  \"usuario\", \"contraseña\",\n  [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]\n);\n$stmt = $db->query(\"SELECT * FROM clientes\");\n$filas = $stmt->fetchAll(PDO::FETCH_ASSOC);\nprint_r($filas);\n?>",
+    "id": 16
+  },
+  {
+    "titulo": "PHP · MySQL INSERT seguro",
+    "tecnologias": [
+      "PHP",
+      "MySQL",
+      "SQL"
+    ],
+    "codigo": "<?php\n// $db es una conexión PDO a MySQL\n$stmt = $db->prepare(\n  \"INSERT INTO clientes (nombre) VALUES (?)\"\n);\n$stmt->execute([\"Ana\"]);\n?>",
+    "id": 17
+  },
+  {
+    "titulo": "PHP · SQLite",
+    "tecnologias": [
+      "PHP",
+      "SQLite",
+      "SQL"
+    ],
+    "codigo": "<?php\n$db = new SQLite3(\"datos.db\");\n$resultado = $db->query(\"SELECT * FROM clientes\");\nwhile($fila = $resultado->fetchArray(SQLITE3_ASSOC)){\n  echo htmlspecialchars($fila[\"nombre\"]);\n}\n$db->close();\n?>",
+    "id": 18
+  },
+  {
+    "titulo": "PHP · SQLite INSERT",
+    "tecnologias": [
+      "PHP",
+      "SQLite",
+      "SQL"
+    ],
+    "codigo": "<?php\n$db = new SQLite3(\"datos.db\");\n$stmt = $db->prepare(\n  \"INSERT INTO clientes (nombre) VALUES (:nombre)\"\n);\n$stmt->bindValue(\":nombre\", \"Ana\", SQLITE3_TEXT);\n$stmt->execute();\n$db->close();\n?>",
+    "id": 19
+  },
+  {
+    "titulo": "PHP · API JSON",
+    "tecnologias": [
+      "PHP",
+      "JSON",
+      "SQLite"
+    ],
+    "codigo": "<?php\nheader(\"Content-Type: application/json; charset=utf-8\");\n$db = new SQLite3(\"datos.db\");\n$r = $db->query(\"SELECT * FROM clientes\");\n$datos = [];\nwhile($fila = $r->fetchArray(SQLITE3_ASSOC)){\n  $datos[] = $fila;\n}\necho json_encode($datos, JSON_UNESCAPED_UNICODE);\n$db->close();\n?>",
+    "id": 20
+  },
+  {
+    "titulo": "PHP · Sesiones",
+    "tecnologias": [
+      "PHP"
+    ],
+    "codigo": "<?php\nsession_start();\n$_SESSION[\"usuario\"] = \"Ana\";\necho htmlspecialchars($_SESSION[\"usuario\"]);\n?>",
+    "id": 21
+  },
+  {
+    "titulo": "PHP · Contraseñas",
+    "tecnologias": [
+      "PHP"
+    ],
+    "codigo": "<?php\n$hash = password_hash(\"mi_clave\", PASSWORD_DEFAULT);\nif(password_verify(\"mi_clave\", $hash)){\n  echo \"Contraseña correcta\";\n}\n?>",
+    "id": 22
+  },
+  {
+    "titulo": "PHP · Recibir formulario",
+    "tecnologias": [
+      "PHP",
+      "HTML"
+    ],
+    "codigo": "<?php\n$nombre = $_POST[\"nombre\"] ?? \"\";\necho htmlspecialchars($nombre, ENT_QUOTES, \"UTF-8\");\n?>",
+    "id": 23
+  },
+  {
+    "titulo": "Python · MySQL",
+    "tecnologias": [
+      "Python",
+      "MySQL",
+      "SQL"
+    ],
+    "codigo": "# pip install mysql-connector-python\nimport mysql.connector\n\nwith mysql.connector.connect(\n    host=\"localhost\", user=\"usuario\",\n    password=\"contraseña\", database=\"empresa\"\n) as db:\n    with db.cursor(dictionary=True) as cursor:\n        cursor.execute(\"SELECT * FROM clientes\")\n        for fila in cursor.fetchall():\n            print(fila)",
+    "id": 24
+  },
+  {
+    "titulo": "Python · MySQL INSERT",
+    "tecnologias": [
+      "Python",
+      "MySQL",
+      "SQL"
+    ],
+    "codigo": "# db: conexión mysql.connector abierta\nwith db.cursor() as cursor:\n    cursor.execute(\n        \"INSERT INTO clientes (nombre) VALUES (%s)\",\n        (\"Ana\",)\n    )\n    db.commit()",
+    "id": 25
+  },
+  {
+    "titulo": "Python · SQLite",
+    "tecnologias": [
+      "Python",
+      "SQLite",
+      "SQL"
+    ],
+    "codigo": "import sqlite3\nfrom contextlib import closing\n\nwith closing(sqlite3.connect(\"datos.db\")) as db:\n    db.row_factory = sqlite3.Row\n    for fila in db.execute(\"SELECT * FROM clientes\"):\n        print(dict(fila))",
+    "id": 26
+  },
+  {
+    "titulo": "Python · SQLite INSERT",
+    "tecnologias": [
+      "Python",
+      "SQLite",
+      "SQL"
+    ],
+    "codigo": "import sqlite3\nfrom contextlib import closing\n\nwith closing(sqlite3.connect(\"datos.db\")) as db:\n    with db:\n        db.execute(\n            \"INSERT INTO clientes (nombre) VALUES (?)\",\n            (\"Ana\",)\n        )",
+    "id": 27
+  },
+  {
+    "titulo": "Python · MongoDB conexión",
+    "tecnologias": [
+      "Python",
+      "MongoDB"
+    ],
+    "codigo": "# pip install pymongo\nfrom pymongo import MongoClient\n\nwith MongoClient(\"mongodb://localhost:27017/\") as cliente:\n    coleccion = cliente[\"empresa\"][\"clientes\"]\n    for documento in coleccion.find():\n        print(documento)",
+    "id": 28
+  },
+  {
+    "titulo": "Python · MongoDB INSERT",
+    "tecnologias": [
+      "Python",
+      "MongoDB"
+    ],
+    "codigo": "# coleccion: colección PyMongo conectada\ncoleccion.insert_one({\"nombre\": \"Ana\", \"edad\": 25})",
+    "id": 29
+  },
+  {
+    "titulo": "Python · MongoDB SELECT",
+    "tecnologias": [
+      "Python",
+      "MongoDB"
+    ],
+    "codigo": "# coleccion: colección PyMongo conectada\nfor documento in coleccion.find({\"edad\": {\"$gte\": 18}}):\n    print(documento)",
+    "id": 30
+  },
+  {
+    "titulo": "Python · MongoDB UPDATE",
+    "tecnologias": [
+      "Python",
+      "MongoDB"
+    ],
+    "codigo": "# coleccion: colección PyMongo conectada\ncoleccion.update_one(\n    {\"nombre\": \"Ana\"},\n    {\"$set\": {\"edad\": 26}}\n)",
+    "id": 31
+  },
+  {
+    "titulo": "Python · MongoDB DELETE",
+    "tecnologias": [
+      "Python",
+      "MongoDB"
+    ],
+    "codigo": "# coleccion: colección PyMongo conectada\ncoleccion.delete_one({\"nombre\": \"Ana\"})",
+    "id": 32
+  },
+  {
+    "titulo": "Python · Flask básico",
+    "tecnologias": [
+      "Python",
+      "Flask"
+    ],
+    "codigo": "# pip install flask\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef inicio():\n    return \"Hola mundo\"\n\nif __name__ == \"__main__\":\n    app.run(port=5000)",
+    "id": 33
+  },
+  {
+    "titulo": "Python · Flask API REST",
+    "tecnologias": [
+      "Python",
+      "Flask",
+      "JSON"
+    ],
+    "codigo": "from flask import Flask, request, jsonify\napp = Flask(__name__)\n\n@app.get(\"/clientes\")\ndef listar():\n    return jsonify([{\"nombre\": \"Ana\"}])\n\n@app.post(\"/clientes\")\ndef crear():\n    datos = request.get_json()\n    return jsonify(datos), 201\n\nif __name__ == \"__main__\":\n    app.run()",
+    "id": 34
+  },
+  {
+    "titulo": "Python · JSON",
+    "tecnologias": [
+      "Python",
+      "JSON"
+    ],
+    "codigo": "import json\n\ndatos = {\"nombre\": \"Ana\", \"edad\": 25}\ntexto = json.dumps(datos, ensure_ascii=False)\nprint(texto)\nprint(json.loads(texto))",
+    "id": 35
+  },
+  {
+    "titulo": "Python · CSV",
+    "tecnologias": [
+      "Python",
+      "CSV"
+    ],
+    "codigo": "import csv\n\nwith open(\"datos.csv\", encoding=\"utf-8\", newline=\"\") as archivo:\n    for fila in csv.DictReader(archivo):\n        print(fila)",
+    "id": 36
+  },
+  {
+    "titulo": "Python · Clase",
+    "tecnologias": [
+      "Python"
+    ],
+    "codigo": "class Persona:\n    def __init__(self, nombre):\n        self.nombre = nombre\n\n    def saludar(self):\n        print(f\"Hola {self.nombre}\")\n\nPersona(\"Ana\").saludar()",
+    "id": 37
+  },
+  {
+    "titulo": "JavaScript · Eventos",
+    "tecnologias": [
+      "JavaScript",
+      "HTML"
+    ],
+    "codigo": "document.querySelector(\"button\")\n  .addEventListener(\"click\", function(){\n    console.log(\"Pulsado\");\n  });",
+    "id": 38
+  },
+  {
+    "titulo": "JavaScript · Fetch GET",
+    "tecnologias": [
+      "JavaScript",
+      "JSON"
+    ],
+    "codigo": "fetch(\"clientes.php\")\n  .then(r => {\n    if(!r.ok) throw new Error(r.status);\n    return r.json();\n  })\n  .then(datos => console.log(datos))\n  .catch(console.error);",
+    "id": 39
+  },
+  {
+    "titulo": "JavaScript · Fetch POST",
+    "tecnologias": [
+      "JavaScript",
+      "JSON"
+    ],
+    "codigo": "fetch(\"/clientes\", {\n  method:\"POST\",\n  headers:{\"Content-Type\":\"application/json\"},\n  body:JSON.stringify({nombre:\"Ana\"})\n}).then(r => {\n  if(!r.ok) throw new Error(r.status);\n  return r.json();\n}).then(console.log).catch(console.error);",
+    "id": 40
+  },
+  {
+    "titulo": "JavaScript · LocalStorage",
+    "tecnologias": [
+      "JavaScript",
+      "JSON"
+    ],
+    "codigo": "localStorage.setItem(\"usuario\", JSON.stringify({nombre:\"Ana\"}));\nlet usuario = JSON.parse(localStorage.getItem(\"usuario\"));\nconsole.log(usuario);",
+    "id": 41
+  },
+  {
+    "titulo": "JavaScript · Canvas",
+    "tecnologias": [
+      "JavaScript",
+      "HTML",
+      "Canvas"
+    ],
+    "codigo": "let lienzo = document.querySelector(\"canvas\");\nlienzo.width = 400;\nlienzo.height = 300;\nlet ctx = lienzo.getContext(\"2d\");\nctx.fillStyle = \"steelblue\";\nctx.fillRect(20,20,100,100);",
+    "id": 42
+  },
+  {
+    "titulo": "JavaScript · Crear elementos",
+    "tecnologias": [
+      "JavaScript",
+      "HTML"
+    ],
+    "codigo": "let elemento = document.createElement(\"article\");\nelemento.textContent = \"Hola mundo\";\ndocument.body.appendChild(elemento);",
+    "id": 43
+  },
+  {
+    "titulo": "C · Hola mundo",
+    "tecnologias": [
+      "C"
+    ],
+    "codigo": "#include <stdio.h>\nint main(void){\n    printf(\"Hola mundo\\n\");\n    return 0;\n}",
+    "id": 44
+  },
+  {
+    "titulo": "C · CGI Apache",
+    "tecnologias": [
+      "C",
+      "CGI",
+      "HTML"
+    ],
+    "codigo": "#include <stdio.h>\nint main(void){\n    printf(\"Content-Type: text/html; charset=utf-8\\r\\n\\r\\n\");\n    printf(\"<h1>Hola mundo</h1>\");\n    return 0;\n}",
+    "id": 45
+  },
+  {
+    "titulo": "Bash · Compilar C",
+    "tecnologias": [
+      "Bash",
+      "C",
+      "CGI"
+    ],
+    "codigo": "gcc programa.c -o programa.cgi\nchmod +x programa.cgi",
+    "id": 46
+  },
+  {
+    "titulo": "Bash · Entorno virtual Python",
+    "tecnologias": [
+      "Bash",
+      "Python"
+    ],
+    "codigo": "python3 -m venv .venv\nsource .venv/bin/activate\npip install flask pymongo mysql-connector-python",
+    "id": 47
+  },
+  {
+    "titulo": "Git · Primer repositorio",
+    "tecnologias": [
+      "Git",
+      "Bash"
+    ],
+    "codigo": "git init\ngit add .\ngit commit -m \"Primer commit\"",
+    "id": 48
+  }
+]

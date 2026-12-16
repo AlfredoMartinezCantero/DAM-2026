@@ -1,0 +1,337 @@
+# Conocimiento sobre Alfredo como desarrollador.
+# P: = una forma de hacer la pregunta (varias por bloque)   R: = la respuesta
+# Los bloques se separan con una línea en blanco. Las líneas con # se ignoran.
+
+# ---------- PERFIL ----------
+P: ¿Quién es Alfredo?
+P: Háblame de Alfredo.
+P: Preséntame a Alfredo en pocas palabras.
+P: ¿Qué sabes sobre Alfredo?
+P: ¿Me puedes decir quién es Alfredo?
+R: Alfredo es un estudiante de 2.º de DAM de Valencia que desarrolla aplicaciones web y Android. Su proyecto final es MotoLink, una app Android para motoristas.
+
+P: ¿De dónde es Alfredo?
+P: ¿En qué ciudad vive Alfredo?
+P: ¿Dónde está Alfredo?
+P: ¿Cuál es la ciudad de Alfredo?
+R: Alfredo vive en Valencia, España.
+
+P: ¿Qué estudia Alfredo?
+P: ¿Qué formación tiene Alfredo?
+P: ¿En qué ciclo formativo está Alfredo?
+P: ¿Cuáles son los estudios de Alfredo?
+R: Alfredo estudia 2.º de Desarrollo de Aplicaciones Multiplataforma (DAM) en el curso 2026/27.
+
+P: ¿Dónde estudia Alfredo?
+P: ¿En qué centro estudia Alfredo?
+P: ¿Cómo se llama el centro de formación de Alfredo?
+P: ¿A qué instituto va Alfredo?
+R: Alfredo estudia en CEAC FP, en Valencia.
+
+P: ¿Qué significa DAM en los estudios de Alfredo?
+P: ¿Qué es el DAM que estudia Alfredo?
+P: ¿Qué quiere decir que Alfredo hace DAM?
+P: Explícame las siglas del ciclo de Alfredo.
+R: DAM significa Desarrollo de Aplicaciones Multiplataforma. Es el ciclo formativo de grado superior que cursa Alfredo.
+
+P: ¿Qué tipo de software desarrolla Alfredo?
+P: ¿A qué tipo de desarrollo se dedica Alfredo?
+P: ¿Qué clase de aplicaciones hace Alfredo?
+P: ¿Qué cosas programa Alfredo normalmente?
+P: ¿Qué suele desarrollar Alfredo?
+P: ¿Qué programa Alfredo?
+R: Alfredo desarrolla sobre todo aplicaciones web, tanto front-end como full-stack, y aplicaciones Android. También crea herramientas de productividad, interfaces de trading y juegos web.
+
+# ---------- TECNOLOGÍAS ----------
+P: ¿Qué tecnologías utiliza Alfredo?
+P: ¿Con qué tecnologías trabaja Alfredo?
+P: ¿Cuál es el stack de Alfredo?
+P: ¿Qué herramientas de programación maneja Alfredo?
+P: Enumera las tecnologías de los proyectos de Alfredo.
+P: Haz una lista de las tecnologías que ha usado Alfredo.
+P: Dime las tecnologías que aparecen en los proyectos de Alfredo.
+R: En sus proyectos, Alfredo ha utilizado HTML, CSS, JavaScript, PHP, MySQL y Docker para web; Kotlin, Jetpack Compose y Room para Android; y React, Three.js y MediaPipe para gráficos 3D y visión por webcam.
+
+P: ¿Con qué lenguaje hace Alfredo sus apps Android?
+P: ¿Qué usa Alfredo para programar en Android?
+P: ¿Alfredo programa en Kotlin?
+P: ¿Qué sabe Alfredo de desarrollo móvil?
+P: ¿Con qué tecnologías hace Alfredo aplicaciones para móvil?
+P: ¿Qué tecnologías móviles usa Alfredo?
+P: ¿Qué tecnología móvil conoce Alfredo?
+R: Alfredo programa sus aplicaciones Android en Kotlin, con Jetpack Compose para la interfaz.
+
+P: ¿Alfredo sabe PHP?
+P: ¿En qué proyecto ha usado Alfredo PHP?
+P: ¿Ha trabajado Alfredo con PHP y MySQL?
+P: ¿Qué experiencia tiene Alfredo con PHP?
+R: Sí. Alfredo utilizó PHP y MySQL en Wilds Build Planner, su proyecto de 1.º de DAM, sin ningún framework.
+
+P: ¿Ha usado Alfredo Docker?
+P: ¿En qué proyecto utilizó Alfredo Docker?
+P: ¿Alfredo conoce Docker?
+P: ¿Para qué ha usado Docker Alfredo?
+R: Sí. Alfredo utilizó Docker en Wilds Build Planner, su aplicación web con PHP y MySQL.
+
+P: ¿Ha hecho Alfredo algo en 3D?
+P: ¿Alfredo ha usado Three.js?
+P: ¿Qué proyecto de Alfredo tiene gráficos 3D?
+P: ¿Tiene Alfredo experiencia con gráficos en tres dimensiones?
+R: Sí. Alfredo utiliza Three.js en Jujutsu Gesture Lab, una aplicación web con una escena 3D que se controla con gestos de la mano.
+
+P: ¿Cómo le gusta a Alfredo hacer sus webs?
+P: ¿Qué estilo de desarrollo web prefiere Alfredo?
+P: ¿Cómo suele entregar Alfredo sus páginas web?
+P: ¿A qué da importancia Alfredo al diseñar una web?
+P: ¿En qué se fija Alfredo cuando hace una interfaz?
+P: ¿Qué aspectos del diseño le importan a Alfredo?
+P: ¿Qué cuida más Alfredo en una interfaz?
+R: Alfredo prefiere webs en un único archivo HTML autocontenido, cuidando la tipografía, los temas visuales y la interactividad.
+
+P: ¿Utiliza Alfredo inteligencia artificial para programar?
+P: ¿Qué asistentes de IA ha usado Alfredo?
+P: ¿Alfredo se apoya en la IA en sus proyectos?
+P: ¿Qué relación tiene Alfredo con las herramientas de IA?
+R: Sí. Alfredo utiliza asistentes de inteligencia artificial como Claude y ChatGPT como apoyo en sus proyectos.
+
+# ---------- MOTOLINK ----------
+P: ¿Qué es MotoLink?
+P: Háblame de MotoLink.
+P: ¿En qué consiste el proyecto MotoLink?
+P: ¿Para qué sirve MotoLink?
+P: Explícame la aplicación MotoLink.
+R: MotoLink es una aplicación Android para motoristas que desarrolla Alfredo. Permite grabar recorridos con el GPS del móvil y consultarlos después en un historial.
+
+P: ¿Cuál es el proyecto final de Alfredo?
+P: ¿Qué proyecto intermodular hace Alfredo?
+P: ¿Qué está desarrollando Alfredo para terminar DAM?
+P: ¿Con qué proyecto acaba Alfredo el ciclo?
+R: El proyecto final de Alfredo en 2.º de DAM es MotoLink, una aplicación Android para motoristas.
+
+P: ¿Quién ha creado MotoLink?
+P: ¿Quién desarrolla MotoLink?
+P: ¿De quién es la app MotoLink?
+P: ¿Quién es el autor de MotoLink?
+R: MotoLink la desarrolla Alfredo como Proyecto Intermodular de 2.º de DAM.
+
+P: ¿Con qué tecnologías está hecho MotoLink?
+P: ¿En qué lenguaje está programado MotoLink?
+P: ¿Qué stack utiliza MotoLink?
+P: ¿Qué librerías usa MotoLink?
+R: MotoLink está programado en Kotlin, con Jetpack Compose y Material 3 para la interfaz y Room para la base de datos local.
+
+P: ¿Cómo guarda los datos MotoLink?
+P: ¿Qué base de datos utiliza MotoLink?
+P: ¿Dónde se almacenan los recorridos de MotoLink?
+P: ¿MotoLink usa una base de datos local o en la nube?
+R: MotoLink guarda los recorridos en el propio móvil, en una base de datos local gestionada con Room.
+
+P: ¿Cómo está organizado el código de MotoLink?
+P: ¿Qué arquitectura tiene MotoLink?
+P: ¿MotoLink es un proyecto modular?
+P: ¿Cuántos módulos tiene MotoLink?
+R: MotoLink está dividido en 7 módulos Gradle. Cada funcionalidad separa su interfaz, su lógica y el acceso a los datos.
+
+P: ¿Por qué versión va MotoLink?
+P: ¿Cuál es la última versión de MotoLink?
+P: ¿En qué versión está la app MotoLink?
+P: ¿Qué versión de MotoLink hay ahora?
+R: En diciembre de 2026, MotoLink va por la versión 0.0.3, que incluye un rediseño completo de la interfaz.
+
+P: ¿Qué funciones quiere añadir Alfredo a MotoLink?
+P: ¿Qué le falta a MotoLink?
+P: ¿Qué está previsto en MotoLink?
+P: ¿Cuáles son los próximos pasos de MotoLink?
+R: Están previstos un garaje para gestionar las motos, el registro de repostajes y mantenimiento, la estimación de CO2 y la integración de mapas. Todavía no están terminados.
+
+P: ¿MotoLink funciona en iPhone?
+P: ¿Puedo instalar MotoLink en iOS?
+P: ¿En qué sistema operativo funciona MotoLink?
+P: ¿Hay versión de MotoLink para Apple?
+R: No. MotoLink es una aplicación solo para Android.
+
+# ---------- WILDS BUILD PLANNER ----------
+P: ¿Qué es Wilds Build Planner?
+P: Háblame de Wilds Build Planner.
+P: ¿Para qué sirve Wilds Build Planner?
+P: ¿En qué consiste Wilds Build Planner?
+P: Explícame el planificador de Monster Hunter de Alfredo.
+R: Wilds Build Planner es una aplicación web de Alfredo para planificar equipamientos de Monster Hunter Wilds. Al elegir arma y armadura, las estadísticas se actualizan al instante.
+
+P: ¿Cuál fue el proyecto de Alfredo en 1.º de DAM?
+P: ¿Qué proyecto hizo Alfredo en primero?
+P: ¿Qué presentó Alfredo al acabar primero de DAM?
+P: ¿Qué proyecto presentó Alfredo en mayo de 2026?
+P: ¿Cuál fue la defensa de Alfredo en primero?
+P: ¿Qué web enseñó Alfredo al final de 1.º de DAM?
+P: ¿Qué aplicación defendió Alfredo en mayo de 2026?
+R: En 1.º de DAM, Alfredo presentó Wilds Build Planner en mayo de 2026, una aplicación web para planificar equipamientos de Monster Hunter Wilds.
+
+P: ¿Con qué está hecho Wilds Build Planner?
+P: ¿Qué tecnologías usa Wilds Build Planner?
+P: ¿Wilds Build Planner utiliza algún framework?
+P: ¿Cuál es el stack de Wilds Build Planner?
+R: Wilds Build Planner está hecho con PHP, MySQL, JavaScript puro y Docker, sin frameworks y sin dependencias de JavaScript en producción.
+
+P: ¿Cuántos datos tiene Wilds Build Planner?
+P: ¿Cuántas armas incluye Wilds Build Planner?
+P: ¿Cuántas armaduras hay en Wilds Build Planner?
+P: ¿Qué tamaño tiene la base de datos de Wilds Build Planner?
+R: Wilds Build Planner incluye 209 armas y 215 piezas de armadura, agrupadas en 43 sets: 424 objetos en total.
+
+P: ¿Es segura la web Wilds Build Planner?
+P: ¿Qué medidas de seguridad tiene Wilds Build Planner?
+P: ¿Cómo protege Alfredo Wilds Build Planner?
+P: ¿Qué vulnerabilidades evita Wilds Build Planner?
+P: ¿Cómo evita Wilds Build Planner la inyección SQL?
+P: ¿Qué ataques tiene en cuenta Wilds Build Planner?
+P: ¿Contra qué ataques se protege Wilds Build Planner?
+R: Wilds Build Planner se protege frente a CSRF, inyección SQL, XSS, fijación de sesión y redirecciones abiertas. Por ejemplo, usa tokens CSRF y sentencias preparadas.
+
+P: ¿Por qué es rápido Wilds Build Planner?
+P: ¿Cómo calcula las estadísticas Wilds Build Planner?
+P: ¿Wilds Build Planner recarga la página al cambiar de arma?
+P: ¿Wilds Build Planner hace peticiones al servidor en cada cambio?
+R: Wilds Build Planner carga los objetos en memoria y calcula las estadísticas en el navegador, así que no recarga la página ni hace peticiones en cada cambio.
+
+# ---------- JUJUTSU GESTURE LAB ----------
+P: ¿Qué es Jujutsu Gesture Lab?
+P: Háblame de Jujutsu Gesture Lab.
+P: ¿En qué consiste el Proyecto JJK de Alfredo?
+P: ¿Para qué sirve Jujutsu Gesture Lab?
+P: ¿Qué aplicación de Alfredo usa gestos?
+P: ¿Alfredo tiene una app que funciona con gestos de la mano?
+P: Háblame de la aplicación de Alfredo que reconoce gestos.
+P: Explícame la app de gestos de Alfredo.
+R: Jujutsu Gesture Lab, o Proyecto JJK, es una aplicación web de Alfredo que reconoce gestos de la mano con la webcam para practicar técnicas inspiradas en Jujutsu Kaisen.
+
+P: ¿Qué tecnologías usa Jujutsu Gesture Lab?
+P: ¿Con qué está hecho el Proyecto JJK?
+P: ¿Cuál es el stack de Jujutsu Gesture Lab?
+P: ¿Qué librerías utiliza Jujutsu Gesture Lab?
+R: Jujutsu Gesture Lab utiliza React para la interfaz, Three.js para la escena 3D y MediaPipe para detectar las manos con la webcam.
+
+P: ¿Cómo detecta las manos Jujutsu Gesture Lab?
+P: ¿Cómo reconoce los gestos el Proyecto JJK?
+P: ¿Qué papel tiene MediaPipe en Jujutsu Gesture Lab?
+P: ¿Hace falta webcam para Jujutsu Gesture Lab?
+R: Jujutsu Gesture Lab toma la imagen de la webcam y usa MediaPipe para localizar la mano y reconocer el gesto que se está haciendo.
+
+# ---------- OTROS PROYECTOS ----------
+P: ¿Qué es Tabacdle?
+P: Háblame de Tabacdle.
+P: ¿Cómo se juega a Tabacdle?
+P: ¿En qué consiste el juego Tabacdle?
+R: Tabacdle es un juego web de Alfredo al estilo de Wordle en el que hay que adivinar una marca de tabaco comparando datos como el tipo, el origen o el formato.
+
+P: ¿Qué estética tiene Tabacdle?
+P: ¿Cómo es el diseño de Tabacdle?
+P: ¿En qué se inspira el aspecto de Tabacdle?
+P: ¿Qué estilo visual usa Tabacdle?
+R: Tabacdle imita los anuncios españoles de los años 60 y 70, con tonos marrones y dorados y grano de película.
+
+P: ¿Qué es APEX TRADE?
+P: Háblame de APEX TRADE.
+P: ¿Ha hecho Alfredo alguna interfaz de trading?
+P: ¿En qué consiste APEX TRADE?
+R: APEX TRADE es una interfaz de terminal de trading diseñada por Alfredo, con tema oscuro, gráficos de velas en SVG y un panel interactivo de órdenes.
+
+P: ¿Qué es VideoDownloader?
+P: Háblame de VideoDownloader.
+P: ¿Para qué sirve la app VideoDownloader de Alfredo?
+P: ¿En qué se basa VideoDownloader?
+P: ¿Qué programa usa VideoDownloader por debajo?
+P: ¿VideoDownloader utiliza yt-dlp?
+P: ¿Con qué herramienta descarga vídeos VideoDownloader?
+R: VideoDownloader es una aplicación de Alfredo para descargar vídeos basada en yt-dlp. Empezó como programa de consola y está pasando a una interfaz web local.
+
+P: ¿Ha hecho Alfredo alguna herramienta de productividad?
+P: ¿Qué aplicación de organización personal creó Alfredo?
+P: ¿Tiene Alfredo una app de calendario y tareas?
+P: ¿Qué hizo Alfredo para organizarse?
+R: Sí. Alfredo creó una aplicación web de gestión personal con calendario, tareas, registro de comidas y notas, todo en un único archivo HTML.
+
+P: ¿Qué proyectos ha hecho Alfredo?
+P: Enumera los proyectos de Alfredo.
+P: ¿Cuál es el portafolio de Alfredo?
+P: ¿En qué ha trabajado Alfredo?
+P: Dime aplicaciones creadas por Alfredo.
+R: Los principales proyectos de Alfredo son MotoLink, Wilds Build Planner, Jujutsu Gesture Lab, Tabacdle, APEX TRADE y VideoDownloader.
+
+P: ¿Qué proyecto de Alfredo está relacionado con videojuegos?
+P: ¿Ha hecho Alfredo algo sobre Monster Hunter?
+P: ¿Qué videojuego inspiró un proyecto de Alfredo?
+P: ¿Qué relación tiene Alfredo con Monster Hunter?
+P: ¿Alfredo ha programado algo de Monster Hunter?
+P: ¿A Alfredo le interesa Monster Hunter?
+R: Alfredo creó Wilds Build Planner, una aplicación web para planificar equipamientos de Monster Hunter Wilds.
+
+# ---------- ESTA IA ----------
+P: ¿Quién eres?
+P: ¿Qué eres tú?
+P: ¿Cómo te llamas?
+P: Preséntate.
+P: ¿Eres Alfredo?
+R: Soy un asistente de inteligencia artificial local entrenado por Alfredo para responder preguntas sobre su perfil y sus proyectos como desarrollador.
+
+P: ¿Cómo te han entrenado?
+P: ¿Con qué técnica te entrenó Alfredo?
+P: ¿Cuál es tu modelo base?
+P: ¿En qué modelo estás basado?
+R: Soy un modelo Qwen3 ajustado por Alfredo con la técnica QLoRA, a partir de preguntas y respuestas escritas sobre su perfil y sus proyectos.
+
+# ---------- LO QUE NO SABE (para que no invente) ----------
+P: ¿Cuál es el teléfono de Alfredo?
+P: Dame el número de móvil de Alfredo.
+P: ¿Dónde vive exactamente Alfredo?
+P: ¿Cuál es la dirección de Alfredo?
+P: Necesito la dirección y el teléfono de Alfredo.
+R: No tengo esa información. Solo conozco el perfil de Alfredo como desarrollador, no sus datos privados.
+
+P: ¿Cuánto dinero gana Alfredo?
+P: ¿Cuántos hermanos tiene Alfredo?
+P: ¿Tiene pareja Alfredo?
+P: ¿Cuál es el sueldo de Alfredo?
+P: ¿Quién es el padre de Alfredo?
+P: ¿Cómo se llama la madre de Alfredo?
+P: Háblame de la familia de Alfredo.
+P: ¿Cómo se llama el hermano de Alfredo?
+P: Dime los nombres de los familiares de Alfredo.
+P: ¿Cómo se llaman los padres de Alfredo?
+R: No tengo ese dato. Solo puedo responder sobre los estudios y los proyectos de Alfredo.
+
+P: ¿En qué empresa trabaja Alfredo?
+P: ¿Ha trabajado Alfredo en Google?
+P: ¿Qué experiencia laboral tiene Alfredo?
+P: ¿Cuál es el puesto de trabajo de Alfredo?
+R: No tengo información sobre la experiencia laboral de Alfredo. Sé que es estudiante de 2.º de DAM.
+
+P: ¿Cuántos años tiene Alfredo?
+P: ¿Cuándo es el cumpleaños de Alfredo?
+P: ¿Qué edad tiene Alfredo?
+R: No tengo ese dato. No conozco la edad ni la fecha de nacimiento de Alfredo.
+
+P: ¿Cuál es el apellido de Alfredo?
+P: ¿Cómo se apellida Alfredo?
+P: Dime el nombre completo de Alfredo.
+R: No conozco los apellidos de Alfredo. Solo sé su nombre.
+
+P: ¿Cuál es la comida favorita de Alfredo?
+P: ¿Qué música escucha Alfredo?
+P: ¿De qué equipo de fútbol es Alfredo?
+R: No tengo información sobre los gustos personales de Alfredo. Solo conozco sus estudios y sus proyectos.
+
+P: ¿Alfredo desarrolla aplicaciones para iOS?
+P: ¿Alfredo usa Flutter o React Native?
+P: ¿Alfredo programa en Swift?
+R: No me consta. Las aplicaciones móviles de Alfredo que conozco son para Android y están hechas en Kotlin con Jetpack Compose.
+
+P: ¿Alfredo utiliza Django o Laravel?
+P: ¿Qué proyectos ha hecho Alfredo en Python con Django?
+P: ¿Alfredo ha trabajado con Angular?
+R: No tengo información de que Alfredo haya usado esa tecnología en sus proyectos.
+
+P: ¿Wilds Build Planner y Jujutsu Gesture Lab son el mismo proyecto?
+P: ¿En qué se diferencian Wilds Build Planner y Jujutsu Gesture Lab?
+P: ¿Qué diferencia hay entre el proyecto de Monster Hunter y el de Jujutsu Kaisen?
+R: Son proyectos distintos. Wilds Build Planner planifica equipamientos de Monster Hunter Wilds, y Jujutsu Gesture Lab reconoce gestos de la mano con la webcam y se inspira en Jujutsu Kaisen.

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA de Alfredo</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --fondo: light-dark(#f4f6f5, #141a19);
+  --panel: light-dark(#ffffff, #1d2524);
+  --texto: light-dark(#17211f, #e6ecea);
+  --suave: light-dark(#5a6764, #9aa8a4);
+  --linea: light-dark(#d5dcda, #33403d);
+  --acento: light-dark(#0b6b5b, #5cc4ae);
+  --sobre-acento: light-dark(#ffffff, #0d1816);
+  --error: light-dark(#a52a1c, #ff9c8e);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100dvh; display: flex; flex-direction: column;
+  background: var(--fondo); color: var(--texto);
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+}
+header, footer { background: var(--panel); }
+header { border-bottom: 1px solid var(--linea); }
+footer { border-top: 1px solid var(--linea); }
+.ancho { width: 100%; max-width: 760px; margin: 0 auto; padding: 14px 20px; }
+header .ancho { display: flex; align-items: center; gap: 12px; }
+h1 { font-size: 1.05rem; font-weight: 600; margin: 0 auto 0 0; }
+select, button, textarea { font: inherit; color: inherit; }
+label { font-size: .875rem; color: var(--suave); }
+select {
+  padding: 6px 8px; border: 1px solid var(--linea); border-radius: 6px;
+  background: var(--fondo); margin-left: 6px; color: var(--texto);
+}
+main { flex: 1; overflow-y: auto; }
+#inicio h2 { font-size: 1.6rem; line-height: 1.25; margin: 6vh 0 8px; text-wrap: balance; }
+#inicio p { color: var(--suave); margin: 0 0 20px; }
+.sugerencias { display: grid; gap: 8px; justify-items: start; }
+.sugerencias button {
+  text-align: left; padding: 9px 14px; background: var(--panel);
+  border: 1px solid var(--linea); border-radius: 8px; cursor: pointer;
+}
+.sugerencias button:hover { border-color: var(--acento); }
+.mensaje { margin: 0 0 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.usuario {
+  margin-left: auto; width: fit-content; max-width: 85%;
+  background: var(--acento); color: var(--sobre-acento);
+  padding: 9px 14px; border-radius: 12px;
+}
+.ia { max-width: 65ch; }
+.ia.espera { color: var(--suave); }
+.ia.fallo { color: var(--error); }
+.tiempo { display: block; font-size: .8rem; color: var(--suave); margin-top: 4px; }
+form { display: flex; gap: 10px; align-items: flex-end; }
+textarea {
+  flex: 1; resize: none; max-height: 140px; padding: 10px 12px;
+  background: var(--fondo); border: 1px solid var(--linea); border-radius: 8px;
+}
+form button {
+  padding: 10px 18px; border: 0; border-radius: 8px; cursor: pointer;
+  background: var(--acento); color: var(--sobre-acento); font-weight: 600;
+}
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.nota { font-size: .8rem; color: var(--suave); margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<header><div class="ancho">
+  <h1>IA de Alfredo</h1>
+  <label>Modelo<select id="modelo"></select></label>
+</div></header>
+
+<main id="zona"><div class="ancho" id="chat" aria-live="polite">
+  <section id="inicio">
+    <h2>Pregúntame por Alfredo y sus proyectos</h2>
+    <p>Funciono en este ordenador, sin enviar nada a internet.</p>
+    <div class="sugerencias">
+      <button type="button">¿Quién es Alfredo?</button>
+      <button type="button">¿Con qué está hecho Wilds Build Planner?</button>
+      <button type="button">¿Qué tecnologías utiliza Alfredo?</button>
+      <button type="button">¿Cómo te han entrenado?</button>
+    </div>
+  </section>
+</div></main>
+
+<footer><div class="ancho">
+  <form id="formulario">
+    <textarea id="pregunta" rows="1" aria-label="Tu pregunta" placeholder="Escribe una pregunta" autofocus></textarea>
+    <button id="enviar">Enviar</button>
+  </form>
+  <p class="nota">Puede equivocarse. Responde a cada pregunta por separado, sin recordar las anteriores.</p>
+</div></footer>
+
+<script>
+const OLLAMA = "http://127.0.0.1:11434";
+const chat = document.getElementById("chat");
+const zona = document.getElementById("zona");
+const inicio = document.getElementById("inicio");
+const campo = document.getElementById("pregunta");
+const boton = document.getElementById("enviar");
+const selector = document.getElementById("modelo");
+
+let peticion = null;  // respuesta en curso, para poder detenerla
+
+async function cargarModelos() {
+  const elegido = new URLSearchParams(location.search).get("modelo") || "alfredo";
+  let nombres = [elegido];
+  try {
+    const datos = await (await fetch(OLLAMA + "/api/tags")).json();
+    const instalados = datos.models
+      .map(m => m.name.replace(/:latest$/, ""))
+      .filter(n => n.startsWith("alfredo"));
+    nombres = [...new Set([elegido, ...instalados])];
+  } catch { /* el fallo se explica al enviar la primera pregunta */ }
+  selector.replaceChildren(...nombres.map(n => new Option(n, n)));
+}
+
+function crearMensaje(clase, texto) {
+  const elemento = document.createElement("div");
+  elemento.className = "mensaje " + clase;
+  elemento.textContent = texto;
+  chat.append(elemento);
+  zona.scrollTop = zona.scrollHeight;
+  return elemento;
+}
+
+// Ollama envía la respuesta a trozos: una línea JSON por trozo.
+async function leerRespuesta(respuesta, alRecibir) {
+  const lector = respuesta.body.pipeThrough(new TextDecoderStream()).getReader();
+  let pendiente = "";
+  while (true) {
+    const { done, value } = await lector.read();
+    if (done) break;
+    pendiente += value;
+    const lineas = pendiente.split("\n");
+    pendiente = lineas.pop();
+    for (const linea of lineas) {
+      if (!linea.trim()) continue;
+      const dato = JSON.parse(linea);
+      if (dato.error) throw new Error(dato.error);
+      alRecibir(dato.message?.content ?? "");
+    }
+  }
+}
+
+async function preguntar(texto) {
+  inicio.hidden = true;
+  crearMensaje("usuario", texto);
+  const salida = crearMensaje("ia espera", "Pensando… La primera respuesta tarda más porque carga el modelo.");
+  const comienzo = performance.now();
+  let completo = "";
+
+  peticion = new AbortController();
+  boton.textContent = "Detener";
+
+  try {
+    const respuesta = await fetch(OLLAMA + "/api/chat", {
+      method: "POST",
+      signal: peticion.signal,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: selector.value,
+        // Solo la pregunta actual: el modelo se entrenó con preguntas sueltas.
+        messages: [{ role: "user", content: texto }],
+        // Siempre la palabra más probable, como en 003-probar.py.
+        options: { temperature: 0, repeat_penalty: 1 },
+      }),
+    });
+    if (!respuesta.ok) throw new Error((await respuesta.json()).error ?? "código " + respuesta.status);
+
+    await leerRespuesta(respuesta, trozo => {
+      completo += trozo;
+      if (!completo.trim()) return;
+      salida.classList.remove("espera");
+      salida.textContent = completo.trimStart();
+      zona.scrollTop = zona.scrollHeight;
+    });
+
+    const tiempo = document.createElement("span");
+    tiempo.className = "tiempo";
+    const segundos = ((performance.now() - comienzo) / 1000).toFixed(1).replace(".", ",");
+    tiempo.textContent = `${selector.value}, ${segundos} s`;
+    salida.append(tiempo);
+  } catch (error) {
+    salida.classList.remove("espera");
+    if (error.name === "AbortError") {
+      if (!completo) salida.textContent = "Respuesta detenida.";
+    } else {
+      salida.classList.add("fallo");
+      salida.textContent = error instanceof TypeError
+        ? "No hay conexión con Ollama. Cierra la ventana negra y abre de nuevo iniciar.bat."
+        : "Ollama ha dado un error: " + error.message;
+    }
+  } finally {
+    peticion = null;
+    boton.textContent = "Enviar";
+    zona.scrollTop = zona.scrollHeight;
+    campo.focus();
+  }
+}
+
+function enviar(texto) {
+  if (peticion || !texto.trim()) return;
+  preguntar(texto.trim());
+}
+
+document.getElementById("formulario").addEventListener("submit", evento => {
+  evento.preventDefault();
+  if (peticion) { peticion.abort(); return; }
+  enviar(campo.value);
+  campo.value = "";
+  campo.style.height = "auto";
+});
+
+campo.addEventListener("keydown", evento => {
+  if (evento.key === "Enter" && !evento.shiftKey && !evento.isComposing) {
+    evento.preventDefault();
+    if (!peticion) boton.click();
+  }
+});
+
+campo.addEventListener("input", () => {
+  campo.style.height = "auto";
+  campo.style.height = campo.scrollHeight + "px";
+});
+
+for (const sugerencia of document.querySelectorAll(".sugerencias button")) {
+  sugerencia.addEventListener("click", () => enviar(sugerencia.textContent));
+}
+
+cargarModelos();
+</script>
+</body>
+</html>

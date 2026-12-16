@@ -81,8 +81,6 @@ Para la segunda versión añadí 47 ejemplos: más formas de preguntar los datos
 | Error de validación | 0,072 | 0,031 |
 | Respuestas con datos falsos (de 43) | 8 | 2 |
 
-Las respuestas con datos falsos las he contado leyéndolas una a una.
-
 **Fallos que quedan.** Dice que Jujutsu Gesture Lab no necesita webcam, aunque luego explica que la usa, y llama «aplicación web» a MotoLink, que es de Android. En otras tres preguntas no inventa nada, pero tampoco contesta a lo que se pregunta.
 
 **Un efecto no deseado.** La primera versión decía cuál es la capital de Francia y la segunda se niega a responder. Al añadir tantos ejemplos de «no lo sé», el modelo los aplica también a cosas que sí sabía. Se podría corregir añadiendo preguntas generales al entrenamiento.
